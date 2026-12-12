@@ -39,13 +39,8 @@ jobs:
         run: |
           if [ -n "$PATCH_URL" ]; then
             curl -fsSL "$PATCH_URL" -o /tmp/cn-l10n.patch
-            echo "::notice::已从镜像下载补丁"
-          elif [ -s helper/cn-l10n.patch ]; then
-            cp helper/cn-l10n.patch /tmp/cn-l10n.patch
-            echo "::notice::使用仓库内置补丁"
           else
-            echo "::error::没有补丁来源"
-            exit 1
+            cp helper/cn-l10n.patch /tmp/cn-l10n.patch
           fi
           wc -c /tmp/cn-l10n.patch
 
@@ -60,42 +55,54 @@ jobs:
       - name: Cache SDK downloads
         uses: actions/cache@v4
         with:
-          path: |
-            ~/.cache/ps-payload-sdk/downloads
-            src/assets
-          key: deps-${{ hashFiles('.github/workflows/build.yml') }}
-          restore-keys: deps-
+          path: ~/.cache/ps-payload-sdk/downloads
+          key: sdk-downloads-llvm2314-v1
+          restore-keys: sdk-downloads-
 
-      - name: Install prerequisites
+      - name: Install host tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake meson ninja-build wget xz-utils python3 zip \
-            libmicrohttpd-dev libgnutls28-dev libssl-dev pkg-config
+          sudo apt-get install -y build-essential cmake wget xz-utils python3 zip pkg-config
           wget -q https://apt.llvm.org/llvm.sh
           chmod +x llvm.sh
           sudo ./llvm.sh 23
           sudo apt-get install -y llvm-23 llvm-23-dev lld-23
 
-      - name: Set SDK environment
+      - name: Install SDK
         run: |
-          echo "DESTDIR=$RUNNER_TOOL_CACHE/ps4-sdk" >> $GITHUB_ENV
-          echo "PS4_PAYLOAD_SDK=$RUNNER_TOOL_CACHE/ps4-sdk" >> $GITHUB_ENV
-          echo "LLVM_CONFIG=/usr/bin/llvm-config-23" >> $GITHUB_ENV
-          echo "NO_SETENV=1" >> $GITHUB_ENV
-
-      - name: Build SDK and libc++
-        run: |
+          export DESTDIR="$RUNNER_TOOL_CACHE/ps4-sdk"
           git clone --depth 1 https://github.com/ps-payload-dev/sdk.git /tmp/psd-sdk
           cd /tmp/psd-sdk
-          make ps4 install
+          make ps4 install NO_SETENV=1
           ./libcxx.sh ps4
+          echo "PS4_PAYLOAD_SDK=$DESTDIR" >> $GITHUB_ENV
+          echo "LLVM_CONFIG=/usr/bin/llvm-config-23" >> $GITHUB_ENV
+
+      - name: Install PS4 libraries
+        run: |
+          set -euo pipefail
+          source "$PS4_PAYLOAD_SDK/toolchain/orbis.sh"
+          work="$(mktemp -d)"
+          cd "$work"
+          wget -q https://github.com/ps5-payload-dev/pacbrew-repo/releases/latest/download/ps5-payload-dev.tar.gz
+          h=opt/ps5-payload-sdk/target/user/homebrew
+          tar xf ps5-payload-dev.tar.gz -C "$PS4_PAYLOAD_SDK/target" --strip-components=3 \
+            $h/include/microdns $h/include/smb2 $h/lib/libmicrodns.a $h/lib/libsmb2.a $h/lib/pkgconfig/libsmb2.pc
+          wget -q https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-1.0.1.tar.gz
+          tar xf libmicrohttpd-1.0.1.tar.gz
+          cd libmicrohttpd-1.0.1
+          printf "\n#include <unistd.h>\n#include <sys/syscall.h>\n#undef MHD_send4_\n#define MHD_send4_(s,b,l,f) ((ssize_t) syscall(SYS_write, (s), (b), (l)))\n" >> src/microhttpd/mhd_sockets.h
+          CFLAGS="-O1 -g -fno-omit-frame-pointer" ./configure --prefix="$PS4_HBROOT" --host=x86_64 \
+            --disable-shared --enable-static --disable-curl --disable-examples --disable-tools --disable-doc
+          $MAKE install DESTDIR="$PS4_PAYLOAD_SDK/target"
+          ls -la "$PS4_HBROOT/include/microhttpd.h"
 
       - name: Build nexHEN for PS4
         id: build
         continue-on-error: true
         run: |
           cd src
-          ./source/build_project.sh ps4 all
+          ./source/build_project.sh ps4 --no-color < /dev/null
 
       - name: Show output
         if: always()
@@ -111,7 +118,7 @@ jobs:
           path: |
             src/output/PS4/nexHEN.elf
             src/output/PS4/payload.bin
-          if-no-files-found: warn
+          if-no-files-found: error
 
       - name: Publish build log and patch
         if: always()
