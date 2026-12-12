@@ -1,7 +1,7 @@
 checking for build type... neutral. Defaults: use only user-specified compiler and linker flags
 checking for a BSD-compatible install... /usr/bin/install -c
 checking whether build environment is sane... yes
-checking for x86_64-strip... /opt/hostedtoolcache/ps4-sdk/bin/orbis-strip
+checking for x86_64-strip... /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-strip
 checking for a race-free mkdir -p... /usr/bin/mkdir -p
 checking for gawk... gawk
 checking whether make sets $(MAKE)... yes
@@ -13,21 +13,21 @@ checking whether ln -s works... yes
 checking whether make sets $(MAKE)... (cached) yes
 checking build system type... x86_64-pc-linux-gnu
 checking host system type... x86_64-pc-none
-checking for x86_64-gcc... /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang
+checking for x86_64-gcc... /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang
 checking whether the C compiler works... yes
 checking for C compiler default output file name... a.out
 checking for suffix of executables... 
 checking whether we are cross compiling... yes
 checking for suffix of object files... o
 checking whether the compiler supports GNU C... yes
-checking whether /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang accepts -g... yes
-checking for /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang option to enable C11 features... unsupported
-checking for /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang option to enable C99 features... unsupported
-checking for /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang option to enable C89 features... none needed
-checking whether /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang understands -c and -o together... yes
+checking whether /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang accepts -g... yes
+checking for /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang option to enable C11 features... unsupported
+checking for /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang option to enable C99 features... unsupported
+checking for /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang option to enable C89 features... none needed
+checking whether /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang understands -c and -o together... yes
 checking whether make supports the include directive... yes (GNU style)
-checking dependency style of /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang... gcc3
-checking how to run the C preprocessor... /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang -E
+checking dependency style of /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang... gcc3
+checking how to run the C preprocessor... /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang -E
 checking for presence of stdio.h... yes
 checking for presence of wchar.h... yes
 checking for presence of stdlib.h... yes
@@ -56,14 +56,14 @@ checking for final set of defined symbols... _GNU_SOURCE __BSD_VISIBLE _XOPEN_SO
 checking how to print strings... printf
 checking for a sed that does not truncate output... /usr/bin/sed
 checking for egrep... /usr/bin/grep -E
-checking for ld used by /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang... /opt/hostedtoolcache/ps4-sdk/bin/orbis-ld
-checking if the linker (/opt/hostedtoolcache/ps4-sdk/bin/orbis-ld) is GNU ld... yes
-checking for BSD- or MS-compatible name lister (nm)... /opt/hostedtoolcache/ps4-sdk/bin/orbis-nm
-checking the name lister (/opt/hostedtoolcache/ps4-sdk/bin/orbis-nm) interface... BSD nm
+checking for ld used by /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang... /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-ld
+checking if the linker (/home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-nm
+checking the name lister (/home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-nm) interface... BSD nm
 checking the maximum length of command line arguments... 3145728
 checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-none format... func_convert_file_noop
 checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
-checking for /opt/hostedtoolcache/ps4-sdk/bin/orbis-ld option to reload object files... -r
+checking for /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-ld option to reload object files... -r
 checking for x86_64-file... no
 checking for file... file
 configure: WARNING: using cross tools not prefixed with host triplet
@@ -73,11 +73,11 @@ checking how to recognize dependent libraries... unknown
 checking for x86_64-dlltool... no
 checking for dlltool... no
 checking how to associate runtime and link libraries... printf %s\n
-checking for x86_64-ar... /opt/hostedtoolcache/ps4-sdk/bin/orbis-ar
+checking for x86_64-ar... /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-ar
 checking for archiver @FILE support... @
-checking for x86_64-strip... (cached) /opt/hostedtoolcache/ps4-sdk/bin/orbis-strip
-checking for x86_64-ranlib... /opt/hostedtoolcache/ps4-sdk/bin/orbis-ranlib
-checking command to parse /opt/hostedtoolcache/ps4-sdk/bin/orbis-nm output from /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang object... ok
+checking for x86_64-strip... (cached) /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-strip
+checking for x86_64-ranlib... /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-ranlib
+checking command to parse /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-nm output from /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang object... ok
 checking for sysroot... no
 checking for a working dd... /usr/bin/dd
 checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
@@ -98,13 +98,13 @@ checking for limits.h... yes
 checking for fcntl.h... yes
 checking for dlfcn.h... yes
 checking for objdir... .libs
-checking if /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang supports -fno-rtti -fno-exceptions... yes
-checking for /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang option to produce PIC... -fPIC -DPIC
-checking if /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang PIC flag -fPIC -DPIC works... yes
-checking if /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang static flag -static works... no
-checking if /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang supports -c -o file.o... yes
-checking if /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang supports -c -o file.o... (cached) yes
-checking whether the /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang linker (/opt/hostedtoolcache/ps4-sdk/bin/orbis-ld) supports shared libraries... yes
+checking if /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang supports -fno-rtti -fno-exceptions... yes
+checking for /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang option to produce PIC... -fPIC -DPIC
+checking if /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang PIC flag -fPIC -DPIC works... yes
+checking if /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang static flag -static works... no
+checking if /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang supports -c -o file.o... yes
+checking if /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang supports -c -o file.o... (cached) yes
+checking whether the /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang linker (/home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-ld) supports shared libraries... yes
 checking dynamic linker characteristics... no
 checking how to hardcode library paths into programs... immediate
 checking whether stripping libraries is possible... yes
@@ -113,18 +113,18 @@ checking whether to build shared libraries... no
 checking whether to build static libraries... yes
 checking for x86_64-windres... no
 checking for windres... no
-checking for /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang options needed to detect all undeclared functions... none needed
+checking for /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang options needed to detect all undeclared functions... none needed
 checking whether MHD_FAVOR_SMALL_CODE is declared... no
 checking whether MHD_FAVOR_FAST_CODE is declared... no
 checking whether compiler is configured to optimize for size... no
 checking whether to use a reduced size version of the code... no (by default)
-checking for /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang flag to warn on unknown -W parameters... none needed
-checking whether /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang supports -Wunused-command-line-argument flag... yes
-checking whether /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang supports -Wignored-optimization-argument flag... yes
-checking whether /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang supports -Winvalid-command-line-argument flag... yes
-checking whether /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang supports -Wunknown-argument flag... yes
-checking whether /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang supports -fno-strict-aliasing flag... yes
-checking whether /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang supports -qlonglong flag... no
+checking for /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang flag to warn on unknown -W parameters... none needed
+checking whether /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang supports -Wunused-command-line-argument flag... yes
+checking whether /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang supports -Wignored-optimization-argument flag... yes
+checking whether /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang supports -Winvalid-command-line-argument flag... yes
+checking whether /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang supports -Wunknown-argument flag... yes
+checking whether /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang supports -fno-strict-aliasing flag... yes
+checking whether /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang supports -qlonglong flag... no
 checking for stddef.h... yes
 checking for stdlib.h... (cached) yes
 checking for inttypes.h... (cached) yes
@@ -169,12 +169,12 @@ checking whether "false" is defined or builtin... yes
 checking whether "true" and "false" could be used... yes
 checking whether C compiler accepts -Werror=attributes... yes
 checking whether -Werror=attributes actually works... yes
-checking for function inline keywords supported by /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang... inline __attribute__((always_inline))
+checking for function inline keywords supported by /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang... inline __attribute__((always_inline))
 checking for stdalign.h... yes
 checking for C11 'alignof()' support... yes
 checking for target host OS... unrecognised OS
 configure: WARNING: Unrecognised OS none
-checking whether /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang is Clang... yes
+checking whether /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang is Clang... yes
 checking whether pthreads work with "-pthread" and "-lpthread"... yes
 checking whether Clang needs flag to prevent "argument unused" warning when linking with -pthread... no
 checking for joinable pthread attribute... PTHREAD_CREATE_JOINABLE
@@ -283,8 +283,8 @@ checking whether sysctlbyname is declared... yes
 checking for function sysctlbyname... yes
 checking for function usleep... (cached) yes
 checking for function nanosleep... (cached) yes
-checking whether /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang supports -fvisibility=hidden flag... yes
-checking whether /opt/hostedtoolcache/ps4-sdk/bin/orbis-clang supports __attribute__((visibility("default")))... yes
+checking whether /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang supports -fvisibility=hidden flag... yes
+checking whether /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang supports __attribute__((visibility("default")))... yes
 checking whether magic_open is declared... yes
 checking for function magic_open... no
 checking for special C compiler options needed for large files... no
@@ -361,7 +361,7 @@ config.status: executing po-directories commands
 Skipping po-directories command.
 Real po-directories command for 'make dist' is implemented in po-config.status
 configure: Toolchain settings:
-  CC=/opt/hostedtoolcache/ps4-sdk/bin/orbis-clang
+  CC=/home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang
   User/system/default flags:
     CPPFLAGS=""
     CFLAGS=  "-O1 -g -fno-omit-frame-pointer"
