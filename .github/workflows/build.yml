@@ -60,14 +60,17 @@ jobs:
       - name: Cache SDK downloads
         uses: actions/cache@v4
         with:
-          path: ~/.cache/ps-payload-sdk/downloads
-          key: sdk-downloads-llvm2314-v1
-          restore-keys: sdk-downloads-
+          path: |
+            ~/.cache/ps-payload-sdk/downloads
+            src/assets
+          key: deps-${{ hashFiles('.github/workflows/build.yml') }}
+          restore-keys: deps-
 
       - name: Install prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake meson wget xz-utils python3 zip
+          sudo apt-get install -y build-essential cmake meson ninja-build wget xz-utils python3 zip \
+            libmicrohttpd-dev libgnutls28-dev libssl-dev pkg-config
           wget -q https://apt.llvm.org/llvm.sh
           chmod +x llvm.sh
           sudo ./llvm.sh 23
