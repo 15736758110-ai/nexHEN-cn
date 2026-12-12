@@ -170,14 +170,19 @@ jobs:
         run: |
           echo "::group::产物清单"
           ls -la src/output/ 2>&1 || true
-          find src/output -maxdepth 2 -type f 2>/dev/null | head -40 || true
-          if [ -f src/output/nexHEN-PS4.elf ]; then
-            stat -c '%n %s 字节' src/output/nexHEN-PS4.elf
-            md5sum src/output/nexHEN-PS4.elf
-          fi
+          ls -la src/output/PS4/ 2>&1 | head -40 || true
+          for f in src/output/nexHEN-PS4.elf src/output/payload.bin; do
+            if [ -f "$f" ]; then
+              stat -c '%n %s 字节' "$f"
+              md5sum "$f"
+              sha256sum "$f"
+            else
+              echo "缺 $f"
+            fi
+          done
           echo "::endgroup::"
 
-      - name: 上传 ELF 产物
+      - name: 上传 ELF 与 bin 产物
         if: steps.build.outcome == 'success'
         continue-on-error: true
         uses: actions/upload-artifact@v4
@@ -203,19 +208,25 @@ jobs:
             done
             find ../src/output -maxdepth 3 -type f 2>/dev/null | head -60 > ci-logs/产物清单.txt || true
           fi
-          if [ -f ../src/output/nexHEN-PS4.elf ]; then
-            mkdir -p ci-logs/elf
-            base64 -w0 ../src/output/nexHEN-PS4.elf | split -b 500000 -d -a 2 - ci-logs/elf/part_
+          pack_one() {
+            local src="$1" dir="$2"
+            [ -f "$src" ] || { echo "跳过（不存在）: $src"; return 0; }
+            mkdir -p "$dir"
+            rm -f "$dir"/part_*
+            base64 -w0 "$src" | split -b 500000 -d -a 2 - "$dir/part_"
             {
-              echo "文件: nexHEN-PS4.elf"
-              echo "字节: $(stat -c %s ../src/output/nexHEN-PS4.elf)"
-              echo "MD5: $(md5sum ../src/output/nexHEN-PS4.elf | cut -d' ' -f1)"
-              echo "SHA256: $(sha256sum ../src/output/nexHEN-PS4.elf | cut -d' ' -f1)"
-              echo "分片: $(ls ci-logs/elf/part_* | wc -l)"
+              echo "文件: $(basename "$src")"
+              echo "字节: $(stat -c %s "$src")"
+              echo "MD5: $(md5sum "$src" | cut -d' ' -f1)"
+              echo "SHA256: $(sha256sum "$src" | cut -d' ' -f1)"
+              echo "分片: $(ls "$dir"/part_* | wc -l)"
               echo "补丁 MD5: ${{ env.PATCH_MD5 }}"
-            } > ci-logs/elf/产物信息.txt
-          fi
-          ls -laR ci-logs | head -80 || true
+            } > "$dir/产物信息.txt"
+            cat "$dir/产物信息.txt"
+          }
+          pack_one ../src/output/nexHEN-PS4.elf ci-logs/elf
+          pack_one ../src/output/payload.bin ci-logs/bin
+          ls -laR ci-logs | head -100 || true
           git config user.name "nexHEN-cn-bot"
           git config user.email "15736758110@139.com"
           git add -A ci-logs
