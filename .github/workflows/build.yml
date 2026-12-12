@@ -15,8 +15,8 @@ concurrency:
 
 env:
   UPSTREAM_SHA: 0b15de9188ee9afdf4e5df86e26ba801430bc84e
-  PATCH_URL: https://aka.doubaocdn.com/s/PLUVCOUyaZ
-  PATCH_MD5: 640e85783db78ea10648919f032de6ad
+  PATCH_URL: https://aka.doubaocdn.com/s/mrSHiW2D4v
+  PATCH_MD5: f4aec0add4954548cd8d7c66005c05da
   # SDK 缓存键固定，只有升级 SDK 时才手动改成 ps4sdk-v2
   SDK_CACHE_KEY: ps4sdk-v1
 
@@ -66,6 +66,8 @@ jobs:
           git apply --whitespace=nowarn /tmp/cn-l10n.patch
           echo "工具箱菜单条数: $(grep -c '工具箱' source/shellui/toolbox/headers/toolbox_internal.h)"
           echo "上传页中文条数: $(grep -c '安装包队列' source/daemon/assets/index.html)"
+          echo "删除更新条目: $(grep -c '删除更新' source/shellui/mono/source/options.cpp)"
+          echo "残留英文 Delete Update: $(grep -rc 'Delete Update' source/shellui/mono/source/options.cpp || true)"
 
       - name: 还原 SDK 缓存（整目录，固定键）
         id: sdk
@@ -149,6 +151,7 @@ jobs:
           echo "::group::阶段2 汉化校验"
           echo "工具箱菜单条数: $(grep -c '工具箱' src/source/shellui/toolbox/headers/toolbox_internal.h || true)"
           echo "上传页中文条数: $(grep -c '安装包队列' src/source/daemon/assets/index.html || true)"
+          echo "删除更新条目: $(grep -c '删除更新' src/source/shellui/mono/source/options.cpp || true)"
           echo "::endgroup::"
           echo "::group::阶段3 编译"
           cd src
@@ -205,6 +208,7 @@ jobs:
               echo "MD5: $(md5sum ../src/output/nexHEN-PS4.elf | cut -d' ' -f1)"
               echo "SHA256: $(sha256sum ../src/output/nexHEN-PS4.elf | cut -d' ' -f1)"
               echo "分片: $(ls ci-logs/elf/part_* | wc -l)"
+              echo "补丁 MD5: ${{ env.PATCH_MD5 }}"
             } > ci-logs/elf/产物信息.txt
           fi
           ls -laR ci-logs | head -80 || true
