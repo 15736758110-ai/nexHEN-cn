@@ -1,0 +1,6 @@
+文件: payload.bin
+字节: 1718960
+MD5: 993f1b4ecf0871b42c7012390c0cc2bf
+SHA256: 5f90ddc9d99fecfccc0ba788efee99f095a724a668d9fcb6a5f3bf4d21e7c208
+分片: 5
+补丁 MD5: 5e873851d65287127ecac34b5fad289a
