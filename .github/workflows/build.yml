@@ -1,0 +1,84 @@
+name: build-cn
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build.yml'
+      - 'cn-l10n.patch'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Checkout helper repo
+        uses: actions/checkout@v4
+        with:
+          path: helper
+
+      - name: Checkout upstream nexHEN
+        uses: actions/checkout@v4
+        with:
+          repository: ItsJokerZz/nexHEN
+          path: src
+
+      - name: Apply Chinese translation patch
+        run: |
+          cd src
+          if [ -s ../helper/cn-l10n.patch ]; then
+            git apply --whitespace=nowarn ../helper/cn-l10n.patch
+            echo "::notice::中文补丁已应用"
+          else
+            echo "::notice::未发现补丁，编译官方原版"
+          fi
+
+      - name: Cache SDK downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ps-payload-sdk/downloads
+          key: sdk-downloads-llvm2314-v1
+          restore-keys: sdk-downloads-
+
+      - name: Install prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake meson wget xz-utils python3 zip
+          wget -q https://apt.llvm.org/llvm.sh
+          chmod +x llvm.sh
+          sudo ./llvm.sh 23
+          sudo apt-get install -y llvm-23 llvm-23-dev lld-23
+
+      - name: Set SDK environment
+        run: |
+          echo "DESTDIR=$RUNNER_TOOL_CACHE/ps4-sdk" >> $GITHUB_ENV
+          echo "PS4_PAYLOAD_SDK=$RUNNER_TOOL_CACHE/ps4-sdk" >> $GITHUB_ENV
+          echo "LLVM_CONFIG=/usr/bin/llvm-config-23" >> $GITHUB_ENV
+          echo "NO_SETENV=1" >> $GITHUB_ENV
+
+      - name: Build SDK and libc++
+        run: |
+          git clone --depth 1 https://github.com/ps-payload-dev/sdk.git /tmp/psd-sdk
+          cd /tmp/psd-sdk
+          make ps4 install
+          ./libcxx.sh ps4
+
+      - name: Build nexHEN for PS4
+        run: |
+          cd src
+          ./source/build_project.sh ps4 all
+
+      - name: Show output
+        if: always()
+        run: |
+          ls -la src/output/PS4/ || true
+          ls -la src/output/ || true
+
+      - name: Upload ELF
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexHEN-PS4-cn
+          path: |
+            src/output/PS4/nexHEN.elf
+            src/output/PS4/payload.bin
+          if-no-files-found: warn
