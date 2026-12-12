@@ -1,0 +1,552 @@
+make[1]: Entering directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk'
+make -j1 -C crt install
+make[2]: Entering directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/crt'
+mkdir -p build/ps4
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/crt.o shared/crt.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/syscall.o shared/syscall.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/klog.o shared/klog.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/nid.o shared/nid.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/kernel.o ps4/kernel.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/kernel_shared.o shared/kernel.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/rtld.o shared/rtld.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/rtld_so.o shared/rtld_so.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/rtld_sprx.o shared/rtld_sprx.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/rtld_payload.o shared/rtld_payload.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/rtld_dlfcn.o shared/rtld_dlfcn.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/mdbg.o shared/mdbg.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/patch.o ps4/patch.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -o build/ps4/kernel_procio.o ps4/kernel_procio.c
+/usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -fvisibility-nodllstorageclass=default -Wall -Werror -fms-extensions -Wno-microsoft-anon-tag -O1 -Ishared -Ips4 -I../include -MMD -MP -masm=intel -o build/ps4/_start.o shared/_start.S
+/usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -r  -o build/ps4/crt1.o build/ps4/crt.o build/ps4/syscall.o build/ps4/klog.o build/ps4/nid.o build/ps4/kernel.o build/ps4/kernel_shared.o build/ps4/rtld.o build/ps4/rtld_so.o build/ps4/rtld_sprx.o build/ps4/rtld_payload.o build/ps4/rtld_dlfcn.o build/ps4/mdbg.o build/ps4/patch.o build/ps4/kernel_procio.o build/ps4/_start.o
+/usr/lib/llvm-23/bin/llvm-ar -rsc build/ps4/crti.o
+/usr/lib/llvm-23/bin/llvm-ar -rsc build/ps4/crtn.o
+/usr/lib/llvm-23/bin/llvm-ar -rsc build/ps4/crtbegin.o
+/usr/lib/llvm-23/bin/llvm-ar -rsc build/ps4/crtend.o
+/usr/lib/llvm-23/bin/llvm-ar -rsc build/ps4/crtbeginS.o
+/usr/lib/llvm-23/bin/llvm-ar -rsc build/ps4/crtendS.o
+install -d "/opt/hostedtoolcache/ps4-sdk/target/lib"
+install build/ps4/crt1.o build/ps4/crti.o build/ps4/crtn.o build/ps4/crtbegin.o build/ps4/crtend.o build/ps4/crtbeginS.o build/ps4/crtendS.o "/opt/hostedtoolcache/ps4-sdk/target/lib"
+make[2]: Leaving directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/crt'
+make -j1 -C sce_stubs install
+make[2]: Entering directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/sce_stubs'
+mkdir -p build/ps4
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceAjm.o libSceAjm.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceAjm.sprx -o libSceAjm.so libSceAjm.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceAppContent.o libSceAppContent.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceAppContent.sprx -o libSceAppContent.so libSceAppContent.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceAppInstUtil.o libSceAppInstUtil.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceAppInstUtil.sprx -o libSceAppInstUtil.so libSceAppInstUtil.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceAt9Enc.o libSceAt9Enc.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceAt9Enc.sprx -o libSceAt9Enc.so libSceAt9Enc.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceAudio3d.o libSceAudio3d.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceAudio3d.sprx -o libSceAudio3d.so libSceAudio3d.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceAudioIn.o libSceAudioIn.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceAudioIn.sprx -o libSceAudioIn.so libSceAudioIn.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceAudioOut.o libSceAudioOut.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceAudioOut.sprx -o libSceAudioOut.so libSceAudioOut.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceAudiodec.o libSceAudiodec.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceAudiodec.sprx -o libSceAudiodec.so libSceAudiodec.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceAudiodecCpu.o libSceAudiodecCpu.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceAudiodecCpu.sprx -o libSceAudiodecCpu.so libSceAudiodecCpu.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceAudiodecCpuHevag.o libSceAudiodecCpuHevag.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceAudiodecCpuHevag.sprx -o libSceAudiodecCpuHevag.so libSceAudiodecCpuHevag.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceAvPlayer.o libSceAvPlayer.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceAvPlayer.sprx -o libSceAvPlayer.so libSceAvPlayer.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceBgft.o libSceBgft.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceBgft.sprx -o libSceBgft.so libSceBgft.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceCamera.o libSceCamera.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceCamera.sprx -o libSceCamera.so libSceCamera.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceCesCs.o libSceCesCs.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceCesCs.sprx -o libSceCesCs.so libSceCesCs.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceCommonDialog.o libSceCommonDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceCommonDialog.sprx -o libSceCommonDialog.so libSceCommonDialog.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceContentDelete.o libSceContentDelete.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceContentDelete.sprx -o libSceContentDelete.so libSceContentDelete.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceContentExport.o libSceContentExport.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceContentExport.sprx -o libSceContentExport.so libSceContentExport.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceContentSearch.o libSceContentSearch.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceContentSearch.sprx -o libSceContentSearch.so libSceContentSearch.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceConvertKeycode.o libSceConvertKeycode.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceConvertKeycode.sprx -o libSceConvertKeycode.so libSceConvertKeycode.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceDepth.o libSceDepth.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceDepth.sprx -o libSceDepth.so libSceDepth.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceErrorDialog.o libSceErrorDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceErrorDialog.sprx -o libSceErrorDialog.so libSceErrorDialog.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceFiber.o libSceFiber.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceFiber.sprx -o libSceFiber.so libSceFiber.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceFont.o libSceFont.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceFont.sprx -o libSceFont.so libSceFont.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceFontFt.o libSceFontFt.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceFontFt.sprx -o libSceFontFt.so libSceFontFt.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceFsInternalForVsh.o libSceFsInternalForVsh.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceFsInternalForVsh.sprx -o libSceFsInternalForVsh.so libSceFsInternalForVsh.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceGameLiveStreaming.o libSceGameLiveStreaming.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceGameLiveStreaming.sprx -o libSceGameLiveStreaming.so libSceGameLiveStreaming.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceGnmDriver.o libSceGnmDriver.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceGnmDriver.sprx -o libSceGnmDriver.so libSceGnmDriver.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceGnmDriverForNeoMode.o libSceGnmDriverForNeoMode.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceGnmDriverForNeoMode.sprx -o libSceGnmDriverForNeoMode.so libSceGnmDriverForNeoMode.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceHmd.o libSceHmd.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceHmd.sprx -o libSceHmd.so libSceHmd.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceHmdSetupDialog.o libSceHmdSetupDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceHmdSetupDialog.sprx -o libSceHmdSetupDialog.so libSceHmdSetupDialog.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceHttp.o libSceHttp.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceHttp.sprx -o libSceHttp.so libSceHttp.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceIme.o libSceIme.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceIme.sprx -o libSceIme.so libSceIme.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceImeBackend.o libSceImeBackend.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceImeBackend.sprx -o libSceImeBackend.so libSceImeBackend.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceImeDialog.o libSceImeDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceImeDialog.sprx -o libSceImeDialog.so libSceImeDialog.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceInvitationDialog.o libSceInvitationDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceInvitationDialog.sprx -o libSceInvitationDialog.so libSceInvitationDialog.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceIpmi.o libSceIpmi.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceIpmi.sprx -o libSceIpmi.so libSceIpmi.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceJpegDec.o libSceJpegDec.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceJpegDec.sprx -o libSceJpegDec.so libSceJpegDec.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceJpegEnc.o libSceJpegEnc.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceJpegEnc.sprx -o libSceJpegEnc.so libSceJpegEnc.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceJson2.o libSceJson2.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceJson2.sprx -o libSceJson2.so libSceJson2.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceKeyboard.o libSceKeyboard.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceKeyboard.sprx -o libSceKeyboard.so libSceKeyboard.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceLibcInternal.o libSceLibcInternal.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceLibcInternal.sprx -o libSceLibcInternal.so libSceLibcInternal.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceLoginDialog.o libSceLoginDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceLoginDialog.sprx -o libSceLoginDialog.so libSceLoginDialog.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceLoginService.o libSceLoginService.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceLoginService.sprx -o libSceLoginService.so libSceLoginService.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceM4aacEnc.o libSceM4aacEnc.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceM4aacEnc.sprx -o libSceM4aacEnc.so libSceM4aacEnc.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceMouse.o libSceMouse.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceMouse.sprx -o libSceMouse.so libSceMouse.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceMove.o libSceMove.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceMove.sprx -o libSceMove.so libSceMove.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceMoveTracker.o libSceMoveTracker.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceMoveTracker.sprx -o libSceMoveTracker.so libSceMoveTracker.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceMsgDialog.o libSceMsgDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceMsgDialog.sprx -o libSceMsgDialog.so libSceMsgDialog.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNet.o libSceNet.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNet.sprx -o libSceNet.so libSceNet.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNetCtl.o libSceNetCtl.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNetCtl.sprx -o libSceNetCtl.so libSceNetCtl.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNetCtlApDialog.o libSceNetCtlApDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNetCtlApDialog.sprx -o libSceNetCtlApDialog.so libSceNetCtlApDialog.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNgs2.o libSceNgs2.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNgs2.sprx -o libSceNgs2.so libSceNgs2.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpAuth.o libSceNpAuth.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpAuth.sprx -o libSceNpAuth.so libSceNpAuth.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpCommerce.o libSceNpCommerce.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpCommerce.sprx -o libSceNpCommerce.so libSceNpCommerce.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpCommon.o libSceNpCommon.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpCommon.sprx -o libSceNpCommon.so libSceNpCommon.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpFriendListDialog.o libSceNpFriendListDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpFriendListDialog.sprx -o libSceNpFriendListDialog.so libSceNpFriendListDialog.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpManager.o libSceNpManager.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpManager.sprx -o libSceNpManager.so libSceNpManager.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpMatching2.o libSceNpMatching2.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpMatching2.sprx -o libSceNpMatching2.so libSceNpMatching2.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpParty.o libSceNpParty.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpParty.sprx -o libSceNpParty.so libSceNpParty.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpProfileDialog.o libSceNpProfileDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpProfileDialog.sprx -o libSceNpProfileDialog.so libSceNpProfileDialog.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpSignaling.o libSceNpSignaling.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpSignaling.sprx -o libSceNpSignaling.so libSceNpSignaling.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpTrophy.o libSceNpTrophy.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpTrophy.sprx -o libSceNpTrophy.so libSceNpTrophy.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpTus.o libSceNpTus.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpTus.sprx -o libSceNpTus.so libSceNpTus.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpUtility.o libSceNpUtility.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpUtility.sprx -o libSceNpUtility.so libSceNpUtility.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceNpWebApi.o libSceNpWebApi.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceNpWebApi.sprx -o libSceNpWebApi.so libSceNpWebApi.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libScePad.o libScePad.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libScePad.sprx -o libScePad.so libScePad.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libScePadTracker.o libScePadTracker.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libScePadTracker.sprx -o libScePadTracker.so libScePadTracker.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libScePlayGo.o libScePlayGo.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libScePlayGo.sprx -o libScePlayGo.so libScePlayGo.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libScePlayGoDialog.o libScePlayGoDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libScePlayGoDialog.sprx -o libScePlayGoDialog.so libScePlayGoDialog.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libScePngDec.o libScePngDec.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libScePngDec.sprx -o libScePngDec.so libScePngDec.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libScePngEnc.o libScePngEnc.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libScePngEnc.sprx -o libScePngEnc.so libScePngEnc.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libScePosixForWebKit.o libScePosixForWebKit.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libScePosixForWebKit.sprx -o libScePosixForWebKit.so libScePosixForWebKit.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceRandom.o libSceRandom.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceRandom.sprx -o libSceRandom.so libSceRandom.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceRazorCpu.o libSceRazorCpu.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceRazorCpu.sprx -o libSceRazorCpu.so libSceRazorCpu.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceRegMgr.o libSceRegMgr.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceRegMgr.sprx -o libSceRegMgr.so libSceRegMgr.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceRemoteplay.o libSceRemoteplay.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceRemoteplay.sprx -o libSceRemoteplay.so libSceRemoteplay.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceRtc.o libSceRtc.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceRtc.sprx -o libSceRtc.so libSceRtc.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceRudp.o libSceRudp.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceRudp.sprx -o libSceRudp.so libSceRudp.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceSaveData.o libSceSaveData.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceSaveData.sprx -o libSceSaveData.so libSceSaveData.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceSaveDataDialog.o libSceSaveDataDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceSaveDataDialog.sprx -o libSceSaveDataDialog.so libSceSaveDataDialog.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceScreenShot.o libSceScreenShot.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceScreenShot.sprx -o libSceScreenShot.so libSceScreenShot.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceSharePlay.o libSceSharePlay.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceSharePlay.sprx -o libSceSharePlay.so libSceSharePlay.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceShareUtility.o libSceShareUtility.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceShareUtility.sprx -o libSceShareUtility.so libSceShareUtility.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceSigninDialog.o libSceSigninDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceSigninDialog.sprx -o libSceSigninDialog.so libSceSigninDialog.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceSocialScreen.o libSceSocialScreen.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceSocialScreen.sprx -o libSceSocialScreen.so libSceSocialScreen.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceSocialScreenDialog.o libSceSocialScreenDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceSocialScreenDialog.sprx -o libSceSocialScreenDialog.so libSceSocialScreenDialog.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceSsl.o libSceSsl.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceSsl.sprx -o libSceSsl.so libSceSsl.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceSysCore.o libSceSysCore.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceSysCore.sprx -o libSceSysCore.so libSceSysCore.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceSysmodule.o libSceSysmodule.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceSysmodule.sprx -o libSceSysmodule.so libSceSysmodule.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceSystemGesture.o libSceSystemGesture.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceSystemGesture.sprx -o libSceSystemGesture.so libSceSystemGesture.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceSystemService.o libSceSystemService.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceSystemService.sprx -o libSceSystemService.so libSceSystemService.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceUlt.o libSceUlt.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceUlt.sprx -o libSceUlt.so libSceUlt.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceUsbd.o libSceUsbd.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceUsbd.sprx -o libSceUsbd.so libSceUsbd.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceUserService.o libSceUserService.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceUserService.sprx -o libSceUserService.so libSceUserService.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceVdecsw.o libSceVdecsw.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceVdecsw.sprx -o libSceVdecsw.so libSceVdecsw.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceVideoOut.o libSceVideoOut.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceVideoOut.sprx -o libSceVideoOut.so libSceVideoOut.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceVideoRecording.o libSceVideoRecording.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceVideoRecording.sprx -o libSceVideoRecording.so libSceVideoRecording.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceVideodec2.o libSceVideodec2.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceVideodec2.sprx -o libSceVideodec2.so libSceVideodec2.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceVoice.o libSceVoice.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceVoice.sprx -o libSceVoice.so libSceVoice.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceVoiceQoS.o libSceVoiceQoS.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceVoiceQoS.sprx -o libSceVoiceQoS.so libSceVoiceQoS.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceVrServiceDialog.o libSceVrServiceDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceVrServiceDialog.sprx -o libSceVrServiceDialog.so libSceVrServiceDialog.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceVrTracker.o libSceVrTracker.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceVrTracker.sprx -o libSceVrTracker.so libSceVrTracker.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceWebBrowserDialog.o libSceWebBrowserDialog.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceWebBrowserDialog.sprx -o libSceWebBrowserDialog.so libSceWebBrowserDialog.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceXml.o libSceXml.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceXml.sprx -o libSceXml.so libSceXml.o
+cd shared && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libSceZlib.o libSceZlib.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libSceZlib.sprx -o libSceZlib.so libSceZlib.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libkernel_web.o libkernel_web.c
+/usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libkernel_web.sprx -o build/ps4/libdl.so build/ps4/libkernel_web.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libkernel.o libkernel.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libkernel.sprx -o libkernel.so libkernel.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libkernel_sys.o libkernel_sys.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libkernel_sys.sprx -o libkernel_sys.so libkernel_sys.o
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libkernel_web.sprx -o libkernel_web.so libkernel_web.o
+cd ps4 && /usr/lib/llvm-23/bin/clang -c -ffreestanding -fno-builtin -nostdlib -fPIC -target x86_64-scei-ps4 -fno-plt -fno-stack-protector -Wall -Werror -fvisibility-nodllstorageclass=default -o ../build/ps4/libmonosgen-2.0.o libmonosgen-2.0.c
+cd build/ps4 && /usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libmonosgen-2.0.sprx -o libmonosgen-2.0.so libmonosgen-2.0.o
+/usr/lib/llvm-23/bin/ld.lld -m elf_x86_64 -shared -soname libkernel_web.sprx -o build/ps4/libpthread.so build/ps4/libkernel_web.o
+install -d "/opt/hostedtoolcache/ps4-sdk/target/lib"
+install build/ps4/libSceAjm.so build/ps4/libSceAppContent.so build/ps4/libSceAppInstUtil.so build/ps4/libSceAt9Enc.so build/ps4/libSceAudio3d.so build/ps4/libSceAudioIn.so build/ps4/libSceAudioOut.so build/ps4/libSceAudiodec.so build/ps4/libSceAudiodecCpu.so build/ps4/libSceAudiodecCpuHevag.so build/ps4/libSceAvPlayer.so build/ps4/libSceBgft.so build/ps4/libSceCamera.so build/ps4/libSceCesCs.so build/ps4/libSceCommonDialog.so build/ps4/libSceContentDelete.so build/ps4/libSceContentExport.so build/ps4/libSceContentSearch.so build/ps4/libSceConvertKeycode.so build/ps4/libSceDepth.so build/ps4/libSceErrorDialog.so build/ps4/libSceFiber.so build/ps4/libSceFont.so build/ps4/libSceFontFt.so build/ps4/libSceFsInternalForVsh.so build/ps4/libSceGameLiveStreaming.so build/ps4/libSceGnmDriver.so build/ps4/libSceGnmDriverForNeoMode.so build/ps4/libSceHmd.so build/ps4/libSceHmdSetupDialog.so build/ps4/libSceHttp.so build/ps4/libSceIme.so build/ps4/libSceImeBackend.so build/ps4/libSceImeDialog.so build/ps4/libSceInvitationDialog.so build/ps4/libSceIpmi.so build/ps4/libSceJpegDec.so build/ps4/libSceJpegEnc.so build/ps4/libSceJson2.so build/ps4/libSceKeyboard.so build/ps4/libSceLibcInternal.so build/ps4/libSceLoginDialog.so build/ps4/libSceLoginService.so build/ps4/libSceM4aacEnc.so build/ps4/libSceMouse.so build/ps4/libSceMove.so build/ps4/libSceMoveTracker.so build/ps4/libSceMsgDialog.so build/ps4/libSceNet.so build/ps4/libSceNetCtl.so build/ps4/libSceNetCtlApDialog.so build/ps4/libSceNgs2.so build/ps4/libSceNpAuth.so build/ps4/libSceNpCommerce.so build/ps4/libSceNpCommon.so build/ps4/libSceNpFriendListDialog.so build/ps4/libSceNpManager.so build/ps4/libSceNpMatching2.so build/ps4/libSceNpParty.so build/ps4/libSceNpProfileDialog.so build/ps4/libSceNpSignaling.so build/ps4/libSceNpTrophy.so build/ps4/libSceNpTus.so build/ps4/libSceNpUtility.so build/ps4/libSceNpWebApi.so build/ps4/libScePad.so build/ps4/libScePadTracker.so build/ps4/libScePlayGo.so build/ps4/libScePlayGoDialog.so build/ps4/libScePngDec.so build/ps4/libScePngEnc.so build/ps4/libScePosixForWebKit.so build/ps4/libSceRandom.so build/ps4/libSceRazorCpu.so build/ps4/libSceRegMgr.so build/ps4/libSceRemoteplay.so build/ps4/libSceRtc.so build/ps4/libSceRudp.so build/ps4/libSceSaveData.so build/ps4/libSceSaveDataDialog.so build/ps4/libSceScreenShot.so build/ps4/libSceSharePlay.so build/ps4/libSceShareUtility.so build/ps4/libSceSigninDialog.so build/ps4/libSceSocialScreen.so build/ps4/libSceSocialScreenDialog.so build/ps4/libSceSsl.so build/ps4/libSceSysCore.so build/ps4/libSceSysmodule.so build/ps4/libSceSystemGesture.so build/ps4/libSceSystemService.so build/ps4/libSceUlt.so build/ps4/libSceUsbd.so build/ps4/libSceUserService.so build/ps4/libSceVdecsw.so build/ps4/libSceVideoOut.so build/ps4/libSceVideoRecording.so build/ps4/libSceVideodec2.so build/ps4/libSceVoice.so build/ps4/libSceVoiceQoS.so build/ps4/libSceVrServiceDialog.so build/ps4/libSceVrTracker.so build/ps4/libSceWebBrowserDialog.so build/ps4/libSceXml.so build/ps4/libSceZlib.so build/ps4/libdl.so build/ps4/libkernel.so build/ps4/libkernel_sys.so build/ps4/libkernel_web.so build/ps4/libmonosgen-2.0.so build/ps4/libpthread.so "/opt/hostedtoolcache/ps4-sdk/target/lib"
+for l in ; do ln -sf ${l%%:*} "/opt/hostedtoolcache/ps4-sdk/target/lib/${l##*:}"; done
+rm build/ps4/libSceVideodec2.o build/ps4/libSceNpSignaling.o build/ps4/libSceAjm.o build/ps4/libSceMsgDialog.o build/ps4/libSceNpManager.o build/ps4/libSceIpmi.o build/ps4/libSceAudiodecCpuHevag.o build/ps4/libSceCamera.o build/ps4/libSceFsInternalForVsh.o build/ps4/libSceFiber.o build/ps4/libSceVdecsw.o build/ps4/libSceSaveDataDialog.o build/ps4/libSceSsl.o build/ps4/libSceFontFt.o build/ps4/libSceNetCtl.o build/ps4/libSceNpWebApi.o build/ps4/libSceInvitationDialog.o build/ps4/libSceAppInstUtil.o build/ps4/libSceNpAuth.o build/ps4/libSceGnmDriverForNeoMode.o build/ps4/libSceRtc.o build/ps4/libmonosgen-2.0.o build/ps4/libSceContentExport.o build/ps4/libSceCesCs.o build/ps4/libSceLoginService.o build/ps4/libSceSharePlay.o build/ps4/libSceVideoOut.o build/ps4/libSceLoginDialog.o build/ps4/libSceMouse.o build/ps4/libSceNgs2.o build/ps4/libSceNet.o build/ps4/libScePadTracker.o build/ps4/libSceWebBrowserDialog.o build/ps4/libSceNpFriendListDialog.o build/ps4/libSceShareUtility.o build/ps4/libSceAppContent.o build/ps4/libSceAudiodec.o build/ps4/libSceImeDialog.o build/ps4/libSceVrTracker.o build/ps4/libSceIme.o build/ps4/libSceHmdSetupDialog.o build/ps4/libSceMove.o build/ps4/libSceNpUtility.o build/ps4/libSceRemoteplay.o build/ps4/libSceGnmDriver.o build/ps4/libSceRudp.o build/ps4/libSceContentDelete.o build/ps4/libSceDepth.o build/ps4/libkernel_sys.o build/ps4/libSceM4aacEnc.o build/ps4/libSceNpCommerce.o build/ps4/libSceCommonDialog.o build/ps4/libSceMoveTracker.o build/ps4/libSceHmd.o build/ps4/libSceSysmodule.o build/ps4/libSceSocialScreenDialog.o build/ps4/libSceNpMatching2.o build/ps4/libScePngDec.o build/ps4/libSceSystemGesture.o build/ps4/libScePad.o build/ps4/libSceImeBackend.o build/ps4/libScePosixForWebKit.o build/ps4/libSceRegMgr.o build/ps4/libSceKeyboard.o build/ps4/libSceAudio3d.o build/ps4/libSceHttp.o build/ps4/libSceAudioIn.o build/ps4/libSceSysCore.o build/ps4/libSceSystemService.o build/ps4/libSceUsbd.o build/ps4/libSceJson2.o build/ps4/libSceScreenShot.o build/ps4/libSceZlib.o build/ps4/libSceBgft.o build/ps4/libSceRandom.o build/ps4/libSceLibcInternal.o build/ps4/libSceNpTrophy.o build/ps4/libScePlayGoDialog.o build/ps4/libSceUserService.o build/ps4/libSceNpParty.o build/ps4/libSceJpegDec.o build/ps4/libSceXml.o build/ps4/libScePngEnc.o build/ps4/libSceFont.o build/ps4/libSceNpCommon.o build/ps4/libSceNpTus.o build/ps4/libSceGameLiveStreaming.o build/ps4/libSceAudioOut.o build/ps4/libSceVideoRecording.o build/ps4/libSceContentSearch.o build/ps4/libSceJpegEnc.o build/ps4/libSceSocialScreen.o build/ps4/libSceVrServiceDialog.o build/ps4/libSceVoiceQoS.o build/ps4/libSceRazorCpu.o build/ps4/libSceSaveData.o build/ps4/libSceSigninDialog.o build/ps4/libSceAudiodecCpu.o build/ps4/libSceConvertKeycode.o build/ps4/libSceAt9Enc.o build/ps4/libkernel.o build/ps4/libSceNetCtlApDialog.o build/ps4/libScePlayGo.o build/ps4/libSceAvPlayer.o build/ps4/libSceNpProfileDialog.o build/ps4/libSceUlt.o build/ps4/libSceVoice.o build/ps4/libSceErrorDialog.o
+make[2]: Leaving directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/sce_stubs'
+make -j1 -C libc install
+make[2]: Entering directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/libc'
+mkdir -p build/ps4
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/__flt_rounds.o __flt_rounds.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/__xuname.o __xuname.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/access.o access.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/aio.o aio.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/aio_fsync.o aio_fsync.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/aligned_alloc.o aligned_alloc.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/arc4random.o arc4random.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/asctime_r.o asctime_r.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/assert.o assert.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/backtrace.o backtrace.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/call_once.o call_once.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/chflagsat.o chflagsat.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/chown.o chown.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/closefrom.o closefrom.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/cnd.o cnd.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/copy_file_range.o copy_file_range.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/ctime_r.o ctime_r.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/cxa_uncaught_exceptions.o cxa_uncaught_exceptions.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/dirfd.o dirfd.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/dlfcn.o dlfcn.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/dprintf.o dprintf.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/emutls.o emutls.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/execlp.o execlp.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/fchdir.o fchdir.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/fchmodat.o fchmodat.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/fchownat.o fchownat.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/fexecve.o fexecve.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/fflush_unlocked.o fflush_unlocked.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/ffs.o ffs.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/ffsl.o ffsl.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/ffsll.o ffsll.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/fls.o fls.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/flsl.o flsl.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/flsll.o flsll.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/fnmatch.o fnmatch.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/fork.o fork.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/fstatat.o fstatat.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/fts.o fts.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/futimesat.o futimesat.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/getcwd.o getcwd.c
+getcwd.c:60:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   60 | getcwd(pt, size)
+      | ^
+1 warning generated.
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/getfsstat.o getfsstat.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/getloadavg.o getloadavg.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/getmntinfo.o getmntinfo.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/getpgid.o getpgid.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/gmtime.o gmtime.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/grp.o grp.c
+grp.c:24:2: warning: "getgrnam() not implemented" [-W#warnings]
+   24 | #warning "getgrnam() not implemented"
+      |  ^
+grp.c:31:2: warning: "getgrgid() not implemented" [-W#warnings]
+   31 | #warning "getgrgid() not implemented"
+      |  ^
+grp.c:39:2: warning: "getgrnam_r() not implemented" [-W#warnings]
+   39 | #warning "getgrnam_r() not implemented"
+      |  ^
+grp.c:48:2: warning: "getgrgid_r() not implemented" [-W#warnings]
+   48 | #warning "getgrgid_r() not implemented"
+      |  ^
+4 warnings generated.
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/if_indextoname.o if_indextoname.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/if_nametoindex.o if_nametoindex.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/isatty.o isatty.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/kenv.o kenv.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/killpg.o killpg.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/lchflags.o lchflags.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/lchmod.o lchmod.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/link.o link.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/linkat.o linkat.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/localtime.o localtime.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/mbsnrtowcs.o mbsnrtowcs.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/memccpy.o memccpy.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/minherit.o minherit.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/mkdirat.o mkdirat.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/mkfifo.o mkfifo.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/mkfifoat.o mkfifoat.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/mknod.o mknod.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/mktemp.o mktemp.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/mman.o mman.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/mount.o mount.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/mtx.o mtx.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/netdb.o netdb.c
+netdb.c:600:2: warning: "getservbyname_r() not implemented" [-W#warnings]
+  600 | #warning "getservbyname_r() not implemented"
+      |  ^
+1 warning generated.
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/nftw.o nftw.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/nl_langinfo.o nl_langinfo.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/no-locale.o no-locale.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/openat.o openat.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/passwd.o passwd.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/pathconf.o pathconf.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/pipe2.o pipe2.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/pmadvise.o pmadvise.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/popen.o popen.c
+popen.c:22:2: warning: "popen() not implemented" [-W#warnings]
+   22 | #warning "popen() not implemented"
+      |  ^
+popen.c:29:2: warning: "pclose() not implemented" [-W#warnings]
+   29 | #warning "pclose() not implemented"
+      |  ^
+2 warnings generated.
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/posix_fadvise.o posix_fadvise.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/posix_fallocate.o posix_fallocate.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/posix_openpt.o posix_openpt.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/ppoll.o ppoll.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/ptrace.o ptrace.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/qsort_r.o qsort_r.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/quotactl.o quotactl.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/readlinkat.o readlinkat.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/reallocarray.o reallocarray.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/recvmmsg.o recvmmsg.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/regcomp.o regcomp.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/regerror.o regerror.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/regexec.o regexec.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/regfree.o regfree.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/renameat.o renameat.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/rfork.o rfork.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/scandir.o scandir.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/semctl.o semctl.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/sendmmsg.o sendmmsg.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/setbuffer.o setbuffer.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/setgid.o setgid.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/setpgid.o setpgid.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/setresuid.o setresuid.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/setsid.o setsid.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/statfs.o statfs.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/strcasecmp.o strcasecmp.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/strcasestr.o strcasestr.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/strsignal.o strsignal.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/syscall.o syscall.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/syscalls.o syscalls.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/syslog.o syslog.c
+syslog.c:23:2: warning: "vsyslog() not implemented" [-W#warnings]
+   23 | #warning "vsyslog() not implemented"
+      |  ^
+syslog.c:39:2: warning: "openlog() not implemented" [-W#warnings]
+   39 | #warning "openlog() not implemented"
+      |  ^
+syslog.c:45:2: warning: "closelog() not implemented" [-W#warnings]
+   45 | #warning "closelog() not implemented"
+      |  ^
+syslog.c:51:2: warning: "setlogmask() not implemented" [-W#warnings]
+   51 | #warning "setlogmask() not implemented"
+      |  ^
+4 warnings generated.
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/tdelete.o tdelete.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/termios.o termios.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/tfind.o tfind.c
+tfind.c:28:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   28 | tfind(vkey, vrootp, compar)
+      | ^
+1 warning generated.
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/thr_self.o thr_self.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/thrd.o thrd.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/times.o times.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/tmpfile.o tmpfile.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/tmpnam.o tmpnam.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/tsearch.o tsearch.c
+tsearch.c:28:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   28 | tsearch(vkey, vrootp, compar)
+      | ^
+1 warning generated.
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/tss.o tss.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/twalk.o twalk.c
+twalk.c:31:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   31 | trecurse(root, action, level)
+      | ^
+twalk.c:52:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   52 | twalk(vroot, action)
+      | ^
+2 warnings generated.
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/umadsk.o umadsk.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/unlinkat.o unlinkat.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/utimensat.o utimensat.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/wait6.o wait6.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/wcsnrtombs.o wcsnrtombs.c
+cd ps4 && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -I../shared -c -o ../build/ps4/yield.o yield.c
+cd shared && /usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../../include/freebsd/9.3 -isystem ../../include -fvisibility-nodllstorageclass=default -O1 -c -o ../build/ps4/_setjmp.o _setjmp.S
+/usr/lib/llvm-23/bin/llvm-ar -rsc build/ps4/libc.a build/ps4/__flt_rounds.o build/ps4/__xuname.o build/ps4/access.o build/ps4/aio.o build/ps4/aio_fsync.o build/ps4/aligned_alloc.o build/ps4/arc4random.o build/ps4/asctime_r.o build/ps4/assert.o build/ps4/backtrace.o build/ps4/call_once.o build/ps4/chflagsat.o build/ps4/chown.o build/ps4/closefrom.o build/ps4/cnd.o build/ps4/copy_file_range.o build/ps4/ctime_r.o build/ps4/cxa_uncaught_exceptions.o build/ps4/dirfd.o build/ps4/dlfcn.o build/ps4/dprintf.o build/ps4/emutls.o build/ps4/execlp.o build/ps4/fchdir.o build/ps4/fchmodat.o build/ps4/fchownat.o build/ps4/fexecve.o build/ps4/fflush_unlocked.o build/ps4/ffs.o build/ps4/ffsl.o build/ps4/ffsll.o build/ps4/fls.o build/ps4/flsl.o build/ps4/flsll.o build/ps4/fnmatch.o build/ps4/fork.o build/ps4/fstatat.o build/ps4/fts.o build/ps4/futimesat.o build/ps4/getcwd.o build/ps4/getfsstat.o build/ps4/getloadavg.o build/ps4/getmntinfo.o build/ps4/getpgid.o build/ps4/gmtime.o build/ps4/grp.o build/ps4/if_indextoname.o build/ps4/if_nametoindex.o build/ps4/isatty.o build/ps4/kenv.o build/ps4/killpg.o build/ps4/lchflags.o build/ps4/lchmod.o build/ps4/link.o build/ps4/linkat.o build/ps4/localtime.o build/ps4/mbsnrtowcs.o build/ps4/memccpy.o build/ps4/minherit.o build/ps4/mkdirat.o build/ps4/mkfifo.o build/ps4/mkfifoat.o build/ps4/mknod.o build/ps4/mktemp.o build/ps4/mman.o build/ps4/mount.o build/ps4/mtx.o build/ps4/netdb.o build/ps4/nftw.o build/ps4/nl_langinfo.o build/ps4/no-locale.o build/ps4/openat.o build/ps4/passwd.o build/ps4/pathconf.o build/ps4/pipe2.o build/ps4/pmadvise.o build/ps4/popen.o build/ps4/posix_fadvise.o build/ps4/posix_fallocate.o build/ps4/posix_openpt.o build/ps4/ppoll.o build/ps4/ptrace.o build/ps4/qsort_r.o build/ps4/quotactl.o build/ps4/readlinkat.o build/ps4/reallocarray.o build/ps4/recvmmsg.o build/ps4/regcomp.o build/ps4/regerror.o build/ps4/regexec.o build/ps4/regfree.o build/ps4/renameat.o build/ps4/rfork.o build/ps4/scandir.o build/ps4/semctl.o build/ps4/sendmmsg.o build/ps4/setbuffer.o build/ps4/setgid.o build/ps4/setpgid.o build/ps4/setresuid.o build/ps4/setsid.o build/ps4/statfs.o build/ps4/strcasecmp.o build/ps4/strcasestr.o build/ps4/strsignal.o build/ps4/syscall.o build/ps4/syscalls.o build/ps4/syslog.o build/ps4/tdelete.o build/ps4/termios.o build/ps4/tfind.o build/ps4/thr_self.o build/ps4/thrd.o build/ps4/times.o build/ps4/tmpfile.o build/ps4/tmpnam.o build/ps4/tsearch.o build/ps4/tss.o build/ps4/twalk.o build/ps4/umadsk.o build/ps4/unlinkat.o build/ps4/utimensat.o build/ps4/wait6.o build/ps4/wcsnrtombs.o build/ps4/yield.o build/ps4/_setjmp.o
+/usr/lib/llvm-23/bin/llvm-ar -rsc build/ps4/libdl.a
+/usr/lib/llvm-23/bin/llvm-ar -rsc build/ps4/libpthread.a
+install -d "/opt/hostedtoolcache/ps4-sdk/target/lib"
+install build/ps4/libc.a "/opt/hostedtoolcache/ps4-sdk/target/lib"
+install build/ps4/libdl.a "/opt/hostedtoolcache/ps4-sdk/target/lib"
+install build/ps4/libpthread.a "/opt/hostedtoolcache/ps4-sdk/target/lib"
+make[2]: Leaving directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/libc'
+make -j1 -C libufs install
+make[2]: Entering directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/libufs'
+mkdir -p build/ps4
+/usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../include/freebsd/9.3 -fvisibility-nodllstorageclass=default -O1 -D_LIBUFS -c -o build/ps4/block.o block.c
+/usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../include/freebsd/9.3 -fvisibility-nodllstorageclass=default -O1 -D_LIBUFS -c -o build/ps4/cgroup.o cgroup.c
+cgroup.c:103:25: warning: passing 'u_int32_t[8]' (aka 'unsigned int[8]') to parameter of type 'int32_t *' (aka 'int *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  103 |                 ffs_fragacct(fs, blk, cgp->cg_frsum, -1);
+      |                                       ^~~~~~~~~~~~~
+../include/freebsd/9.3/libufs.h:142:45: note: passing argument to parameter here
+  142 | void    ffs_fragacct(struct fs *, int, int32_t [], int);
+      |                                                ^
+cgroup.c:117:25: warning: passing 'u_int32_t[8]' (aka 'unsigned int[8]') to parameter of type 'int32_t *' (aka 'int *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  117 |                 ffs_fragacct(fs, blk, cgp->cg_frsum, 1);
+      |                                       ^~~~~~~~~~~~~
+../include/freebsd/9.3/libufs.h:142:45: note: passing argument to parameter here
+  142 | void    ffs_fragacct(struct fs *, int, int32_t [], int);
+      |                                                ^
+2 warnings generated.
+/usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../include/freebsd/9.3 -fvisibility-nodllstorageclass=default -O1 -D_LIBUFS -c -o build/ps4/ffs_subr.o ffs_subr.c
+ffs_subr.c:134:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  134 | ffs_fragacct(fs, fragmap, fraglist, cnt)
+      | ^
+ffs_subr.c:170:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  170 | ffs_isblock(fs, cp, h)
+      | ^
+ffs_subr.c:202:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  202 | ffs_isfreeblock(fs, cp, h)
+      | ^
+ffs_subr.c:230:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  230 | ffs_clrblock(fs, cp, h)
+      | ^
+ffs_subr.c:261:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  261 | ffs_setblock(fs, cp, h)
+      | ^
+ffs_subr.c:295:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  295 | ffs_clusteracct(fs, cgp, blkno, cnt)
+      | ^
+6 warnings generated.
+/usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../include/freebsd/9.3 -fvisibility-nodllstorageclass=default -O1 -D_LIBUFS -c -o build/ps4/ffs_tables.o ffs_tables.c
+/usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../include/freebsd/9.3 -fvisibility-nodllstorageclass=default -O1 -D_LIBUFS -c -o build/ps4/inode.o inode.c
+/usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../include/freebsd/9.3 -fvisibility-nodllstorageclass=default -O1 -D_LIBUFS -c -o build/ps4/sblock.o sblock.c
+sblock.c:118:20: warning: assigning to 'int32_t *' (aka 'int *') from 'uint32_t *' (aka 'unsigned int *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  118 |         fs->fs_maxcluster = (uint32_t *)space;
+      |                           ^ ~~~~~~~~~~~~~~~~~
+1 warning generated.
+/usr/lib/llvm-23/bin/clang -target x86_64-scei-ps4 -fPIC  -fno-plt -fno-stack-protector -nobuiltininc -isystem ../include/freebsd/9.3 -fvisibility-nodllstorageclass=default -O1 -D_LIBUFS -c -o build/ps4/type.o type.c
+/usr/lib/llvm-23/bin/llvm-ar -rsc build/ps4/libufs.a build/ps4/block.o build/ps4/cgroup.o build/ps4/ffs_subr.o build/ps4/ffs_tables.o build/ps4/inode.o build/ps4/sblock.o build/ps4/type.o
+install -d "/opt/hostedtoolcache/ps4-sdk/target/lib"
+install build/ps4/libufs.a "/opt/hostedtoolcache/ps4-sdk/target/lib"
+make[2]: Leaving directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/libufs'
+make -j1 -C include install
+make[2]: Entering directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/include'
+install -d "/opt/hostedtoolcache/ps4-sdk/target/include/ps4"
+tar -C freebsd/9.3 -cf - . | tar -C "/opt/hostedtoolcache/ps4-sdk/target/include" -xof -
+tar -C khronos -cf - . | tar -C "/opt/hostedtoolcache/ps4-sdk/target/include" -xof -
+tar -C shared -cf - . | tar -C "/opt/hostedtoolcache/ps4-sdk/target/include/ps4" -xof -
+tar -C ps4 -cf - . | tar -C "/opt/hostedtoolcache/ps4-sdk/target/include/ps4" -xof -
+install -d "/opt/hostedtoolcache/ps4-sdk/target/user/homebrew/include"
+ln -sfn user/homebrew/include "/opt/hostedtoolcache/ps4-sdk/target/include_common"
+make[2]: Leaving directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/include'
+make -j1 -C host install
+make[2]: Entering directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/host'
+install -d "/opt/hostedtoolcache/ps4-sdk"
+install -d "/opt/hostedtoolcache/ps4-sdk/bin"
+for f in bin/@PREFIX@-cmake bin/@PREFIX@-llvm bin/@PREFIX@-meson bin/@PREFIX@-llvm-config bin/@PREFIX@-clang bin/@PREFIX@-clang++ bin/@PREFIX@-deploy bin/@PREFIX@-@LINKER@ bin/@PREFIX@-pkg-config bin/@PREFIX@-nid bin/@PREFIX@-fetchpkg bin/@PREFIX@-cross-fix-root bin/@PREFIX@-setenv; do n=$(basename "$f" | sed -E -e '/^#@ps5$/,/^#@end$/d' -e '/^#@(ps4|ps5|end)$/d' -e 's/@PREFIX_UC@/ORBIS/g' -e 's/@PREFIX@/orbis/g' -e 's/@PLATFORM_UC@/PS4/g' -e 's/@PLATFORM@/ps4/g' -e 's/@VENDOR@/scei/g' -e 's/@LINKER@/ld/g'); sed -E -e '/^#@ps5$/,/^#@end$/d' -e '/^#@(ps4|ps5|end)$/d' -e 's/@PREFIX_UC@/ORBIS/g' -e 's/@PREFIX@/orbis/g' -e 's/@PLATFORM_UC@/PS4/g' -e 's/@PLATFORM@/ps4/g' -e 's/@VENDOR@/scei/g' -e 's/@LINKER@/ld/g' "$f" > "/opt/hostedtoolcache/ps4-sdk/bin/$n" && chmod 755 "/opt/hostedtoolcache/ps4-sdk/bin/$n" || exit 1; done
+install -d "/opt/hostedtoolcache/ps4-sdk"
+install -d "/opt/hostedtoolcache/ps4-sdk/bin"
+ln -sf orbis-llvm "/opt/hostedtoolcache/ps4-sdk/bin/llvm-ar"
+ln -sf orbis-llvm "/opt/hostedtoolcache/ps4-sdk/bin/llvm-nm"
+ln -sf orbis-llvm "/opt/hostedtoolcache/ps4-sdk/bin/llvm-objcopy"
+ln -sf orbis-llvm "/opt/hostedtoolcache/ps4-sdk/bin/llvm-ranlib"
+ln -sf orbis-llvm "/opt/hostedtoolcache/ps4-sdk/bin/llvm-strip"
+ln -sf orbis-llvm "/opt/hostedtoolcache/ps4-sdk/bin/clang"
+ln -sf orbis-llvm "/opt/hostedtoolcache/ps4-sdk/bin/clang++"
+ln -sf orbis-llvm "/opt/hostedtoolcache/ps4-sdk/bin/clang-cpp"
+ln -sf orbis-llvm "/opt/hostedtoolcache/ps4-sdk/bin/ld.lld"
+ln -sf llvm-ar "/opt/hostedtoolcache/ps4-sdk/bin/orbis-ar"
+ln -sf llvm-nm "/opt/hostedtoolcache/ps4-sdk/bin/orbis-nm"
+ln -sf llvm-objcopy "/opt/hostedtoolcache/ps4-sdk/bin/orbis-objcopy"
+ln -sf llvm-ranlib "/opt/hostedtoolcache/ps4-sdk/bin/orbis-ranlib"
+ln -sf llvm-strip "/opt/hostedtoolcache/ps4-sdk/bin/orbis-strip"
+ln -sf orbis-clang "/opt/hostedtoolcache/ps4-sdk/bin/orbis-as"
+install -d "/opt/hostedtoolcache/ps4-sdk"
+install -d "/opt/hostedtoolcache/ps4-sdk/ldscripts"
+install elf_x86_64.x "/opt/hostedtoolcache/ps4-sdk/ldscripts"
+install -d "/opt/hostedtoolcache/ps4-sdk/target/lib"
+ln -sf ../../ldscripts/elf_x86_64.x "/opt/hostedtoolcache/ps4-sdk/target/lib/main.script"
+ln -sf ../../ldscripts/elf_x86_64.x "/opt/hostedtoolcache/ps4-sdk/target/lib/prx.script"
+install -d "/opt/hostedtoolcache/ps4-sdk"
+install -d "/opt/hostedtoolcache/ps4-sdk/toolchain"
+for f in toolchain/@PREFIX@.sh toolchain/@PREFIX@.mk toolchain/@PREFIX@.cmake toolchain/@PREFIX@.ini; do n=$(basename "$f" | sed -E -e '/^#@ps5$/,/^#@end$/d' -e '/^#@(ps4|ps5|end)$/d' -e 's/@PREFIX_UC@/ORBIS/g' -e 's/@PREFIX@/orbis/g' -e 's/@PLATFORM_UC@/PS4/g' -e 's/@PLATFORM@/ps4/g' -e 's/@VENDOR@/scei/g' -e 's/@LINKER@/ld/g'); sed -E -e '/^#@ps5$/,/^#@end$/d' -e '/^#@(ps4|ps5|end)$/d' -e 's/@PREFIX_UC@/ORBIS/g' -e 's/@PREFIX@/orbis/g' -e 's/@PLATFORM_UC@/PS4/g' -e 's/@PLATFORM@/ps4/g' -e 's/@VENDOR@/scei/g' -e 's/@LINKER@/ld/g' "$f" > "/opt/hostedtoolcache/ps4-sdk/toolchain/$n" && chmod 755 "/opt/hostedtoolcache/ps4-sdk/toolchain/$n" || exit 1; done
+make[2]: Leaving directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/host'
+make -C samples install "DESTDIR=/opt/hostedtoolcache/ps4-sdk"
+make[2]: Entering directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/samples'
+install -d "/opt/hostedtoolcache/ps4-sdk/samples"
+tar -C shared --exclude=build --exclude='*.elf' --exclude='*.o' --exclude='*.so' --exclude=eboot.bin -cf - . | tar -C "/opt/hostedtoolcache/ps4-sdk/samples" -xof -
+tar -C ps4 --exclude=build --exclude='*.elf' --exclude='*.o' --exclude='*.so' --exclude=eboot.bin -cf - . | tar -C "/opt/hostedtoolcache/ps4-sdk/samples" -xof -
+install -m 644 Makefile sample.mk "/opt/hostedtoolcache/ps4-sdk/samples"
+install -m 644 ../platforms.mk "/opt/hostedtoolcache/ps4-sdk/samples"
+make[2]: Leaving directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk/samples'
+make[1]: Leaving directory '/home/runner/work/nexHEN-cn/nexHEN-cn/.sdk'
+make: Nothing to be done for 'install'.
