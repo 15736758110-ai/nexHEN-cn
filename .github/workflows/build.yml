@@ -25,14 +25,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
-      # runner 上下文不能在 job 级 env 里求值，必须在步骤里用 $RUNNER_TOOL_CACHE / $RUNNER_TEMP
+      # runner 上下文不能在 job 级 env 里求值；SDK 装在工作区内可写目录，避免 tool_cache 下缓存保存失败
       - name: 初始化环境变量与日志目录
         run: |
-          echo "PS4_PAYLOAD_SDK=$RUNNER_TOOL_CACHE/ps4-sdk" >> "$GITHUB_ENV"
+          echo "PS4_PAYLOAD_SDK=$GITHUB_WORKSPACE/.ps4-sdk" >> "$GITHUB_ENV"
           echo "LLVM_CONFIG=/usr/bin/llvm-config-23" >> "$GITHUB_ENV"
           echo "LOGDIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/ci-logs"
-          echo "SDK 目标目录: $RUNNER_TOOL_CACHE/ps4-sdk"
+          echo "SDK 目标目录: $GITHUB_WORKSPACE/.ps4-sdk"
           echo "日志目录: $RUNNER_TEMP/ci-logs"
 
       - name: 拉取本仓库（用于回传日志）
@@ -71,7 +71,7 @@ jobs:
         id: sdk
         uses: actions/cache/restore@v4
         with:
-          path: ${{ runner.tool_cache }}/ps4-sdk
+          path: ${{ github.workspace }}/.ps4-sdk
           key: ${{ env.SDK_CACHE_KEY }}
           restore-keys: |
             ps4sdk-
@@ -99,6 +99,7 @@ jobs:
         run: |
           set -euo pipefail
           export DESTDIR="$PS4_PAYLOAD_SDK"
+          mkdir -p "$DESTDIR"
           make ps4 install NO_SETENV=1 2>&1 | tee "$LOGDIR/04-sdk-make.log"
           ./libcxx.sh ps4 2>&1 | tee "$LOGDIR/05-sdk-libcxx.log"
 
@@ -129,7 +130,7 @@ jobs:
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
-          path: ${{ runner.tool_cache }}/ps4-sdk
+          path: ${{ github.workspace }}/.ps4-sdk
           key: ${{ env.SDK_CACHE_KEY }}
 
       - name: 编译 nexHEN（PS4）
