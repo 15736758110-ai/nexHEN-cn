@@ -1,0 +1,1496 @@
+diff --git a/source/common/assets/config.ini b/source/common/assets/config.ini
+index 92ad41b..f8b0b48 100644
+--- a/source/common/assets/config.ini
++++ b/source/common/assets/config.ini
+@@ -1,10 +1,10 @@
+-; Semi-colons as well as # can be used for commenting lines.
+-; Values are true, false or whole numbers. The toolbox rewrites this file
+-; when a setting changes, so only these comment lines are kept.
++; 注释行可以用分号（;），也可以用 #。
++; 取值只有 true、false 或整数。工具箱在修改设置时会重写本文件，
++; 所以重写后这里只会保留这些注释行。
+ 
+ 
+ ; ==========================================
+-; SERVICES
++; 服务
+ ; ==========================================
+ 
+ [services]
+@@ -19,7 +19,7 @@ rpcsrv  = false
+ 
+ 
+ ; ==========================================
+-; OVERLAY
++; 游戏浮层
+ ; ==========================================
+ 
+ [overlay]
+@@ -73,7 +73,7 @@ text_size = 1
+ 
+ 
+ ; ==========================================
+-; GENERAL
++; 通用
+ ; ==========================================
+ 
+ [general]
+diff --git a/source/common/assets/payloads.ini b/source/common/assets/payloads.ini
+index 3359bef..41e0c46 100644
+--- a/source/common/assets/payloads.ini
++++ b/source/common/assets/payloads.ini
+@@ -1,7 +1,6 @@
+-; Semi-colons as well as # can be used for commenting lines.
+-; One payload file name per line, in auto-load order.
+-; Name?autoload starts that payload when the console boots, the same way
+-; plugins.ini does.
+-; Reorder with L1 and R1 on the Load at Startup page.
+-; Anything not listed loads last, in alphabetical order.
++; 注释行可以用分号（;），也可以用 #。
++; 每行写一个 payload 文件名，顺序就是自动加载顺序。
++; 文件名?autoload 表示主机启动时自动加载它，规则和 plugins.ini 一样。
++; 可以在「启动时自动加载」页用 L1 / R1 调整顺序。
++; 没有列出来的 payload 最后加载，按字母顺序。
+ 
+diff --git a/source/common/assets/plugins.ini b/source/common/assets/plugins.ini
+index 73e9c20..83d2663 100644
+--- a/source/common/assets/plugins.ini
++++ b/source/common/assets/plugins.ini
+@@ -1,8 +1,8 @@
+-; Plugin rules. The Plugins page of the toolbox edits this file
+-; and rewrites it when it does, so only this comment block is kept.
++; 插件规则。工具箱的「插件」页会编辑本文件，
++; 并且保存时重写整份文件，所以只会保留这一段注释。
+ ;
+-; [DEFAULT]                   every title
+-; [CUSA00001]                 one title; repeat the header for several
+-; /path/plugin.prx            may be loaded by hand on those titles
+-; /path/plugin.prx?autoload   loads by itself when one of them starts
++; [DEFAULT]                   所有游戏
++; [CUSA00001]                 只对一个游戏生效；多个游戏就重复写段落头
++; /path/plugin.prx            在这些游戏里可以手动加载
++; /path/plugin.prx?autoload   其中任一游戏启动时自动加载
+ 
+diff --git a/source/common/headers/globals.h b/source/common/headers/globals.h
+index 865bd4f..fb288e0 100644
+--- a/source/common/headers/globals.h
++++ b/source/common/headers/globals.h
+@@ -59,7 +59,7 @@ along with this program; see the file COPYING. If not, see
+ 
+ #endif
+ 
+-#define TOOLBOX_TITLE "★ " NAME_SYM " Toolbox"
++#define TOOLBOX_TITLE "★" NAME_SYM "工具箱"
+ 
+ #define RPC_SERVER_PORT 8000
+ 
+diff --git a/source/daemon/assets/index.html b/source/daemon/assets/index.html
+index b761e23..3dc7098 100644
+--- a/source/daemon/assets/index.html
++++ b/source/daemon/assets/index.html
+@@ -17,11 +17,11 @@ along with this program; see the file COPYING. If not, see
+ -->
+ 
+ <!DOCTYPE html>
+-<html lang="en">
++<html lang="zh-CN">
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+-<title>PKG queue</title>
++<title>安装包队列</title>
+ <style>
+ body{margin:0;padding:40px 20px;background:#15171b;color:#e8eaee;
+   font:15px/1.5 system-ui,sans-serif}
+@@ -58,23 +58,23 @@ li:first-child{border-top:0}
+ <body>
+ <main>
+ 
+-<h1>PKG queue</h1>
++<h1>安装包队列</h1>
+ 
+ <div class="row">
+-  <input type="text" id="entry" placeholder="URL, or a path on this console"
+-    aria-label="Package URL or path on this console" maxlength="1023"
++  <input type="text" id="entry" placeholder="URL，或本机上的路径"
++    aria-label="安装包 URL 或本机路径" maxlength="1023"
+     autocomplete="off" spellcheck="false">
+-  <button id="add">Add</button>
++  <button id="add">添加</button>
+ </div>
+ 
+-<div id="drop" role="button" tabindex="0">Drop a .pkg file, or click to pick one</div>
++<div id="drop" role="button" tabindex="0">把 .pkg 文件拖到这里，或点一下选择文件</div>
+ <input type="file" id="file" accept=".pkg" multiple hidden>
+ 
+-<label class="opt"><input type="checkbox" id="del"> Delete uploaded .pkg after install (the console may still need it to resume)</label>
++<label class="opt"><input type="checkbox" id="del"> 安装完成后删除已上传的 .pkg（继续安装时主机可能还需要它）</label>
+ 
+ <p id="result" class="note" role="status"></p>
+-<ul id="list" aria-label="Package queue"><li class="empty">Loading queue…</li></ul>
+-<button id="clear" hidden>Clear finished</button>
++<ul id="list" aria-label="安装包队列"><li class="empty">正在读取队列…</li></ul>
++<button id="clear" hidden>清除已完成</button>
+ 
+ </main>
+ <script>
+@@ -96,18 +96,18 @@ async function call(path, body) {
+   const response = await fetch(path, body === undefined
+     ? { cache: 'no-store' } : { method: 'POST', body, cache: 'no-store' });
+   const data = await response.json();
+-  if (!response.ok) throw new Error(data.error || 'Request failed');
++  if (!response.ok) throw new Error(data.error || '请求失败');
+   return data;
+ }
+ 
+ function subtitle(item) {
+   if (item.state === 'uploading')
+-    return 'Uploading ' + size(item.sent) + ' / ' + size(item.size);
+-  if (item.state === 'installing') return 'Installing ' + (Number(item.pct) || 0).toFixed(0) + '%';
+-  if (item.state === 'paused') return item.msg || 'Paused';
+-  if (item.state === 'error') return item.msg || 'Failed';
+-  if (item.state === 'done') return item.msg || 'Installed';
+-  return 'Waiting';
++    return '正在上传 ' + size(item.sent) + ' / ' + size(item.size);
++  if (item.state === 'installing') return '正在安装 ' + (Number(item.pct) || 0).toFixed(0) + '%';
++  if (item.state === 'paused') return item.msg || '已暂停';
++  if (item.state === 'error') return item.msg || '失败';
++  if (item.state === 'done') return item.msg || '已安装';
++  return '等待中';
+ }
+ 
+ function percent(item) {
+@@ -119,10 +119,10 @@ function percent(item) {
+ 
+ function actions(item) {
+   const list = [];
+-  if (item.state === 'installing' || item.state === 'waiting') list.push(['pause', 'Pause']);
+-  if (item.state === 'paused') list.push(['resume', 'Resume']);
+-  if (item.state === 'error' || item.state === 'done') list.push(['retry', 'Retry']);
+-  if (item.state !== 'done') list.push(['cancel', 'Stop']);
++  if (item.state === 'installing' || item.state === 'waiting') list.push(['pause', '暂停']);
++  if (item.state === 'paused') list.push(['resume', '继续']);
++  if (item.state === 'error' || item.state === 'done') list.push(['retry', '重试']);
++  if (item.state !== 'done') list.push(['cancel', '停止']);
+   return list;
+ }
+ 
+@@ -153,7 +153,7 @@ function draw(data) {
+     const remove = document.createElement('button');
+     remove.className = 'x';
+     remove.textContent = '×';
+-    remove.title = 'Remove from the queue';
++    remove.title = '从队列中移除';
+     remove.dataset.act = 'remove';
+     remove.dataset.id = item.id;
+     const bar = document.createElement('span');
+@@ -165,7 +165,7 @@ function draw(data) {
+   if (!items.length) {
+     const empty = document.createElement('li');
+     empty.className = 'empty';
+-    empty.textContent = 'Nothing queued.';
++    empty.textContent = '队列是空的。';
+     rows.append(empty);
+   }
+   $('#list').replaceChildren(rows);
+@@ -189,7 +189,7 @@ function uploadOne(file) {
+       let data = {};
+       try { data = JSON.parse(request.responseText); } catch (error) {}
+       if (request.status < 300 && data.items) draw(data);
+-      resolve(request.status < 300 ? '' : data.error || 'Upload rejected');
++      resolve(request.status < 300 ? '' : data.error || '上传被拒绝');
+     };
+     request.onerror = request.onabort = () =>
+       resolve('the connection closed before the console answered');
+@@ -200,9 +200,9 @@ function uploadOne(file) {
+ let uploading = false;
+ 
+ async function upload(files) {
+-  if (uploading) return say('An upload is already running; wait for it to finish.', true);
++  if (uploading) return say('已有上传正在进行，请等它结束。', true);
+   const packages = [...files].filter(file => /\.pkg$/i.test(file.name));
+-  if (!packages.length) return say('Only .pkg files can be installed.', true);
++  if (!packages.length) return say('只能安装 .pkg 文件。', true);
+   uploading = true;
+   $('#drop').classList.add('busy');
+   say('');
+diff --git a/source/shellui/folders/source/folders.cpp b/source/shellui/folders/source/folders.cpp
+index f4ab458..9d2b557 100644
+--- a/source/shellui/folders/source/folders.cpp
++++ b/source/shellui/folders/source/folders.cpp
+@@ -106,7 +106,7 @@ int keyboard_settle = 0;
+ int keyboard_retries = 0;
+ std::chrono::steady_clock::time_point keyboard_opened;
+ std::string keyboard_text;
+-std::string keyboard_title = "Rename Folder";
++std::string keyboard_title = "重命名文件夹";
+ bool keyboard_search = false;
+ std::mutex search_lock;
+ std::string search_initial;
+@@ -251,7 +251,7 @@ void remove_title(std::vector<Folder> &folders, const std::string &title) {
+ 
+ std::string next_name(const std::vector<Folder> &folders) {
+   for (int n = 1;; n++) {
+-    std::string name = "Folder " + std::to_string(n);
++    std::string name = "文件夹 " + std::to_string(n);
+     bool used = false;
+ 
+     for (const Folder &folder : folders)
+@@ -944,7 +944,7 @@ std::vector<FolderOption> folder_options(const std::string &title) {
+     hen_log(INFO, "[Folders] Options for %s: it is in %s, offering Remove",
+             title.c_str(), folders[current].name.c_str());
+     options.push_back({"MENU_ID_FOLDER_REMOVE",
+-                       "★ Remove from " + folders[current].name,
++                       "★ 从「" + folders[current].name + "」中移除",
+                        prefix + "Remove" + suffix});
+     return options;
+   }
+@@ -952,7 +952,7 @@ std::vector<FolderOption> folder_options(const std::string &title) {
+   hen_log(INFO, "[Folders] Options for %s: in no folder, offering Add (%s)",
+           title.c_str(), describe_folders(folders).c_str());
+   options.push_back(
+-      {"MENU_ID_FOLDER_PICK", "★ Add to Folder", prefix + "Pick" + suffix});
++      {"MENU_ID_FOLDER_PICK", "★ 加入文件夹", prefix + "Pick" + suffix});
+ 
+   return options;
+ }
+@@ -1018,7 +1018,7 @@ FolderUri handle_folder_uri(const std::string &uri) {
+     keyboard_request = true;
+     keyboard_retries = 0;
+     keyboard_delay = 0;
+-    keyboard_title = "Rename Folder";
++    keyboard_title = "重命名文件夹";
+     keyboard_search = false;
+ 
+     return FolderUri::OpenRename;
+@@ -1315,7 +1315,7 @@ void pick_new_folder() {
+   keyboard_request = true;
+   keyboard_retries = 0;
+   keyboard_delay = kNewFolderKeyboardFrames;
+-  keyboard_title = "Folder Name";
++  keyboard_title = "文件夹名称";
+   keyboard_search = false;
+ 
+   close_pages = 1;
+diff --git a/source/shellui/folders/source/picker.cpp b/source/shellui/folders/source/picker.cpp
+index 84135e0..6d9e0f9 100644
+--- a/source/shellui/folders/source/picker.cpp
++++ b/source/shellui/folders/source/picker.cpp
+@@ -43,11 +43,11 @@ static std::string folder_games(const std::vector<std::string> &titles) {
+ 
+ std::string folder_pick_xml() {
+   XMLDocument doc;
+-  XMLElement *list = begin_settings_doc(doc, "id_folder_pick", "Add to Folder");
++  XMLElement *list = begin_settings_doc(doc, "id_folder_pick", "加入文件夹");
+   std::vector<FolderSummary> folders = folder_list();
+ 
+   add_row(doc, list, "button", std::string(kFolderPickPrefix) + "new",
+-          "Add to New Folder", "", "folder_add");
++          "加入新文件夹", "", "folder_add");
+ 
+   bool any = false;
+ 
+@@ -55,7 +55,7 @@ std::string folder_pick_xml() {
+     any = any || folder_matches_pick(folder);
+ 
+   if (any)
+-    add_label(doc, list, "id_folder_existing", "Add to Existing Folder");
++    add_label(doc, list, "id_folder_existing", "加入已有文件夹");
+ 
+   for (size_t i = 0; i < folders.size(); i++) {
+     if (!folder_matches_pick(folders[i]))
+@@ -95,11 +95,11 @@ std::string folder_sort_xml() {
+   FolderDraftView draft = folder_draft();
+   XMLElement *list =
+       begin_settings_doc(doc, kFolderSortPage,
+-                         draft.edit ? "Edit Folder" : "Add to Existing Folder");
++                         draft.edit ? "编辑文件夹" : "加入已有文件夹");
+ 
+   if (!draft.active) {
+     add_label(doc, list, "id_folder_draft_none",
+-              "Choose the game again with Add to Folder in its Options menu.");
++              "请在游戏的选项菜单里用「加入文件夹」重新选一次这个游戏。");
+     return print_settings_doc(doc);
+   }
+ 
+diff --git a/source/shellui/hbc/source/quick_entry.cpp b/source/shellui/hbc/source/quick_entry.cpp
+index 2c54e1b..4fb19ab 100644
+--- a/source/shellui/hbc/source/quick_entry.cpp
++++ b/source/shellui/hbc/source/quick_entry.cpp
+@@ -89,16 +89,16 @@ struct QeItem {
+ };
+ 
+ constexpr QeItem kQeItems[] = {
+-    {"Toolbox", HOMEUI_NAV_URI_PREFIX "1", HOMEUI_NAV_ICON},
+-    {"Payloads", HOMEUI_NAV_URI_PREFIX "payloads",
++    {"工具箱", HOMEUI_NAV_URI_PREFIX "1", HOMEUI_NAV_ICON},
++    {"Payload 程序", HOMEUI_NAV_URI_PREFIX "payloads",
+      HOMEUI_NAV_ICON_DIR HOMEUI_NAV_ITEM_ICON_1},
+-    {"Plugins", HOMEUI_NAV_URI_PREFIX "plugins",
++    {"插件", HOMEUI_NAV_URI_PREFIX "plugins",
+      HOMEUI_NAV_ICON_DIR HOMEUI_NAV_ITEM_ICON_2},
+-    {"Cheats", HOMEUI_NAV_URI_PREFIX "cheats",
++    {"金手指", HOMEUI_NAV_URI_PREFIX "cheats",
+      HOMEUI_NAV_ICON_DIR HOMEUI_NAV_ITEM_ICON_3},
+-    {"Package Installer", HOMEUI_NAV_URI_PREFIX "pkg",
++    {"安装包安装器", HOMEUI_NAV_URI_PREFIX "pkg",
+      HOMEUI_NAV_ICON_DIR HOMEUI_NAV_ITEM_ICON_4},
+-    {"Configuration", HOMEUI_NAV_URI_PREFIX "config",
++    {"配置", HOMEUI_NAV_URI_PREFIX "config",
+      HOMEUI_NAV_ICON_DIR HOMEUI_NAV_ITEM_ICON_5},
+ };
+ 
+diff --git a/source/shellui/toolbox/headers/toolbox_internal.h b/source/shellui/toolbox/headers/toolbox_internal.h
+index ebd0df6..06fcdef 100644
+--- a/source/shellui/toolbox/headers/toolbox_internal.h
++++ b/source/shellui/toolbox/headers/toolbox_internal.h
+@@ -39,7 +39,7 @@ struct ToolboxItem {
+ #ifdef __ORBIS__
+ inline constexpr const char *kDebugSettingsFile =
+     "DebugSettings/data/debug_settings.xml";
+-#define SHARE_BUTTON "Share"
++#define SHARE_BUTTON "分享键"
+ #endif
+ 
+ #ifdef __PROSPERO__
+@@ -50,276 +50,276 @@ inline constexpr const char *kDebugSettingsFile = "stock_debug_settings.xml";
+ inline constexpr size_t kMaxRows = 64;
+ 
+ inline constexpr ToolboxItem toolbox_items[] = {
+-    {"", "id_pkg_installer", "Package Installer", "setting_list",
+-     "From /data/" NAME "/pkgs, /data/pkgs or pkgs on a drive", "package"},
+-    {"id_pkg_installer", "id_pkg_queue", "Installation Queue", "setting_list",
+-     "Waiting, installing and completed packages", "queue"},
+-    {"", "id_payloads", "Payloads", "setting_list",
+-     "Start payloads and choose what loads with " NAME_SYM, "payloads"},
+-    {"id_payloads", "id_payload_list", "Installed Payloads", "setting_list",
+-     "From /data/" NAME
+-     "/payloads or plugins, /data/payloads or payloads on a drive",
++    {"", "id_pkg_installer", "安装包安装器", "setting_list",
++     "来自 /data/" NAME "/pkgs、/data/pkgs 或 U 盘里的 pkgs", "package"},
++    {"id_pkg_installer", "id_pkg_queue", "安装队列", "setting_list",
++     "等待中、安装中和已完成的安装包", "queue"},
++    {"", "id_payloads", "Payload 程序", "setting_list",
++     "启动 payload，并选择随 " NAME_SYM " 自动加载的项目", "payloads"},
++    {"id_payloads", "id_payload_list", "已安装的 Payload", "setting_list",
++     "来自 /data/" NAME
++     "/payloads 或 plugins、/data/payloads 或 U 盘里的 payloads",
+      "folder"},
+-    {"id_payloads", "id_auto_payloads", "Load at Startup", "setting_list",
+-     "Choose automatic payloads", "autoload"},
+-    {"", "id_plugins", "Plugins", "setting_list",
+-     "Load plugins into the running game", "plugins"},
+-    {"", "id_cheats", "Cheats", "setting_list",
+-     "Cheats for the running game and cheat downloads", "cheats"},
+-    {"id_cheats", "id_config_cheats_source", "Cheat Source", "list",
+-     "Where cheat downloads come from", nullptr},
++    {"id_payloads", "id_auto_payloads", "启动时自动加载", "setting_list",
++     "选择要自动加载的 payload", "autoload"},
++    {"", "id_plugins", "插件", "setting_list",
++     "把插件注入正在运行的游戏", "plugins"},
++    {"", "id_cheats", "金手指", "setting_list",
++     "当前游戏的金手指，以及金手指下载", "cheats"},
++    {"id_cheats", "id_config_cheats_source", "金手指来源", "list",
++     "金手指下载的来源站点", nullptr},
+     {"id_config_cheats_source", "id_config_cheats_source_etahen", "etaHEN",
+      "list_item", "", nullptr},
+     {"id_config_cheats_source", "id_config_cheats_source_goldhen", "GoldHEN",
+      "list_item", "", nullptr},
+     {"id_config_cheats_source", "id_config_cheats_source_onionhen", "OnionHEN",
+      "list_item", "", nullptr},
+-    {"id_cheats", "id_dl_cheats", "Download Cheats", "button",
+-     "Gets the latest cheats for the running game", "download"},
+-    {"id_cheats", "id_dl_all_cheats", "Download All Cheats", "button",
+-     "Gets every cheat there is; no game needs to be running", "download_all"},
+-    {"", "id_config", "Configuration", "setting_list",
+-     "Services, game overlay and system", "settings"},
+-    {"id_config", "id_services", "Services", "setting_list",
+-     "Servers that start with " NAME_SYM, "services"},
++    {"id_cheats", "id_dl_cheats", "下载金手指", "button",
++     "获取当前游戏的最新金手指", "download"},
++    {"id_cheats", "id_dl_all_cheats", "下载全部金手指", "button",
++     "下载全部可用金手指，无需运行游戏", "download_all"},
++    {"", "id_config", "配置", "setting_list",
++     "服务、游戏浮层与系统", "settings"},
++    {"id_config", "id_services", "服务", "setting_list",
++     "随 " NAME_SYM " 一起启动的服务端", "services"},
+ #ifdef __ORBIS__
+-    {"id_services", "id_config_services_binsrv", "BIN Loader", "toggle_switch",
++    {"id_services", "id_config_services_binsrv", "BIN 加载器", "toggle_switch",
+      "binldr · port 9090", nullptr},
+ #endif
+-    {"id_services", "id_config_services_elfldr", "ELF Loader", "toggle_switch",
++    {"id_services", "id_config_services_elfldr", "ELF 加载器", "toggle_switch",
+      "elfldr · port 9021", nullptr},
+-    {"id_services", "id_config_services_ftpsrv", "FTP Server", "toggle_switch",
++    {"id_services", "id_config_services_ftpsrv", "FTP 服务器", "toggle_switch",
+      "ftpsrv · port 2121", nullptr},
+-    {"id_services", "id_config_services_klogsrv", "Kernel Log Server",
++    {"id_services", "id_config_services_klogsrv", "内核日志服务器",
+      "toggle_switch", "klogsrv · port 3232", nullptr},
+-    {"id_services", "id_config_services_websrv", "Web Server", "toggle_switch",
++    {"id_services", "id_config_services_websrv", "Web 服务器", "toggle_switch",
+      "websrv · port 8080", nullptr},
+-    {"id_services", "id_config_services_shsrv", "Shell Server", "toggle_switch",
++    {"id_services", "id_config_services_shsrv", "Shell 服务器", "toggle_switch",
+      "shsrv · port 2323", nullptr},
+-    {"id_services", "id_config_services_gdbsrv", "Debug Server",
++    {"id_services", "id_config_services_gdbsrv", "调试服务器",
+      "toggle_switch", "gdbsrv · port 2159", nullptr},
+-    {"id_services", "id_config_services_rpcsrv", "Discord RPC Server",
++    {"id_services", "id_config_services_rpcsrv", "Discord RPC 服务器",
+      "toggle_switch", "rpcsrv · port 8000", nullptr},
+-    {"id_config", "id_config_overlay", "Game Overlay", "setting_list",
+-     "Performance stats drawn over games", "overlay"},
+-    {"id_config_overlay", "id_config_overlay_enable", "Show Overlay",
+-     "toggle_switch", "Turns the whole overlay on or off", nullptr},
+-    {"id_config_overlay", "id_config_overlay_position", "Position", "list",
+-     "Screen corner the overlay sits in", nullptr},
+-    {"id_config_overlay_position", "id_config_overlay_pos_tl", "Top Left",
++    {"id_config", "id_config_overlay", "游戏浮层", "setting_list",
++     "在游戏画面上叠加性能数据", "overlay"},
++    {"id_config_overlay", "id_config_overlay_enable", "显示浮层",
++     "toggle_switch", "总开关，控制整个浮层显示", nullptr},
++    {"id_config_overlay", "id_config_overlay_position", "位置", "list",
++     "浮层所在的屏幕角落", nullptr},
++    {"id_config_overlay_position", "id_config_overlay_pos_tl", "左上",
+      "list_item", "", nullptr},
+-    {"id_config_overlay_position", "id_config_overlay_pos_tr", "Top Right",
++    {"id_config_overlay_position", "id_config_overlay_pos_tr", "右上",
+      "list_item", "", nullptr},
+-    {"id_config_overlay_position", "id_config_overlay_pos_bl", "Bottom Left",
++    {"id_config_overlay_position", "id_config_overlay_pos_bl", "左下",
+      "list_item", "", nullptr},
+-    {"id_config_overlay_position", "id_config_overlay_pos_br", "Bottom Right",
++    {"id_config_overlay_position", "id_config_overlay_pos_br", "右下",
+      "list_item", "", nullptr},
+-    {"id_config_overlay_position", "id_config_overlay_pos_tc", "Top Center",
++    {"id_config_overlay_position", "id_config_overlay_pos_tc", "上中",
+      "list_item", "", nullptr},
+-    {"id_config_overlay_position", "id_config_overlay_pos_bc", "Bottom Center",
++    {"id_config_overlay_position", "id_config_overlay_pos_bc", "下中",
+      "list_item", "", nullptr},
+-    {"id_config_overlay", "id_config_overlay_colors", "Colors", "setting_list",
+-     "Red, green and blue for the overlay", "colors"},
+-    {"id_config_overlay_colors", "id_color_label_r", "Label Red", "button",
+-     "Red channel of the captions", "channel"},
+-    {"id_config_overlay_colors", "id_color_label_g", "Label Green", "button",
+-     "Green channel of the captions", "channel"},
+-    {"id_config_overlay_colors", "id_color_label_b", "Label Blue", "button",
+-     "Blue channel of the captions", "channel"},
+-    {"id_config_overlay_colors", "id_color_value_r", "Value Red", "button",
+-     "Red channel of the readings", "channel"},
+-    {"id_config_overlay_colors", "id_color_value_g", "Value Green", "button",
+-     "Green channel of the readings", "channel"},
+-    {"id_config_overlay_colors", "id_color_value_b", "Value Blue", "button",
+-     "Blue channel of the readings", "channel"},
+-    {"id_config_overlay_colors", "id_color_bg_r", "Background Red", "button",
+-     "Red channel of the panel behind the overlay", "channel"},
+-    {"id_config_overlay_colors", "id_color_bg_g", "Background Green", "button",
+-     "Green channel of the panel behind the overlay", "channel"},
+-    {"id_config_overlay_colors", "id_color_bg_b", "Background Blue", "button",
+-     "Blue channel of the panel behind the overlay", "channel"},
+-    {"id_config_overlay_colors", "id_color_bg_a", "Background Opacity",
+-     "button", "How solid the panel behind the overlay is", "opacity"},
+-    {"id_config_overlay", "id_config_overlay_text_size", "Text Size", "list",
+-     "How large the overlay text is", nullptr},
++    {"id_config_overlay", "id_config_overlay_colors", "颜色", "setting_list",
++     "浮层的红、绿、蓝配色", "colors"},
++    {"id_config_overlay_colors", "id_color_label_r", "文字红", "button",
++     "说明文字的红通道", "channel"},
++    {"id_config_overlay_colors", "id_color_label_g", "文字绿", "button",
++     "说明文字的绿通道", "channel"},
++    {"id_config_overlay_colors", "id_color_label_b", "文字蓝", "button",
++     "说明文字的蓝通道", "channel"},
++    {"id_config_overlay_colors", "id_color_value_r", "数值红", "button",
++     "数值的红通道", "channel"},
++    {"id_config_overlay_colors", "id_color_value_g", "数值绿", "button",
++     "数值的绿通道", "channel"},
++    {"id_config_overlay_colors", "id_color_value_b", "数值蓝", "button",
++     "数值的蓝通道", "channel"},
++    {"id_config_overlay_colors", "id_color_bg_r", "背景红", "button",
++     "浮层底板背景的红通道", "channel"},
++    {"id_config_overlay_colors", "id_color_bg_g", "背景绿", "button",
++     "浮层底板背景的绿通道", "channel"},
++    {"id_config_overlay_colors", "id_color_bg_b", "背景蓝", "button",
++     "浮层底板背景的蓝通道", "channel"},
++    {"id_config_overlay_colors", "id_color_bg_a", "背景不透明度",
++     "button", "浮层底板的实心程度", "opacity"},
++    {"id_config_overlay", "id_config_overlay_text_size", "文字大小", "list",
++     "浮层文字的显示大小", nullptr},
+     {"id_config_overlay_text_size", "id_config_overlay_text_size_small",
+-     "Small", "list_item", "", nullptr},
++     "小", "list_item", "", nullptr},
+     {"id_config_overlay_text_size", "id_config_overlay_text_size_medium",
+-     "Medium", "list_item", "", nullptr},
++     "中", "list_item", "", nullptr},
+     {"id_config_overlay_text_size", "id_config_overlay_text_size_large",
+-     "Large", "list_item", "", nullptr},
+-    {"id_config_overlay", "id_overlay_order", "Display Order", "link",
+-     "Choose which stats come first", nullptr},
+-    {"id_config_overlay", "id_config_overlay_fps", "FPS", "toggle_switch",
+-     "Frame rate of the running game", nullptr},
+-    {"id_config_overlay", "id_config_overlay_frame_time", "Frame Time",
+-     "toggle_switch", "How long each frame takes, in milliseconds", nullptr},
+-    {"id_config_overlay", "id_config_overlay_fps_min", "Lowest FPS",
+-     "toggle_switch", "The lowest frame rate since the game opened", nullptr},
+-    {"id_config_overlay", "id_config_overlay_fps_average", "Average FPS",
+-     "toggle_switch", "The average frame rate since the game opened", nullptr},
+-    {"id_config_overlay", "id_config_overlay_runtime", "Play Time",
+-     "toggle_switch", "How long the running game has been open", nullptr},
+-    {"id_config_overlay", "id_config_overlay_uptime", "Console Uptime",
+-     "toggle_switch", "How long the console has been on", nullptr},
+-    {"id_config_overlay", "id_config_overlay_cpu_freq", "CPU Frequency",
+-     "toggle_switch", "Current CPU clock speed", nullptr},
+-    {"id_config_overlay", "id_config_overlay_cpu_average", "CPU Usage",
+-     "toggle_switch", "How busy the CPU is, averaged across all cores",
++     "大", "list_item", "", nullptr},
++    {"id_config_overlay", "id_overlay_order", "显示顺序", "link",
++     "选择各项数据的排列先后", nullptr},
++    {"id_config_overlay", "id_config_overlay_fps", "帧率", "toggle_switch",
++     "当前游戏的帧率", nullptr},
++    {"id_config_overlay", "id_config_overlay_frame_time", "帧时间",
++     "toggle_switch", "每帧耗时，单位毫秒", nullptr},
++    {"id_config_overlay", "id_config_overlay_fps_min", "最低帧率",
++     "toggle_switch", "游戏启动以来的最低帧率", nullptr},
++    {"id_config_overlay", "id_config_overlay_fps_average", "平均帧率",
++     "toggle_switch", "游戏启动以来的平均帧率", nullptr},
++    {"id_config_overlay", "id_config_overlay_runtime", "游戏时长",
++     "toggle_switch", "当前游戏已经运行了多久", nullptr},
++    {"id_config_overlay", "id_config_overlay_uptime", "主机运行时长",
++     "toggle_switch", "主机已经开机了多久", nullptr},
++    {"id_config_overlay", "id_config_overlay_cpu_freq", "CPU 频率",
++     "toggle_switch", "当前 CPU 主频", nullptr},
++    {"id_config_overlay", "id_config_overlay_cpu_average", "CPU 占用",
++     "toggle_switch", "CPU 的忙碌程度，所有核心的平均值",
+      nullptr},
+-    {"id_config_overlay", "id_config_overlay_threads", "Thread Count",
+-     "toggle_switch", "Threads running on the console", nullptr},
+-    {"id_config_overlay", "id_config_overlay_ram", "RAM Usage", "list",
+-     "System memory in use", nullptr},
+-    {"id_config_overlay_ram", "id_config_overlay_ram_off", "Off", "list_item",
++    {"id_config_overlay", "id_config_overlay_threads", "线程数",
++     "toggle_switch", "主机上运行的线程数量", nullptr},
++    {"id_config_overlay", "id_config_overlay_ram", "内存占用", "list",
++     "正在使用的系统内存", nullptr},
++    {"id_config_overlay_ram", "id_config_overlay_ram_off", "关闭", "list_item",
+      "", nullptr},
+-    {"id_config_overlay_ram", "id_config_overlay_ram_plain", "Used / Total",
++    {"id_config_overlay_ram", "id_config_overlay_ram_plain", "已用 / 总量",
+      "list_item", "", nullptr},
+-    {"id_config_overlay_ram", "id_config_overlay_ram_full", "Used / Total (%)",
++    {"id_config_overlay_ram", "id_config_overlay_ram_full", "已用 / 总量（%）",
+      "list_item", "", nullptr},
+-    {"id_config_overlay_ram", "id_config_overlay_ram_share", "Percentage",
++    {"id_config_overlay_ram", "id_config_overlay_ram_share", "百分比",
+      "list_item", "", nullptr},
+-    {"id_config_overlay_ram", "id_config_overlay_ram_used", "Used", "list_item",
++    {"id_config_overlay_ram", "id_config_overlay_ram_used", "已用", "list_item",
+      "", nullptr},
+-    {"id_config_overlay", "id_config_overlay_vram", "VRAM Usage", "list",
+-     "Video memory in use", nullptr},
+-    {"id_config_overlay_vram", "id_config_overlay_vram_off", "Off", "list_item",
++    {"id_config_overlay", "id_config_overlay_vram", "显存占用", "list",
++     "正在使用的显存", nullptr},
++    {"id_config_overlay_vram", "id_config_overlay_vram_off", "关闭", "list_item",
+      "", nullptr},
+-    {"id_config_overlay_vram", "id_config_overlay_vram_plain", "Used / Total",
++    {"id_config_overlay_vram", "id_config_overlay_vram_plain", "已用 / 总量",
+      "list_item", "", nullptr},
+     {"id_config_overlay_vram", "id_config_overlay_vram_full",
+-     "Used / Total (%)", "list_item", "", nullptr},
+-    {"id_config_overlay_vram", "id_config_overlay_vram_share", "Percentage",
++     "已用 / 总量（%）", "list_item", "", nullptr},
++    {"id_config_overlay_vram", "id_config_overlay_vram_share", "百分比",
+      "list_item", "", nullptr},
+-    {"id_config_overlay_vram", "id_config_overlay_vram_used", "Used",
++    {"id_config_overlay_vram", "id_config_overlay_vram_used", "已用",
+      "list_item", "", nullptr},
+-    {"id_config_overlay", "id_config_overlay_ip", "IP Address", "toggle_switch",
+-     "Network address of this console", nullptr},
+-    {"id_config_overlay", "id_config_overlay_fan", "Fan Speed", "toggle_switch",
+-     "Current cooling fan duty cycle", nullptr},
+-    {"id_config_overlay", "id_config_overlay_background", "Background",
+-     "toggle_switch", "Draws a translucent panel behind the overlay", nullptr},
+-    {"id_config_overlay", "id_config_overlay_temps", "Temperatures", "list",
+-     "CPU, SoC or both", nullptr},
+-    {"id_config_overlay_temps", "id_config_overlay_temps_none", "None",
++    {"id_config_overlay", "id_config_overlay_ip", "IP 地址", "toggle_switch",
++     "本机的网络地址", nullptr},
++    {"id_config_overlay", "id_config_overlay_fan", "风扇转速", "toggle_switch",
++     "当前散热风扇的占空比", nullptr},
++    {"id_config_overlay", "id_config_overlay_background", "背景",
++     "toggle_switch", "在浮层后面绘制一块半透明底板", nullptr},
++    {"id_config_overlay", "id_config_overlay_temps", "温度", "list",
++     "CPU、SoC 或两者都显示", nullptr},
++    {"id_config_overlay_temps", "id_config_overlay_temps_none", "无",
+      "list_item", "", nullptr},
+     {"id_config_overlay_temps", "id_config_overlay_temps_cpu", "CPU",
+      "list_item", "", nullptr},
+     {"id_config_overlay_temps", "id_config_overlay_temps_soc", "SoC",
+      "list_item", "", nullptr},
+-    {"id_config_overlay_temps", "id_config_overlay_temps_all", "Both",
++    {"id_config_overlay_temps", "id_config_overlay_temps_all", "两者",
+      "list_item", "", nullptr},
+-    {"id_config_overlay", "id_config_overlay_fahrenheit", "Use Fahrenheit",
+-     "toggle_switch", "Shows temperatures in °F", nullptr},
+-    {"id_config", "id_system", "System", "setting_list",
+-     "Fan, drives, disc and home screen", "system"},
+-    {"id_system", "id_config_fan_target", "Fan Target", "button",
+-     "Temperature the fan works to hold", "thermometer"},
+-    {"id_system", "id_config_fan_reset", "Reset Fan Target", "button",
+-     "Restores the stock temperature target", "reset"},
+-    {"id_system", "id_config_home_screen_dev_panel", "Console Info Overlay",
+-     "toggle_switch", "Shows console information on the home screen", "panel"},
+-    {"id_system", "id_config_mounts_external", "Mount USB and External Drives",
+-     "toggle_switch", "Makes connected drives available to apps", "usb"},
++    {"id_config_overlay", "id_config_overlay_fahrenheit", "使用华氏度",
++     "toggle_switch", "以 °F 显示温度", nullptr},
++    {"id_config", "id_system", "系统", "setting_list",
++     "风扇、驱动器、光盘与主界面", "system"},
++    {"id_system", "id_config_fan_target", "风扇目标温度", "button",
++     "风扇努力维持的目标温度", "thermometer"},
++    {"id_system", "id_config_fan_reset", "重置风扇目标", "button",
++     "恢复出厂的默认目标温度", "reset"},
++    {"id_system", "id_config_home_screen_dev_panel", "主机信息浮层",
++     "toggle_switch", "在主界面显示主机信息", "panel"},
++    {"id_system", "id_config_mounts_external", "挂载 U 盘与外部存储",
++     "toggle_switch", "让已连接的存储对应用可见", "usb"},
+     {"id_system", "id_config_home_screen_show_title_ids",
+-     "Show Title IDs on Home Screen", "toggle_switch",
+-     "Shows the title ID on each game tile", "title_ids"},
++     "主界面显示 Title ID", "toggle_switch",
++     "在每个游戏图标上显示 Title ID", "title_ids"},
+ #ifdef __ORBIS__
+     {"id_system", "id_config_home_screen_hide_psn_tiles",
+-     "Hide PSN Tiles on Home Screen", "toggle_switch",
+-     "Hides What's New, PlayStation Store, Live from PlayStation and other PSN "
+-     "items",
++     "主界面隐藏 PSN 板块", "toggle_switch",
++     "隐藏「最新资讯」「PlayStation Store」「Live from PlayStation」等 "
++     "PSN 内容",
+      "title_ids"},
+ #endif
+-    {"id_system", "id_config_disc_close_player", "Close Disc Player on Load",
+-     "toggle_switch", "Closes the disc player once " NAME " has loaded from it",
++    {"id_system", "id_config_disc_close_player", "加载后关闭光盘播放器",
++     "toggle_switch", "当 " NAME " 从光盘加载完成后关闭播放器",
+      "disc"},
+-    {"id_system", "id_config_disc_eject", "Eject Disc on Load", "toggle_switch",
+-     "Ejects the disc " NAME " was loaded from", "eject"},
+-    {"id_system", "id_remote_play", "Remote Play", "button",
+-     "Pair a phone, PC or handheld with this console", "remote_play"},
+-    {"id_system", "id_config_debug_menu", "Debug Menu", "list",
+-     "How much of the console's own debug menu is offered", nullptr},
+-    {"id_config_debug_menu", "id_config_debug_menu_off", "Off", "list_item", "",
++    {"id_system", "id_config_disc_eject", "加载后弹出光盘", "toggle_switch",
++     "弹出 " NAME " 所使用的加载光盘", "eject"},
++    {"id_system", "id_remote_play", "遥控游玩", "button",
++     "把手机、电脑或掌机与本机配对", "remote_play"},
++    {"id_system", "id_config_debug_menu", "调试菜单", "list",
++     "开放多少主机自带的调试菜单", nullptr},
++    {"id_config_debug_menu", "id_config_debug_menu_off", "关闭", "list_item", "",
+      nullptr},
+-    {"id_config_debug_menu", "id_config_debug_menu_mini", "Mini Menu",
++    {"id_config_debug_menu", "id_config_debug_menu_mini", "精简菜单",
+      "list_item", "", nullptr},
+-    {"id_config_debug_menu", "id_config_debug_menu_full", "Full Menu",
++    {"id_config_debug_menu", "id_config_debug_menu_full", "完整菜单",
+      "list_item", "", nullptr},
+-    {"id_config", "id_datetime", "Date and Time", "setting_list",
+-     "Set the clock from the network or to a fixed date", "clock"},
+-    {"id_datetime", "id_datetime_update", "Update Date and Time", "button",
+-     "Sets the console clock now from the chosen source", nullptr},
+-    {"id_datetime", "id_config_datetime_source", "Update Source", "list",
+-     "Where the date and time come from", nullptr},
++    {"id_config", "id_datetime", "日期与时间", "setting_list",
++     "从网络校时，或固定为指定日期", "clock"},
++    {"id_datetime", "id_datetime_update", "立即更新日期时间", "button",
++     "用所选来源立即校准主机时钟", nullptr},
++    {"id_datetime", "id_config_datetime_source", "时间来源", "list",
++     "日期时间的获取来源", nullptr},
+     {"id_config_datetime_source", "id_config_datetime_source_net",
+-     "Network (time1.google.com)", "list_item", "", nullptr},
++     "网络（time1.google.com）", "list_item", "", nullptr},
+     {"id_config_datetime_source", "id_config_datetime_source_fake",
+-     "Fake Date (" SHELLUI_CLOCK_FAKE_TEXT ")", "list_item", "", nullptr},
+-    {"id_datetime", "id_config_datetime_auto", "Update at Startup", "list",
+-     "Sets the clock every time " NAME " loads", nullptr},
+-    {"id_config_datetime_auto", "id_config_datetime_auto_off", "Off",
++     "固定日期（" SHELLUI_CLOCK_FAKE_TEXT "）", "list_item", "", nullptr},
++    {"id_datetime", "id_config_datetime_auto", "启动时自动校时", "list",
++     "每次 " NAME " 启动时都校准时钟", nullptr},
++    {"id_config_datetime_auto", "id_config_datetime_auto_off", "关闭",
+      "list_item", "", nullptr},
+-    {"id_config_datetime_auto", "id_config_datetime_auto_on", "On", "list_item",
++    {"id_config_datetime_auto", "id_config_datetime_auto_on", "开启", "list_item",
+      "", nullptr},
+-    {"id_config", "id_shortcuts", "Controller Shortcuts", "setting_list",
+-     "Open the toolbox or cheats from anywhere", "buttons"},
+-    {"id_shortcuts", "id_config_shortcuts_toolbox", "Open Toolbox", "list",
+-     "Opens the toolbox, even while a game is running", nullptr},
+-    {"id_config_shortcuts_toolbox", "id_config_shortcuts_toolbox_off", "Off",
++    {"id_config", "id_shortcuts", "手柄快捷键", "setting_list",
++     "随时随地呼出工具箱或金手指", "buttons"},
++    {"id_shortcuts", "id_config_shortcuts_toolbox", "呼出工具箱", "list",
++     "即使在游戏中也能呼出工具箱", nullptr},
++    {"id_config_shortcuts_toolbox", "id_config_shortcuts_toolbox_off", "关闭",
+      "list_item", "", nullptr},
+     {"id_config_shortcuts_toolbox", "id_config_shortcuts_toolbox_hold",
+-     "Hold " SHARE_BUTTON, "list_item", "", nullptr},
++     "长按" SHARE_BUTTON, "list_item", "", nullptr},
+     {"id_config_shortcuts_toolbox", "id_config_shortcuts_toolbox_tap",
+-     "Tap " SHARE_BUTTON, "list_item", "", nullptr},
++     "轻按" SHARE_BUTTON, "list_item", "", nullptr},
+ #ifdef __ORBIS__
+     {"id_config_shortcuts_toolbox", "id_config_shortcuts_toolbox_double",
+-     "Double-tap " SHARE_BUTTON, "list_item", "", nullptr},
++     "双击" SHARE_BUTTON, "list_item", "", nullptr},
+     {"id_config_shortcuts_toolbox", "id_config_shortcuts_toolbox_ps",
+-     "Double-press PS", "list_item", "", nullptr},
++     "双击 PS 键", "list_item", "", nullptr},
+ #endif
+-    {"id_shortcuts", "id_config_shortcuts_cheats", "Open Cheats", "list",
+-     "Opens cheats for the running game", nullptr},
+-    {"id_config_shortcuts_cheats", "id_config_shortcuts_cheats_off", "Off",
++    {"id_shortcuts", "id_config_shortcuts_cheats", "呼出金手指", "list",
++     "为当前游戏打开金手指", nullptr},
++    {"id_config_shortcuts_cheats", "id_config_shortcuts_cheats_off", "关闭",
+      "list_item", "", nullptr},
+     {"id_config_shortcuts_cheats", "id_config_shortcuts_cheats_hold",
+-     "Hold " SHARE_BUTTON, "list_item", "", nullptr},
++     "长按" SHARE_BUTTON, "list_item", "", nullptr},
+     {"id_config_shortcuts_cheats", "id_config_shortcuts_cheats_tap",
+-     "Tap " SHARE_BUTTON, "list_item", "", nullptr},
++     "轻按" SHARE_BUTTON, "list_item", "", nullptr},
+ #ifdef __ORBIS__
+     {"id_config_shortcuts_cheats", "id_config_shortcuts_cheats_double",
+-     "Double-tap " SHARE_BUTTON, "list_item", "", nullptr},
++     "双击" SHARE_BUTTON, "list_item", "", nullptr},
+     {"id_config_shortcuts_cheats", "id_config_shortcuts_cheats_ps",
+-     "Double-press PS", "list_item", "", nullptr},
++     "双击 PS 键", "list_item", "", nullptr},
+ #endif
+-    {"id_config", "id_debug", "Debug", "setting_list",
+-     "Application and " NAME " controls", "wrench"},
+-    {"id_debug", "id_close_app", "Close Running App", "button",
+-     "Closes the foreground application through ShellCore", "close"},
++    {"id_config", "id_debug", "调试", "setting_list",
++     "应用与 " NAME " 的控制项", "wrench"},
++    {"id_debug", "id_close_app", "关闭当前应用", "button",
++     "通过 ShellCore 关闭前台应用", "close"},
+ #ifdef __ORBIS__
+-    {"id_debug", "id_restart_shellui", "Reload ShellUI", "button",
+-     "Reloads the " NAME " ShellUI worker", "refresh"},
++    {"id_debug", "id_restart_shellui", "重载 ShellUI", "button",
++     "重新加载 " NAME " 的 ShellUI 工作进程", "refresh"},
+ #endif
+ #ifdef __PROSPERO__
+-    {"id_debug", "id_restart_shellui", "Reload ShellUI", "button",
+-     "Restarts ShellUI and loads " NAME " into it again", "refresh"},
++    {"id_debug", "id_restart_shellui", "重载 ShellUI", "button",
++     "重启 ShellUI，并重新把 " NAME " 注入进去", "refresh"},
+ #endif
+-    {"id_debug", "id_restart_daemon", "Restart Daemon", "button",
+-     "Restarts " NAME " while keeping service payloads running", "sync"},
+-    {"", "id_nexhen_debug_settings", "Debug Settings", "link",
+-     "The console's own debug settings", "wrench"},
+-    {"", "id_button_update_toolbox", "Update " NAME_SYM, "button",
+-     "Checks for and installs updates", "update"},
+-    {"", "id_credits", "About", "setting_list", "Version, credits and support",
++    {"id_debug", "id_restart_daemon", "重启守护进程", "button",
++     "重启 " NAME "，同时保持服务端 payload 继续运行", "sync"},
++    {"", "id_nexhen_debug_settings", "调试设置", "link",
++     "主机自带的调试设置", "wrench"},
++    {"", "id_button_update_toolbox", "更新 " NAME_SYM, "button",
++     "检查并安装更新", "update"},
++    {"", "id_credits", "关于", "setting_list", "版本、致谢与支持",
+      "about"},
+-    {"id_credits", "id_about_credits", "Credits", "setting_list",
+-     "The people who made nexHEN", nullptr},
+-    {"id_credits", "id_about_testers", "Testers", "setting_list",
+-     "The people who tested nexHEN", nullptr},
+-    {"id_credits", "id_about_references", "References", "setting_list",
+-     "The projects nexHEN builds on", nullptr},
+-    {"id_credits", "id_qr_support", "Support", "setting_list",
+-     "Donate, report issues, hang out", nullptr},
++    {"id_credits", "id_about_credits", "制作人员", "setting_list",
++     "开发 nexHEN 的人员", nullptr},
++    {"id_credits", "id_about_testers", "测试人员", "setting_list",
++     "测试 nexHEN 的人员", nullptr},
++    {"id_credits", "id_about_references", "参考项目", "setting_list",
++     "nexHEN 所依赖的项目", nullptr},
++    {"id_credits", "id_qr_support", "支持", "setting_list",
++     "捐赠、反馈问题、交流讨论", nullptr},
+ };
+ 
+ constexpr bool same(const char *a, const char *b) {
+@@ -348,9 +348,8 @@ constexpr const char *icon_for(const ToolboxItem &item) {
+ 
+ inline constexpr const char *kConfirmPhrase = "OK,Cancel";
+ inline constexpr const char *kDebugNoticeText =
+-    "These are the console's own developer settings. Only change something "
+-    "here if you know what it does, because a wrong setting can cause "
+-    "problems.";
++    "这些是主机自带的开发者设置。只有在你明确知道它作用的情况下才修改，"
++    "因为设置错误可能引发问题。";
+ 
+ struct InstalledTitle {
+   std::string id;
+diff --git a/source/shellui/toolbox/source/about.cpp b/source/shellui/toolbox/source/about.cpp
+index d8fff64..b93d23b 100644
+--- a/source/shellui/toolbox/source/about.cpp
++++ b/source/shellui/toolbox/source/about.cpp
+@@ -34,10 +34,10 @@ constexpr const char *credit_lines[] = {
+     "idc   Joonie   Vortex   red_prig   Kernel Panic   TheMagịcalBlob",
+     "Niels Lohmann   Lee Thomason   kokke   Lasse Collin   Igor Pavlov",
+     "Tsuda Kageyu   Michael Maltsev   Andrey Unis   Vyacheslav Patkov",
+-    "illusionyy   Bucanero   ... and everyone else <3"};
++    "illusionyy   Bucanero   ……以及其余所有朋友 <3"};
+ 
+ constexpr const char *tester_lines[] = {
+-    "Thank you to everyone who tested " NAME_SYM " on their consoles.",
++    "感谢每一位在主机上帮忙实测 " NAME_SYM " 的朋友。",
+     "ArabPixel   kalaposfos   zReal   Grum   GOTAY   RaringM   Nobody64   "
+     "Optus"};
+ 
+@@ -70,9 +70,9 @@ void append_about_page(XMLDocument &doc, XMLElement *list, const char *page) {
+   std::vector<std::string> lines;
+ 
+   if (!strcmp(page, "id_credits")) {
+-    lines.push_back(std::string("Thanks for choosing " NAME_SYM " ") +
+-                    version_name + " (build " + build_number +
+-                    "), open-source by ItsJokerZz.");
++    lines.push_back(std::string("感谢你选择 " NAME_SYM " ") +
++                    version_name + "（构建 " + build_number +
++                    "），由 ItsJokerZz 开源。");
+   } else if (!strcmp(page, "id_about_credits")) {
+     lines.assign(std::begin(credit_lines), std::end(credit_lines));
+   } else if (!strcmp(page, "id_about_testers")) {
+@@ -98,14 +98,14 @@ void append_qr_text(XMLDocument &doc, XMLElement *list, const char *page) {
+ #endif
+ 
+   static const char *const lines[] = {
+-      "Consider a small donation @ https://www.github.com/sponsors/ItsJokerZz "
++      "愿意的话可以小额赞助 @ https://www.github.com/sponsors/ItsJokerZz "
+       "<3",
+-      "Found a bug? Please report it @ "
++      "发现 bug？请反馈到 @ "
+       "https://github.com/ItsJokerZz/nexHEN/issues",
+-      "Feel free to hang out in the community Discord @ "
++      "欢迎来社区 Discord 交流 @ "
+       "https://discord.gg/RjG4Whf",
+-      "This is not a support focused server, so please report issues on the "
+-      "GitHub Repository."};
++      "这个服务器并不专门做技术支持，问题请到 "
++      "GitHub 仓库反馈。"};
+ 
+   list->SetAttribute("style", "center");
+ 
+diff --git a/source/shellui/toolbox/source/builder.cpp b/source/shellui/toolbox/source/builder.cpp
+index 283df60..3573a37 100644
+--- a/source/shellui/toolbox/source/builder.cpp
++++ b/source/shellui/toolbox/source/builder.cpp
+@@ -195,7 +195,7 @@ std::string print_settings_doc(XMLDocument &doc) {
+ 
+ void append_footer(XMLDocument &doc, XMLElement *list) {
+   static constexpr const char *hints[][2] = {
+-      {"enter", "Enter"}, {"back", "Back"}, {"triangle", "Refresh"}};
++      {"enter", "确定"}, {"back", "返回"}, {"triangle", "刷新"}};
+ 
+   XMLElement *footer = doc.NewElement("footer");
+ 
+diff --git a/source/shellui/toolbox/source/cheats.cpp b/source/shellui/toolbox/source/cheats.cpp
+index 85ef611..f49c6f8 100644
+--- a/source/shellui/toolbox/source/cheats.cpp
++++ b/source/shellui/toolbox/source/cheats.cpp
+@@ -144,8 +144,8 @@ void append_cheats(XMLDocument &doc, XMLElement *list) {
+ 
+   if (!count && running)
+     add_label(doc, list, "id_cheats_empty",
+-              "No cheats cached for this game. Use Download Cheats below to "
+-              "fetch them.",
++              "这个游戏还没有缓存的金手指。用下面的「下载金手指」来"
++              "获取它们。",
+               true);
+ 
+ #ifdef __PROSPERO__
+@@ -171,8 +171,8 @@ bool step_cheat_tab(int direction) {
+ std::string cheat_page_title() {
+   std::string tid = running_title_id();
+ 
+-  return tid.empty() ? std::string(NAME_SYM " Cheats")
+-                     : NAME_SYM " Cheats - " + tid;
++  return tid.empty() ? std::string(NAME_SYM " 金手指")
++                     : NAME_SYM " 金手指 - " + tid;
+ }
+ 
+ #ifdef __ORBIS__
+diff --git a/source/shellui/toolbox/source/debug_settings.cpp b/source/shellui/toolbox/source/debug_settings.cpp
+index 81ce740..2009b32 100644
+--- a/source/shellui/toolbox/source/debug_settings.cpp
++++ b/source/shellui/toolbox/source/debug_settings.cpp
+@@ -79,7 +79,7 @@ bool debug_settings_pressed(MonoObject *scene) {
+   }
+ 
+   MonoObject *dialog =
+-      show_message_dialog(scene, "Debug Settings", kDebugNoticeText, "OK");
++      show_message_dialog(scene, "调试设置", kDebugNoticeText, "OK");
+ 
+   if (!dialog) {
+     save_number_setting(SHELLUI_NUMBER_DEBUG_WARNED, 1);
+diff --git a/source/shellui/toolbox/source/hints.cpp b/source/shellui/toolbox/source/hints.cpp
+index 368b266..a4b1813 100644
+--- a/source/shellui/toolbox/source/hints.cpp
++++ b/source/shellui/toolbox/source/hints.cpp
+@@ -156,14 +156,14 @@ void spawn_hint_strip(MonoObject *page) {
+                              mono_string_new(Root_Domain, kHintName)))
+       return;
+ 
+-  static const HintItem left[] = {{kGuideEnter, "Select"},
+-                                  {kGuideBack, "Back"},
+-                                  {kGuideTriangle, "Refresh"}};
++  static const HintItem left[] = {{kGuideEnter, "选择"},
++                                  {kGuideBack, "返回"},
++                                  {kGuideTriangle, "刷新"}};
+ 
+-  static const HintItem right[] = {{kGuideL1, "Move Up"},
+-                                   {kGuideR1, "Move Down"}};
++  static const HintItem right[] = {{kGuideL1, "上移"},
++                                   {kGuideR1, "下移"}};
+ 
+-  static const HintItem confirm[] = {{kGuideEnter, "Confirm"},
++  static const HintItem confirm[] = {{kGuideEnter, "确认"},
+                                      {kGuideBack, "Back"}};
+ 
+   const bool sorting = open_page == kFolderSortKey;
+@@ -173,10 +173,10 @@ void spawn_hint_strip(MonoObject *page) {
+ 
+   build_hint_guide(root, kHintName, sorting ? confirm : left, count, kHintLeft);
+ 
+-  static const HintItem tabs[] = {{kGuideL1, "Previous File"},
+-                                  {kGuideR1, "Next File"}};
++  static const HintItem tabs[] = {{kGuideL1, "上一个文件"},
++                                  {kGuideR1, "下一个文件"}};
+ 
+-  static const HintItem removal[] = {{kGuideSquare, "Remove"}};
++  static const HintItem removal[] = {{kGuideSquare, "删除"}};
+ 
+   const HintItem *shoulder = nullptr;
+   size_t shoulder_count = ARRAY_COUNT(right);
+diff --git a/source/shellui/toolbox/source/items.cpp b/source/shellui/toolbox/source/items.cpp
+index ef0b479..d308a04 100644
+--- a/source/shellui/toolbox/source/items.cpp
++++ b/source/shellui/toolbox/source/items.cpp
+@@ -47,7 +47,7 @@ bool toolbox_slider_text(const std::string &id, std::string &text) {
+   unsigned value = shellui_integer_value(index);
+ 
+   if (index == SHELLUI_FAN_INDEX && value < FAN_TARGET_MIN) {
+-    text = std::string(detail) + " - reading the stock target";
++    text = std::string(detail) + " - 正在读取出厂目标温度";
+     return true;
+   }
+ 
+diff --git a/source/shellui/toolbox/source/menu.cpp b/source/shellui/toolbox/source/menu.cpp
+index 7c2d9ec..3a95fcf 100644
+--- a/source/shellui/toolbox/source/menu.cpp
++++ b/source/shellui/toolbox/source/menu.cpp
+@@ -88,9 +88,9 @@ std::string fan_reset_text() {
+ #endif
+ 
+   if (stock >= FAN_TARGET_MIN && stock <= FAN_TARGET_MAX)
+-    return "Back to the stock " + std::to_string(stock) + " °C";
++    return "恢复出厂目标 " + std::to_string(stock) + " °C";
+ 
+-  return "The stock target is not known yet";
++  return "出厂目标温度还未知";
+ }
+ 
+ std::string item_detail(const ToolboxItem &item) {
+@@ -104,7 +104,7 @@ std::string item_detail(const ToolboxItem &item) {
+     return text;
+ 
+   if (is_toolbox_placeholder(item.id))
+-    return std::string("Placeholder - ") + item.detail;
++    return std::string("占位项 - ") + item.detail;
+ #endif
+ 
+   return item.detail;
+@@ -154,8 +154,8 @@ void append_item(XMLDocument &doc, XMLElement *list, const ToolboxItem &item,
+     set_confirm(element, update_confirm_text);
+ 
+   if (!strcmp(item.id, "id_dl_all_cheats"))
+-    set_confirm(element, "Download every cheat? This can take a while, and "
+-                         "it keeps going in the background.");
++    set_confirm(element, "下载全部金手指？这会花一些时间，而且 "
++                         "它会在后台一直进行下去。");
+ 
+   if (!strcmp(item.type, "list_item"))
+     element->SetAttribute("value", list_value++);
+diff --git a/source/shellui/toolbox/source/packages.cpp b/source/shellui/toolbox/source/packages.cpp
+index 960e62d..33da12f 100644
+--- a/source/shellui/toolbox/source/packages.cpp
++++ b/source/shellui/toolbox/source/packages.cpp
+@@ -158,23 +158,23 @@ std::string package_status_text(const QueueEntry &entry) {
+   std::string percent = std::to_string(entry.percent) + "%";
+ 
+   if (entry.state == "installing")
+-    return "Installing " + percent;
++    return "正在安装 " + percent;
+ 
+   if (entry.state == "uploading")
+-    return "Uploading " + percent;
++    return "正在上传 " + percent;
+ 
+   if (entry.state == "waiting")
+-    return "Queued for install";
++    return "已排队，等待安装";
+ 
+   if (entry.state == "paused")
+-    return entry.message.empty() ? "Paused" : entry.message;
++    return entry.message.empty() ? "已暂停" : entry.message;
+ 
+   if (entry.state == "done")
+-    return entry.message.empty() ? "Installed · press to install again"
++    return entry.message.empty() ? "已安装 · 按一下可重新安装"
+                                  : entry.message;
+ 
+   if (entry.state == "error")
+-    return entry.message.empty() ? "Install failed · press to retry"
++    return entry.message.empty() ? "安装失败 · 按一下重试"
+                                  : entry.message;
+ 
+   return "";
+@@ -239,8 +239,8 @@ std::string package_summary(const PackageFile &file) {
+ std::string package_upload_hint() {
+   std::string address = console_ip_address();
+ 
+-  return "Upload or add a link from a browser at http://" +
+-         (address.empty() ? std::string("this console") : address) + ":" +
++  return "用浏览器打开 http://" +
++         (address.empty() ? std::string("本机") : address) + ":" +
+          std::to_string(NEXHEN_PKG_PORT);
+ }
+ 
+@@ -269,7 +269,7 @@ std::vector<PackageSource> package_sources() {
+       const std::string name = family + std::to_string(index);
+ 
+       sources.push_back({name,
+-                         (*family == 'u' ? "USB " : "Extended Storage ") +
++                         (*family == 'u' ? "U 盘 " : "扩展存储 ") +
+                              std::to_string(index),
+                          "/mnt/" + name, *family == 'u' ? "usb" : "drive"});
+     }
+@@ -292,7 +292,7 @@ std::vector<PackageFile> source_files(const PackageSource &source,
+ }
+ 
+ std::string package_count(size_t count) {
+-  return std::to_string(count) + (count == 1 ? " package" : " packages");
++  return std::to_string(count) + (" 个安装包");
+ }
+ 
+ void append_package_source(XMLDocument &doc, XMLElement *list,
+@@ -307,11 +307,11 @@ void append_package_source(XMLDocument &doc, XMLElement *list,
+ 
+   if (!files.empty()) {
+     const std::string what =
+-        package_count(files.size()) + " from " + display_dir(source.root);
++        package_count(files.size()) + " · 位置：" + display_dir(source.root);
+ 
+-    add_row(doc, list, "button", kPackageAllPrefix + source.key, "Install All",
+-            "Queues " + what, "download_all")
+-        ->SetAttribute("confirm", ("Queue " + what + "?").c_str());
++    add_row(doc, list, "button", kPackageAllPrefix + source.key, "全部安装",
++            "将排队 " + what, "download_all")
++        ->SetAttribute("confirm", ("要排队 " + what + " 吗？").c_str());
+     list->LastChildElement()->SetAttribute("confirm_phrase", kConfirmPhrase);
+   }
+ 
+@@ -346,12 +346,12 @@ void append_package_source(XMLDocument &doc, XMLElement *list,
+   }
+ 
+   if (!count)
+-    add_label(doc, list, "id_no_pkgs_label", "No packages here");
++    add_label(doc, list, "id_no_pkgs_label", "这里没有安装包");
+   else if (files.size() > count)
+     add_label(doc, list, "id_more_pkgs_label",
+-              "Showing " + std::to_string(count) + " of " +
+-                  std::to_string(files.size()) +
+-                  " · Install All queues every one");
++              "共 " + std::to_string(files.size()) + " 个，显示前 " +
++                  std::to_string(count) + " 个" +
++                  " · 「全部安装」会把每一个都排队");
+ }
+ }
+ 
+@@ -381,7 +381,7 @@ void append_packages(XMLDocument &doc, XMLElement *list) {
+   }
+ 
+   if (!count)
+-    add_label(doc, list, "id_no_pkgs_label", "No packages found on any drive");
++    add_label(doc, list, "id_no_pkgs_label", "所有存储设备上都没找到安装包");
+ 
+   add_label(doc, list, "id_pkg_upload_hint", package_upload_hint());
+ }
+@@ -413,13 +413,13 @@ void append_queue(XMLDocument &doc, XMLElement *list) {
+   }
+ 
+   if (!count) {
+-    add_label(doc, list, "id_no_queue_label", "No packages queued");
++    add_label(doc, list, "id_no_queue_label", "队列里没有安装包");
+     return;
+   }
+ 
+-  add_row(doc, list, "button", "id_clear_pkg_queue", "Clear Queue",
+-          "Removes every entry; one that is installing is cancelled", "trash")
+-      ->SetAttribute("confirm", "Remove every entry from the queue?");
++  add_row(doc, list, "button", "id_clear_pkg_queue", "清空队列",
++          "移除所有条目；正在安装的那一项会被取消", "trash")
++      ->SetAttribute("confirm", "要把队列里所有条目都移除吗？");
+   list->LastChildElement()->SetAttribute("confirm_phrase", kConfirmPhrase);
+ }
+ 
+diff --git a/source/shellui/toolbox/source/page_detours.cpp b/source/shellui/toolbox/source/page_detours.cpp
+index d21b01f..a3df4bd 100644
+--- a/source/shellui/toolbox/source/page_detours.cpp
++++ b/source/shellui/toolbox/source/page_detours.cpp
+@@ -176,7 +176,7 @@ void start_settings_detour(MonoObject *instance) {
+ unsigned ps_plus_text_hook;
+ static uint32_t ps_plus_panel;
+ static constexpr const char *ps_plus_caption =
+-    "Payloads, plugins, cheats, packages and settings";
++    "Payload、插件、金手指、安装包与设置";
+ 
+ static void
+ collect_labels(MonoObject *widget,
+@@ -222,7 +222,7 @@ void refresh_ps_plus_caption() {
+ 
+   for (auto &label : labels) {
+     if (label.second == ps_plus_caption ||
+-        label.second.find(" Toolbox") != std::string::npos)
++        label.second.find(" 工具箱") != std::string::npos)
+       continue;
+ 
+     static bool logged;
+@@ -705,7 +705,7 @@ bool boot_helper_detour(MonoString *uri, int opt,
+                         MonoString *titleIdForBootAction) {
+   if (uri && Mono_to_String(uri).find("nexhenClose=1") != std::string::npos) {
+     if (!ipc_send(EXIT_APP, {}))
+-      notify("There is no running app to close");
++      notify("没有正在运行的应用可关闭");
+ 
+     return true;
+   }
+diff --git a/source/shellui/toolbox/source/pages.cpp b/source/shellui/toolbox/source/pages.cpp
+index 5554ad8..94e1e75 100644
+--- a/source/shellui/toolbox/source/pages.cpp
++++ b/source/shellui/toolbox/source/pages.cpp
+@@ -611,14 +611,14 @@ void sync_footer_hints() {
+   const bool tabs = cheats && cheat_tab_count() > 1;
+ 
+   set_scene_hint(scene.get(), "Square",
+-                 queue_target(id).empty() ? nullptr : "Remove");
++                 queue_target(id).empty() ? nullptr : "删除");
+   set_scene_hint(scene.get(), "L1",
+-                 tabs     ? "Previous File"
+-                 : wanted ? "Move Up"
++                 tabs     ? "上一个文件"
++                 : wanted ? "上移"
+                           : nullptr);
+   set_scene_hint(scene.get(), "R1",
+-                 tabs     ? "Next File"
+-                 : wanted ? "Move Down"
++                 tabs     ? "下一个文件"
++                 : wanted ? "下移"
+                           : nullptr);
+ }
+ 
+diff --git a/source/shellui/toolbox/source/payloads.cpp b/source/shellui/toolbox/source/payloads.cpp
+index 7ea5ed7..4dae2b2 100644
+--- a/source/shellui/toolbox/source/payloads.cpp
++++ b/source/shellui/toolbox/source/payloads.cpp
+@@ -86,9 +86,9 @@ void append_payloads(XMLDocument &doc, XMLElement *list, bool automatic) {
+     const std::string id = row_id(
+         automatic ? kAutoPayloadPrefix : kPayloadPrefix, file.name, count);
+     std::string second_title =
+-        automatic       ? "Load this payload whenever " NAME_SYM " starts"
+-        : file.autoload ? "Loads automatically with " NAME_SYM
+-                        : "Start or stop this payload";
++        automatic       ? "每当 " NAME_SYM " 启动时就加载此 payload"
++        : file.autoload ? "随 " NAME_SYM " 自动加载"
++                        : "启动或停止这个 payload";
+     const std::string folder = parent_dir(file.path);
+ 
+     if (folder != display_dir(PAYLOAD_DIR))
+@@ -118,9 +118,9 @@ void append_payloads(XMLDocument &doc, XMLElement *list, bool automatic) {
+   if (!count)
+     add_label(doc, list,
+               automatic ? "id_no_auto_payloads_label" : "id_no_payloads_label",
+-              known ? "No payloads found in " + display_dir(PAYLOAD_DIR) +
+-                          ", /data/payloads or payloads on a drive"
+-                    : std::string("Payload list loading; reopen Toolbox"));
++              known ? "以下位置都没找到 payload：" + display_dir(PAYLOAD_DIR) +
++                          "、/data/payloads 或 U 盘里的 payloads"
++                    : std::string("Payload 列表正在加载，请重新打开工具箱"));
+ }
+ 
+ #ifdef __ORBIS__
+diff --git a/source/shellui/toolbox/source/plugins.cpp b/source/shellui/toolbox/source/plugins.cpp
+index 061b85b..8c6b770 100644
+--- a/source/shellui/toolbox/source/plugins.cpp
++++ b/source/shellui/toolbox/source/plugins.cpp
+@@ -76,8 +76,8 @@ bool plugin_files(std::vector<PluginFile> &files) {
+     files.push_back(
+         {name, path,
+          (entry->BoolAttribute("elf")
+-              ? "Load into the game; ELF plugins remain until the game closes"
+-              : "Load or unload in the running game") +
++              ? "注入游戏；ELF 插件会一直保留到游戏关闭"
++              : "在当前运行的游戏里加载或卸载") +
+              where,
+          entry->BoolAttribute("loaded"), false,
+          entry->BoolAttribute("auto_all"),
+@@ -90,11 +90,11 @@ bool plugin_files(std::vector<PluginFile> &files) {
+     bool auto_all = false;
+     std::string automatic = plugin_auto_text(binding);
+     std::string second_title = autoload
+-                                   ? "Loads automatically with " + automatic
+-                                   : "Load into the running game";
++                                   ? "随 " + automatic + " 自动加载"
++                                   : "注入正在运行的游戏";
+ 
+     if (!plugin_allows(binding, running))
+-      second_title += " · only for " + plugin_titles(binding);
++      second_title += " · 仅适用于 " + plugin_titles(binding);
+ 
+     for (auto title = auto_titles.begin(); title != auto_titles.end();) {
+       if (*title == kPluginEveryTitle) {
+@@ -141,7 +141,7 @@ autoload_titles(const std::vector<PluginFile> &files) {
+         listed |= known.id == title;
+ 
+       if (!listed)
+-        titles.push_back({title, "Not installed"});
++        titles.push_back({title, "未安装"});
+     }
+   }
+ 
+@@ -171,7 +171,7 @@ void append_autoload_titles(XMLDocument &doc, XMLElement *list) {
+ 
+     if (set)
+       detail += (detail.empty() ? "" : " · ") + std::to_string(set) +
+-                (set == 1 ? " plugin" : " plugins");
++                (" 个插件");
+ 
+     const std::string key = folded_title(scope, false);
+     XMLElement *row = add_row(doc, list, "link", "id_plugin_rule_" + key, scope,
+@@ -181,13 +181,13 @@ void append_autoload_titles(XMLDocument &doc, XMLElement *list) {
+     row->SetAttribute("target_id", (kPluginAutoPage + key).c_str());
+   };
+ 
+-  add_title(kPluginEveryTitle, "Every title, including ones installed later");
++  add_title(kPluginEveryTitle, "所有游戏，包括以后才安装的");
+ 
+   for (const InstalledTitle &title : autoload_titles(files)) {
+     std::string detail = title.name;
+ 
+     if (title.id == open)
+-      detail += detail.empty() ? "Open now" : " · open now";
++      detail += detail.empty() ? "立即打开" : " · 立即打开";
+ 
+     add_title(title.id, detail);
+   }
+@@ -216,9 +216,9 @@ void append_title_plugins(XMLDocument &doc, XMLElement *list,
+ #endif
+ 
+     add_row(doc, list, "toggle_switch", id, file.name,
+-            scope == kPluginEveryTitle ? "Load by itself with every title"
+-            : file.auto_all            ? "Already loads with every title"
+-                            : "Load by itself when this title starts",
++            scope == kPluginEveryTitle ? "每个游戏都自动加载"
++            : file.auto_all            ? "已经在所有游戏中自动加载"
++                            : "这个游戏启动时自动加载",
+             "plugins")
+         ->SetAttribute("value", on ? "1" : "0");
+ 
+@@ -231,9 +231,9 @@ void append_title_plugins(XMLDocument &doc, XMLElement *list,
+ 
+   if (!count)
+     add_label(doc, list, "id_no_plugins_label",
+-              known ? "No plugins found in " + display_dir(PLUGIN_DIR) +
+-                          ", /data/plugins or plugins on a drive"
+-                    : std::string("Plugin list loading; reopen Toolbox"));
++              known ? "以下位置都没找到插件：" + display_dir(PLUGIN_DIR) +
++                          "、/data/plugins 或 U 盘里的 plugins"
++                    : std::string("插件列表正在加载，请重新打开工具箱"));
+ }
+ }
+ 
+@@ -243,7 +243,7 @@ void append_plugins(XMLDocument &doc, XMLElement *list) {
+ #ifdef __ORBIS__
+   if (open)
+     add_label(doc, list, "id_plugin_target",
+-              "Running game: " + running_title_id());
++              "当前游戏：" + running_title_id());
+ #endif
+ #ifdef __PROSPERO__
+   xml_files.clear();
+@@ -255,8 +255,8 @@ void append_plugins(XMLDocument &doc, XMLElement *list) {
+ 
+   if (!files.empty()) {
+     XMLElement *row =
+-        add_row(doc, list, "link", "id_plugin_auto", "Autoload",
+-                "Choose the plugins each title loads", "autoload");
++        add_row(doc, list, "link", "id_plugin_auto", "自动加载",
++                "选择每个游戏自动加载哪些插件", "autoload");
+ 
+     row->SetAttribute("file",
+                       (std::string(kPluginAutoFile) + "index.xml").c_str());
+@@ -290,9 +290,9 @@ void append_plugins(XMLDocument &doc, XMLElement *list) {
+ 
+   if (files.empty())
+     add_label(doc, list, "id_no_plugins_label",
+-              known ? "No plugins found in " + display_dir(PLUGIN_DIR) +
+-                          ", /data/plugins or plugins on a drive"
+-                    : std::string("Plugin list loading; reopen Toolbox"));
++              known ? "以下位置都没找到插件：" + display_dir(PLUGIN_DIR) +
++                          "、/data/plugins 或 U 盘里的 plugins"
++                    : std::string("插件列表正在加载，请重新打开工具箱"));
+ }
+ 
+ std::vector<InstalledTitle> read_title_list() {
+@@ -344,7 +344,7 @@ std::string plugin_auto_xml(const std::string &key) {
+   const std::string page = kPluginAutoPage + key;
+ 
+   if (key == "index") {
+-    list = begin_settings_doc(doc, page.c_str(), "Plugin Autoload");
++    list = begin_settings_doc(doc, page.c_str(), "插件自动加载");
+     append_autoload_titles(doc, list);
+   } else {
+     const std::string scope = folded_title(key, true);
+diff --git a/source/shellui/toolbox/source/qr.cpp b/source/shellui/toolbox/source/qr.cpp
+index bfd52e0..7eecea1 100644
+--- a/source/shellui/toolbox/source/qr.cpp
++++ b/source/shellui/toolbox/source/qr.cpp
+@@ -41,9 +41,9 @@ struct QrCode {
+ };
+ 
+ constexpr QrCode qr_codes[] = {
+-    {"qr_donate.png", "Send a donation", 125.0f},
+-    {"qr_issues.png", "Report an issue", 125.0f},
+-    {"qr_discord.png", "Join the Discord", 125.0f},
++    {"qr_donate.png", "赞助支持", 125.0f},
++    {"qr_issues.png", "反馈问题", 125.0f},
++    {"qr_discord.png", "加入 Discord", 125.0f},
+ };
+ 
+ constexpr unsigned qr_count = sizeof(qr_codes) / sizeof(qr_codes[0]);
+diff --git a/source/shellui/toolbox/source/quick_menu.cpp b/source/shellui/toolbox/source/quick_menu.cpp
+index 948807b..c501999 100644
+--- a/source/shellui/toolbox/source/quick_menu.cpp
++++ b/source/shellui/toolbox/source/quick_menu.cpp
+@@ -41,12 +41,12 @@ struct QuickMenuEntry {
+ };
+ 
+ static constexpr QuickMenuEntry quickmenu_entries[] = {
+-    {"nexhen_quickmenu_toolbox", "Toolbox", "toolbox", "id_nexhen_toolbox"},
+-    {"nexhen_quickmenu_payloads", "Payloads", "payloads", "id_payloads"},
+-    {"nexhen_quickmenu_plugins", "Plugins", "plugins", "id_plugins"},
+-    {"nexhen_quickmenu_cheats", "Cheats", "cheats", "id_cheats"},
+-    {"nexhen_quickmenu_pkg", "Package Installer", "pkg", "id_pkg_installer"},
+-    {"nexhen_quickmenu_config", "Configuration", "config", "id_config"},
++    {"nexhen_quickmenu_toolbox", "工具箱", "toolbox", "id_nexhen_toolbox"},
++    {"nexhen_quickmenu_payloads", "Payload 程序", "payloads", "id_payloads"},
++    {"nexhen_quickmenu_plugins", "插件", "plugins", "id_plugins"},
++    {"nexhen_quickmenu_cheats", "金手指", "cheats", "id_cheats"},
++    {"nexhen_quickmenu_pkg", "安装包安装器", "pkg", "id_pkg_installer"},
++    {"nexhen_quickmenu_config", "配置", "config", "id_config"},
+ };
+ 
+ static unsigned quickmenu_list_hook, quickmenu_submenu_hook;
+diff --git a/source/shellui/toolbox/source/row_detours.cpp b/source/shellui/toolbox/source/row_detours.cpp
+index fc89701..a29937a 100644
+--- a/source/shellui/toolbox/source/row_detours.cpp
++++ b/source/shellui/toolbox/source/row_detours.cpp
+@@ -419,12 +419,12 @@ int on_press_detour(MonoObject *Instance, MonoObject *element, MonoObject *e) {
+     int32_t source = (int32_t)number_setting(SHELLUI_NUMBER_CHEAT_SOURCE);
+ 
+     if (!ipc_send(ACTION, {(int32_t)ACTION_CHEAT_DOWNLOAD, source}))
+-      notify("The cheat download could not start");
++      notify("金手指下载无法启动");
+   } else if (id == "id_dl_all_cheats") {
+     int32_t source = (int32_t)number_setting(SHELLUI_NUMBER_CHEAT_SOURCE);
+ 
+     if (!ipc_send(ACTION, {(int32_t)ACTION_CHEAT_DOWNLOAD_ALL, source}))
+-      notify("The cheat download could not start");
++      notify("金手指下载无法启动");
+   } else if (id == "id_clear_pkg_queue") {
+     ipc_send(ACTION, {(int32_t)ACTION_PKG_QUEUE_REMOVE});
+     queue_page_refresh(element, "pkg_queue");
+@@ -435,10 +435,10 @@ int on_press_detour(MonoObject *Instance, MonoObject *element, MonoObject *e) {
+     int32_t index = atoi(id.c_str() + strlen(kCheatPrefix));
+ 
+     if (!ipc_send(ACTION, {(int32_t)ACTION_CHEAT_TOGGLE, index}))
+-      notify("That cheat could not be applied");
++      notify("这个金手指无法应用");
+   } else if (id == "id_close_app") {
+     if (!ipc_send(EXIT_APP, {}))
+-      notify("There is no running app to close");
++      notify("没有正在运行的应用可关闭");
+   } else if (id == "id_restart_shellui") {
+     ipc_send(ACTION, {(int32_t)ACTION_RESTART_SHELLUI});
+   } else if (id == "id_restart_daemon") {
+@@ -449,10 +449,10 @@ int on_press_detour(MonoObject *Instance, MonoObject *element, MonoObject *e) {
+     int stock = config_integer("fan.stock", 0);
+ 
+     if (stock < FAN_TARGET_MIN || stock > FAN_TARGET_MAX) {
+-      notify("The stock fan target is not known yet");
++      notify("出厂风扇目标温度还未知");
+     } else {
+       ipc_send(SET_SETTING, {"fan.target", (int32_t)stock});
+-      notify("Fan target reset to %d C", stock);
++      notify("风扇目标已重置为 %d ℃", stock);
+     }
+   } else if (int number = number_setting_index(id); number >= 0) {
+     save_number_setting(number, list_choice(value));
+@@ -519,7 +519,7 @@ int on_press_detour(MonoObject *Instance, MonoObject *element, MonoObject *e) {
+               int pid = app_pid();
+ 
+               if (pid <= 0) {
+-                notify("Please launch an application first!");
++                notify("请先启动一个应用！");
+                 return OnPress_orig(Instance, element, e);
+               }
+ 
+@@ -529,7 +529,7 @@ int on_press_detour(MonoObject *Instance, MonoObject *element, MonoObject *e) {
+               const plugin_binding *binding = plugin_for(bindings, entry.file);
+ 
+               if (enable && !plugin_allows(binding, running)) {
+-                notify("%s is only for %s", entry.file.c_str(),
++                notify("%s 仅适用于 %s", entry.file.c_str(),
+                        plugin_titles(binding).c_str());
+                 return OnPress_orig(Instance, element, e);
+               }
+diff --git a/source/shellui/toolbox/source/settings.cpp b/source/shellui/toolbox/source/settings.cpp
+index 66e8842..c43a66b 100644
+--- a/source/shellui/toolbox/source/settings.cpp
++++ b/source/shellui/toolbox/source/settings.cpp
+@@ -88,7 +88,7 @@ int overlay_row_number(const std::string &id) {
+ std::string overlay_order_xml() {
+   XMLDocument doc;
+   XMLElement *list =
+-      begin_settings_doc(doc, kOverlayOrderPage, "Display Order");
++      begin_settings_doc(doc, kOverlayOrderPage, "显示顺序");
+   const OverlaySettings settings = overlay_settings();
+   unsigned rows[overlay_row_count];
+ 
+@@ -105,8 +105,8 @@ std::string overlay_order_xml() {
+     add_row(doc, list, "button", kOverlayRowPrefix + std::to_string(number),
+             overlay_row_title(rows[slot]),
+             overlay_row_shown(rows[slot], settings.options)
+-                ? "Shown in the overlay"
+-                : "Turned off",
++                ? "在浮层中显示"
++                : "已关闭",
+             "overlay");
+   }
+ 

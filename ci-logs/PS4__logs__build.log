@@ -1,0 +1,63 @@
+----------------------------------------------------------------------------------------------------
+02:14:19 AM [INFO]    PS4 build, 4 jobs per directory
+02:14:19 AM [INFO]    Downloading lib-ptrace...
+02:14:19 AM [SUCCESS] lib-ptrace 2f342ad
+02:14:19 AM [INFO]    Downloading ps4-kstuff...
+02:14:19 AM [SUCCESS] ps4-kstuff 54bbe14
+02:14:19 AM [INFO]    Downloading NineS...
+02:14:20 AM [SUCCESS] NineS 707475d
+02:14:20 AM [INFO]    Downloading nlohmann json 3.11.3...
+02:14:20 AM [SUCCESS] nlohmann json 3.11.3
+02:14:20 AM [INFO]    Downloading minhook 8af6b4acae5a...
+02:14:21 AM [SUCCESS] minhook 8af6b4acae5a
+02:14:21 AM [INFO]    Downloading tinyxml2 9148bdf719e9...
+02:14:21 AM [SUCCESS] tinyxml2 9148bdf719e9
+02:14:21 AM [INFO]    Downloading tiny-aes 23856752fbd1...
+02:14:22 AM [SUCCESS] tiny-aes 23856752fbd1
+02:14:22 AM [INFO]    Downloading xz-embedded ae63ae3a36ed...
+02:14:22 AM [SUCCESS] xz-embedded ae63ae3a36ed
+02:14:22 AM [INFO]    Downloading elfldr...
+02:14:22 AM [SUCCESS] elfldr 48d49d2
+----------------------------------------------------------------------------------------------------
+02:14:22 AM [INFO]    Checking the PS4 prerequisites...
+
+02:14:23 AM [SUCCESS] Installed assets/PS4/elfldr-ps4.bin
+02:14:23 AM [SUCCESS] Installed assets/PS4/elfldr-ps4.elf
+02:14:23 AM [INFO]    Building binldr 5b1a513f3fb7...
+02:14:25 AM [SUCCESS] Installed assets/PS4/binldr.elf
+02:14:25 AM [INFO]    Building ftpsrv 7c6ebd69cae5...
+02:14:26 AM [SUCCESS] Installed assets/PS4/ftpsrv.elf
+02:14:27 AM [INFO]    Building klogsrv 6b3f3bb48857...
+02:14:28 AM [SUCCESS] Installed assets/PS4/klogsrv.elf
+02:14:28 AM [INFO]    Building websrv 991da07c9370...
+02:14:29 AM [ERROR]   make failed while building websrv
+    In file included from source/common/main.c:20:
+    headers/mdns.h:19:10: fatal error: 'microhttpd.h' file not found
+       19 | #include <microhttpd.h>
+          |          ^~~~~~~~~~~~~~
+    1 error generated.
+    1 error generated.
+    make: *** [Makefile.build:69: build/ps4/source/common/main.o] Error 1
+    make: *** Waiting for unfinished jobs....
+    make: *** [Makefile.build:69: build/ps4/source/common/asset.o] Error 1
+    source/common/websrv.c:32:10: fatal error: 'microhttpd.h' file not found
+       32 | #include <microhttpd.h>
+          |          ^~~~~~~~~~~~~~
+    1 error generated.
+    make: *** [Makefile.build:69: build/ps4/source/common/websrv.o] Error 1
+    source/common/fs.c:31:10: fatal error: 'microhttpd.h' file not found
+       31 | #include <microhttpd.h>
+          |          ^~~~~~~~~~~~~~
+    1 error generated.
+    make: *** [Makefile.build:69: build/ps4/source/common/fs.o] Error 1
+    make: Leaving directory '/tmp/tmp.XFBUppMjnv/source'
+02:14:29 AM [ERROR]   Could not build websrv
+02:14:29 AM [ERROR]   prerequisites.sh failed
+----------------------------------------------------------------------------------------------------
+02:14:29 AM [ERROR]   PS4 build FAILED after 10.5s
+                      common        not run
+                      kstuff        not run
+                      shellui       not run
+                      daemon        not run
+                      bootstrapper  not run
+                      log           output/PS4/logs/build.log
