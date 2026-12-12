@@ -5,7 +5,6 @@ on:
   push:
     paths:
       - '.github/workflows/build.yml'
-      - 'cn-l10n.patch'
 
 permissions:
   contents: write
@@ -16,129 +15,176 @@ concurrency:
 
 env:
   UPSTREAM_SHA: 0b15de9188ee9afdf4e5df86e26ba801430bc84e
-  PATCH_URL: https://aka.doubaocdn.com/s/eY7ubBUqDY
+  PATCH_URL: https://aka.doubaocdn.com/s/PLUVCOUyaZ
+  PATCH_MD5: 640e85783db78ea10648919f032de6ad
+  # SDK 缓存键固定，只有 upgrade SDK 时才手动改版本号（v1 -> v2）
+  SDK_CACHE_KEY: ps4sdk-v1
 
 jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 300
+    env:
+      PS4_PAYLOAD_SDK: ${{ runner.tool_cache }}/ps4-sdk
+      LLVM_CONFIG: /usr/bin/llvm-config-23
+      LOGDIR: ${{ runner.temp }}/ci-logs
     steps:
-      - name: Checkout helper repo
-        uses: actions/checkout@v4
+      - name: 准备日志目录
+        run: mkdir -p "$LOGDIR"
+
+      - name: 拉取本仓库（用于回传日志）
+        uses: actions/checkout@v5
         with:
           path: helper
 
-      - name: Checkout upstream nexHEN
-        uses: actions/checkout@v4
+      - name: 拉取上游 nexHEN 源码
+        uses: actions/checkout@v5
         with:
           repository: ItsJokerZz/nexHEN
           ref: ${{ env.UPSTREAM_SHA }}
           path: src
 
-      - name: Fetch Chinese patch
-        run: |
-          if [ -n "$PATCH_URL" ]; then
-            curl -fsSL "$PATCH_URL" -o /tmp/cn-l10n.patch
-          else
-            cp helper/cn-l10n.patch /tmp/cn-l10n.patch
-          fi
-          wc -c /tmp/cn-l10n.patch
+      - name: 拉取 PS4 payload SDK 源码
+        uses: actions/checkout@v5
+        with:
+          repository: ps-payload-dev/sdk
+          path: .sdk
 
-      - name: Apply Chinese translation patch
+      - name: 下载并应用汉化补丁
         run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 120 "$PATCH_URL" -o /tmp/cn-l10n.patch
+          echo "补丁字节数: $(wc -c < /tmp/cn-l10n.patch)"
+          got=$(md5sum /tmp/cn-l10n.patch | cut -d' ' -f1)
+          echo "补丁 MD5: $got"
+          [ "$got" = "$PATCH_MD5" ] || { echo "::error::补丁 MD5 不匹配"; exit 1; }
           cd src
           git apply --whitespace=nowarn /tmp/cn-l10n.patch
-          echo "::notice::中文补丁已应用"
-          grep -c '工具箱' source/shellui/toolbox/headers/toolbox_internal.h
-          grep -c '安装包队列' source/daemon/assets/index.html
+          echo "工具箱菜单条数: $(grep -c '工具箱' source/shellui/toolbox/headers/toolbox_internal.h)"
+          echo "上传页中文条数: $(grep -c '安装包队列' source/daemon/assets/index.html)"
 
-      - name: Cache SDK downloads
+      - name: 还原 SDK 缓存（整目录，固定键）
+        id: sdk
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.PS4_PAYLOAD_SDK }}
+          key: ${{ env.SDK_CACHE_KEY }}
+          restore-keys: |
+            ps4sdk-
+
+      - name: 缓存 SDK 下载包
+        if: steps.sdk.outputs.cache-hit != 'true'
         uses: actions/cache@v4
         with:
           path: ~/.cache/ps-payload-sdk/downloads
-          key: sdk-downloads-llvm2314-v1
-          restore-keys: sdk-downloads-
+          key: downloads-${{ runner.os }}-${{ hashFiles('.sdk/libcxx.sh') }}
 
-      - name: Install host tools
+      - name: 安装宿主工具（apt 与 LLVM 23）
         run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake wget xz-utils python3 zip pkg-config
-          wget -q https://apt.llvm.org/llvm.sh
-          chmod +x llvm.sh
-          sudo ./llvm.sh 23
-          sudo apt-get install -y llvm-23 llvm-23-dev lld-23
+          set -euo pipefail
+          ( sudo apt-get update && sudo apt-get install -y build-essential cmake wget xz-utils python3 zip pkg-config software-properties-common ) 2>&1 | tee "$LOGDIR/01-host-apt.log"
+          wget -q --timeout=60 --tries=3 https://apt.llvm.org/llvm.sh -O /tmp/llvm.sh
+          chmod +x /tmp/llvm.sh
+          sudo /tmp/llvm.sh 23 2>&1 | tee "$LOGDIR/02-llvm-setup.log"
+          sudo apt-get install -y llvm-23 llvm-23-dev lld-23 2>&1 | tee "$LOGDIR/03-llvm-pkgs.log"
+          ls -l /usr/bin/llvm-config-23 /usr/bin/lld-23 2>&1 | tee -a "$LOGDIR/03-llvm-pkgs.log"
 
-      - name: Install SDK
+      - name: 安装 PS4 SDK（含交叉编译 libc++）
+        if: steps.sdk.outputs.cache-hit != 'true'
+        working-directory: .sdk
         run: |
-          export DESTDIR="$RUNNER_TOOL_CACHE/ps4-sdk"
-          git clone --depth 1 https://github.com/ps-payload-dev/sdk.git /tmp/psd-sdk
-          cd /tmp/psd-sdk
-          make ps4 install NO_SETENV=1
-          ./libcxx.sh ps4
-          echo "PS4_PAYLOAD_SDK=$DESTDIR" >> $GITHUB_ENV
-          echo "LLVM_CONFIG=/usr/bin/llvm-config-23" >> $GITHUB_ENV
+          set -euo pipefail
+          export DESTDIR="$PS4_PAYLOAD_SDK"
+          make ps4 install NO_SETENV=1 2>&1 | tee "$LOGDIR/04-sdk-make.log"
+          ./libcxx.sh ps4 2>&1 | tee "$LOGDIR/05-sdk-libcxx.log"
 
-      - name: Install PS4 libraries
+      - name: 交叉编译 PS4 依赖库（libmicrohttpd 等）
+        if: steps.sdk.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
           source "$PS4_PAYLOAD_SDK/toolchain/orbis.sh"
           work="$(mktemp -d)"
           cd "$work"
-          wget -q https://github.com/ps5-payload-dev/pacbrew-repo/releases/latest/download/ps5-payload-dev.tar.gz
+          wget -q --timeout=120 --tries=3 https://github.com/ps5-payload-dev/pacbrew-repo/releases/latest/download/ps5-payload-dev.tar.gz
           h=opt/ps5-payload-sdk/target/user/homebrew
           tar xf ps5-payload-dev.tar.gz -C "$PS4_PAYLOAD_SDK/target" --strip-components=3 \
             $h/include/microdns $h/include/smb2 $h/lib/libmicrodns.a $h/lib/libsmb2.a $h/lib/pkgconfig/libsmb2.pc
-          wget -q https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-1.0.1.tar.gz
+          wget -q --timeout=60 --tries=3 https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-1.0.1.tar.gz
           tar xf libmicrohttpd-1.0.1.tar.gz
           cd libmicrohttpd-1.0.1
           printf "\n#include <unistd.h>\n#include <sys/syscall.h>\n#undef MHD_send4_\n#define MHD_send4_(s,b,l,f) ((ssize_t) syscall(SYS_write, (s), (b), (l)))\n" >> src/microhttpd/mhd_sockets.h
           CFLAGS="-O1 -g -fno-omit-frame-pointer" ./configure --prefix="$PS4_HBROOT" --host=x86_64 \
-            --disable-shared --enable-static --disable-curl --disable-examples --disable-tools --disable-doc
-          $MAKE install DESTDIR="$PS4_PAYLOAD_SDK/target"
-          ls -la "$PS4_HBROOT/include/microhttpd.h"
+            --disable-shared --enable-static --disable-curl --disable-examples --disable-tools --disable-doc \
+            2>&1 | tee "$LOGDIR/06-mhttpd-configure.log"
+          $MAKE install DESTDIR="$PS4_PAYLOAD_SDK/target" 2>&1 | tee "$LOGDIR/07-mhttpd-install.log"
+          ls -l "$PS4_HBROOT/include/microhttpd.h" | tee -a "$LOGDIR/07-mhttpd-install.log"
 
-      - name: Build nexHEN for PS4
+      - name: 保存 SDK 缓存（整目录）
+        if: steps.sdk.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.PS4_PAYLOAD_SDK }}
+          key: ${{ env.SDK_CACHE_KEY }}
+
+      - name: 编译 nexHEN（PS4）
         id: build
         continue-on-error: true
         run: |
           cd src
           ./source/build_project.sh ps4 --no-color < /dev/null
 
-      - name: Show output
+      - name: 列出产物
         if: always()
         run: |
-          ls -la src/output/PS4/ || true
-          ls -la src/output/ || true
+          ls -la src/output/ 2>&1 || true
+          find src/output -maxdepth 2 -type f 2>/dev/null | head -40 || true
+          if [ -f src/output/nexHEN-PS4.elf ]; then
+            stat -c '%n %s 字节' src/output/nexHEN-PS4.elf
+            md5sum src/output/nexHEN-PS4.elf
+          fi
 
-      - name: Upload ELF
+      - name: 上传 ELF 产物
         if: steps.build.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: nexHEN-PS4-cn
           path: |
-            src/output/PS4/nexHEN.elf
-            src/output/PS4/payload.bin
-          if-no-files-found: error
+            src/output/nexHEN-PS4.elf
+            src/output/payload.bin
+          if-no-files-found: warn
 
-      - name: Publish build log and patch
+      - name: 回传日志与产物
         if: always()
         run: |
+          set -uo pipefail
           cd helper
           mkdir -p ci-logs
-          cp /tmp/cn-l10n.patch cn-l10n.patch 2>/dev/null || true
+          cp "$LOGDIR"/*.log ci-logs/ 2>/dev/null || true
           if [ -d ../src/output ]; then
             find ../src/output -type f -name '*.log' | while read -r f; do
-              name=$(printf '%s' "$f" | sed 's|^\.\./src/output/||; s|/|__|g')
+              name=$(printf '%s' "$f" | sed 's|^\.\./src/||; s|/|__|g')
               cp "$f" "ci-logs/$name" 2>/dev/null || true
             done
+            find ../src/output -maxdepth 3 -type f 2>/dev/null | head -60 > ci-logs/产物清单.txt || true
           fi
-          ls -la ci-logs || true
+          if [ -f ../src/output/nexHEN-PS4.elf ]; then
+            mkdir -p ci-logs/elf
+            base64 -w0 ../src/output/nexHEN-PS4.elf | split -b 500000 -d -a 2 - ci-logs/elf/part_
+            {
+              echo "文件: nexHEN-PS4.elf"
+              echo "字节: $(stat -c %s ../src/output/nexHEN-PS4.elf)"
+              echo "MD5: $(md5sum ../src/output/nexHEN-PS4.elf | cut -d' ' -f1)"
+              echo "SHA256: $(sha256sum ../src/output/nexHEN-PS4.elf | cut -d' ' -f1)"
+              echo "分片: $(ls ci-logs/elf/part_* | wc -l)"
+            } > ci-logs/elf/产物信息.txt
+          fi
+          ls -laR ci-logs | head -80 || true
           git config user.name "nexHEN-cn-bot"
           git config user.email "15736758110@139.com"
-          git add -A cn-l10n.patch ci-logs
+          git add -A ci-logs
           if git diff --cached --quiet; then
             echo "::notice::没有变化可提交"
           else
-            git commit -m "ci: 构建日志与补丁 (run ${{ github.run_number }}, ${{ steps.build.outcome }})"
+            git commit -m "ci: 构建日志与产物回传 (run ${{ github.run_number }}, build=${{ steps.build.outcome }})"
             git push
           fi
