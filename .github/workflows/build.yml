@@ -123,8 +123,10 @@ jobs:
           $MAKE install DESTDIR="$PS4_PAYLOAD_SDK/target" 2>&1 | tee "$LOGDIR/07-mhttpd-install.log"
           ls -l "$PS4_HBROOT/include/microhttpd.h" | tee -a "$LOGDIR/07-mhttpd-install.log"
 
+      # 缓存只是加速手段，保存失败不能拖垮整轮构建
       - name: 保存 SDK 缓存（整目录）
         if: steps.sdk.outputs.cache-hit != 'true'
+        continue-on-error: true
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.tool_cache }}/ps4-sdk
@@ -132,6 +134,7 @@ jobs:
 
       - name: 编译 nexHEN（PS4）
         id: build
+        if: always()
         continue-on-error: true
         run: |
           set -uo pipefail
