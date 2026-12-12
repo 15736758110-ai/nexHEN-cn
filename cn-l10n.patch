@@ -214,6 +214,793 @@ index b761e23..3dc7098 100644
    uploading = true;
    $('#drop').classList.add('busy');
    say('');
+diff --git a/source/daemon/source/cheats.cpp b/source/daemon/source/cheats.cpp
+index 106b1b5..539966d 100644
+--- a/source/daemon/source/cheats.cpp
++++ b/source/daemon/source/cheats.cpp
+@@ -1001,7 +1001,7 @@ bool toggle_cheat(size_t index) {
+ 
+   if (tid != target_tid || target_pid <= 0 || kill(target_pid, 0) != 0) {
+     hen_log(WARN, "[Cheats] %s is not mapped yet", tid.c_str());
+-    notify("Is still reading %s, try again in a moment", tid.c_str());
++    notify("仍在读取 %s，请稍后再试", tid.c_str());
+     return false;
+   }
+ 
+@@ -1031,7 +1031,7 @@ bool toggle_cheat(size_t index) {
+       hen_log(FAIL, "[Cheats] No module base for %s, refusing to patch %s",
+               entry.module.empty() ? "the executable" : entry.module.c_str(),
+               entry.name.c_str());
+-      notify("Could not locate %s in memory", tid.c_str());
++      notify("在内存中找不到 %s", tid.c_str());
+       pt_detach(pid, 0);
+ 
+       return false;
+@@ -1221,12 +1221,12 @@ static void *cheat_download_thread(void *) {
+ 
+   if (everything) {
+     tid = "every title";
+-    notify("Is downloading every %s cheat; this takes a few "
+-           "minutes",
++    notify("正在下载 %s 的全部金手指，这需要几"
++           "分钟",
+            name);
+   } else if (no_game(tid)) {
+     hen_log(WARN, "[Cheats] Download from %s needs a running game", name);
+-    notify("Needs a game running to find its cheats");
++    notify("需要先运行游戏才能查找金手指");
+     download_running = false;
+     return nullptr;
+   }
+@@ -1242,16 +1242,16 @@ static void *cheat_download_thread(void *) {
+     std::lock_guard<std::mutex> guard(cheat_lock);
+ 
+     if (!everything && tid == loaded_tid && !usable && skipped_files)
+-      notify("Found cheats for %s, but none for version %s", tid.c_str(),
++      notify("找到了 %s 的金手指，但没有 %s 版本的可用项", tid.c_str(),
+              loaded_version.c_str());
+     else
+-      notify("Downloaded %d cheat file(s) for %s", taken, tid.c_str());
++      notify("已下载 %d 个 %s 的金手指文件", taken, tid.c_str());
+   } else if (taken < 0) {
+-    notify("Could not reach %s for cheats; check the "
++    notify("无法连接 %s 获取金手指，请检查"
+            "network",
+            name);
+   } else {
+-    notify("Found no %s cheats for %s", name, tid.c_str());
++    notify("没有找到 %s 的金手指：%s", name, tid.c_str());
+   }
+ 
+   hen_log(INFO, "[Cheats] Fetched %d file(s) for %s from %s", taken,
+diff --git a/source/daemon/source/etahen_ipc.cpp b/source/daemon/source/etahen_ipc.cpp
+index ae2df88..7121742 100644
+--- a/source/daemon/source/etahen_ipc.cpp
++++ b/source/daemon/source/etahen_ipc.cpp
+@@ -353,7 +353,7 @@ void decrypt_game(const std::string &target) {
+   int failed = 0;
+ 
+   decrypt_game_selfs(target, decrypted, failed);
+-  notify("Decryption done: %d decrypted, %d failed", decrypted, failed);
++  notify("解密完成：成功 %d 个，失败 %d 个", decrypted, failed);
+   mkdir("/data/decryption_done.log", 0777);
+   launch_app("DUMP00000", nullptr);
+ }
+diff --git a/source/daemon/source/fan.cpp b/source/daemon/source/fan.cpp
+index 096788f..795da9b 100644
+--- a/source/daemon/source/fan.cpp
++++ b/source/daemon/source/fan.cpp
+@@ -65,7 +65,7 @@ static bool control(int requested, unsigned &target, unsigned &stock,
+   int fd = open("/dev/icc_fan", FAN_OPEN_FLAGS);
+ 
+   if (fd < 0) {
+-    error = "Cannot open fan controller: " + std::string(strerror(errno));
++    error = "无法打开风扇控制器：" + std::string(strerror(errno));
+     return false;
+   }
+ 
+@@ -73,7 +73,7 @@ static bool control(int requested, unsigned &target, unsigned &stock,
+ 
+   if (ioctl(fd, FAN_GET_AUTOSERVO, current) ||
+       !valid_target(current[FAN_TARGET_BYTE])) {
+-    error = "Cannot read a valid fan temperature target";
++    error = "无法读取有效的风扇温度目标";
+     close(fd);
+     return false;
+   }
+@@ -82,7 +82,7 @@ static bool control(int requested, unsigned &target, unsigned &stock,
+ 
+   if ((unsigned)config_number(settings, "fan.stock", 0) != stock &&
+       !set_config_int("fan.stock", stock)) {
+-    error = "Cannot save the original fan target";
++    error = "无法保存原始风扇目标";
+     close(fd);
+     return false;
+   }
+@@ -96,7 +96,7 @@ static bool control(int requested, unsigned &target, unsigned &stock,
+   bool changed = current[FAN_TARGET_BYTE] != target;
+ 
+   if (changed && !write_target(fd, current, target)) {
+-    error = "Fan target write/readback failed";
++    error = "风扇目标写入/回读失败";
+ 
+     if (!write_target(fd, current, current[FAN_TARGET_BYTE]))
+       error += "; previous target could not be restored";
+@@ -107,7 +107,7 @@ static bool control(int requested, unsigned &target, unsigned &stock,
+   }
+ 
+   if (saved != target && !set_config_int("fan.target", target)) {
+-    error = "Cannot save fan target to config.ini";
++    error = "无法把风扇目标保存到 config.ini";
+ 
+     if (changed && !write_target(fd, current, current[FAN_TARGET_BYTE]))
+       error += "; previous target could not be restored";
+@@ -140,7 +140,7 @@ static bool read_fan_setting(bool original, unsigned &value,
+ 
+ bool set_fan_target(unsigned requested, std::string &error) {
+   if (!valid_target(requested)) {
+-    error = "Fan target must be 50-95 C";
++    error = "风扇温度目标必须在 50-95 ℃ 之间";
+     return false;
+   }
+ 
+diff --git a/source/daemon/source/http.cpp b/source/daemon/source/http.cpp
+index f4d5dd1..cd28cdf 100644
+--- a/source/daemon/source/http.cpp
++++ b/source/daemon/source/http.cpp
+@@ -493,10 +493,10 @@ static void *update_thread(void *) {
+   std::string message;
+ 
+   hen_log(INFO, "[Update] Downloading %s", url.c_str());
+-  notify("Downloading the latest " NAME_SYM "...");
++  notify("正在下载最新的 " NAME_SYM "...");
+ 
+   if (!download_to(url.c_str(), UPDATE_FILE ".tmp")) {
+-    notify("The update download failed");
++    notify("更新下载失败");
+   } else if (!apply_update(UPDATE_FILE ".tmp", message)) {
+     hen_log(INFO, "[Update] %s", message.c_str());
+     notify("%s", message.c_str());
+@@ -511,12 +511,12 @@ static void *update_thread(void *) {
+ bool start_update(const std::string &url, std::string &message) {
+   if (!url.empty() && !url.starts_with("http://") &&
+       !url.starts_with("https://")) {
+-    message = "Expected an http or https link";
++    message = "需要 http 或 https 链接";
+     return false;
+   }
+ 
+   if (update_running.exchange(true)) {
+-    message = "An update is already running";
++    message = "已有更新在进行中";
+     return false;
+   }
+ 
+@@ -527,13 +527,13 @@ bool start_update(const std::string &url, std::string &message) {
+   if (pthread_create(&thread, nullptr, update_thread, nullptr) != 0) {
+     update_running = false;
+     hen_log(ERROR, "[Update] Could not start the update thread");
+-    message = "Could not start the update thread";
++    message = "无法启动更新线程";
+ 
+     return false;
+   }
+ 
+   pthread_detach(thread);
+-  message = "Downloading " + update_source;
++  message = "正在下载 " + update_source;
+ 
+   return true;
+ }
+diff --git a/source/daemon/source/ipc_server.cpp b/source/daemon/source/ipc_server.cpp
+index 18fa189..2accf12 100644
+--- a/source/daemon/source/ipc_server.cpp
++++ b/source/daemon/source/ipc_server.cpp
+@@ -424,7 +424,7 @@ Reply package_install_all(const std::string &folder) {
+   if (!found)
+     return fail("No packages in that folder");
+ 
+-  notify("Queued %u of %u packages", (unsigned)queued, (unsigned)found);
++  notify("已排队 %u 个，共 %u 个安装包", (unsigned)queued, (unsigned)found);
+ 
+   return ok(std::to_string(queued) + " of " + std::to_string(found) +
+             " queued");
+@@ -448,11 +448,11 @@ Reply package_install(Request &request) {
+   std::string name = base_name(target);
+ 
+   if (queued && !already)
+-    notify("Queued: %s", name.c_str());
++    notify("已排队：%s", name.c_str());
+   else if (already)
+-    notify("Already queued: %s", name.c_str());
++    notify("已在队列中：%s", name.c_str());
+   else
+-    notify("Could not queue: %s", name.c_str());
++    notify("无法加入队列：%s", name.c_str());
+ 
+   return done(queued, message);
+ }
+diff --git a/source/daemon/source/jail.cpp b/source/daemon/source/jail.cpp
+index 1529a53..4d86f9e 100644
+--- a/source/daemon/source/jail.cpp
++++ b/source/daemon/source/jail.cpp
+@@ -135,14 +135,14 @@ void unjail_app(pid_t override_pid, bool announce) {
+     hen_log(WARN, "[Jail] No foreground application process found");
+ 
+     if (announce)
+-      notify("No foreground application found to unjail");
++      notify("未找到可解除限制的前台程序");
+ 
+     return;
+   }
+ 
+   if (saved_jail_creds.count(app.process_id)) {
+     if (announce)
+-      notify("[%s] Already unjailed (PID %d)", app.tid.c_str(), app.process_id);
++      notify("[%s] 已处于解除限制状态（PID %d）", app.tid.c_str(), app.process_id);
+ 
+     return;
+   }
+@@ -154,7 +154,7 @@ void unjail_app(pid_t override_pid, bool announce) {
+             app.process_id);
+ 
+     if (announce)
+-      notify("Could not unjail %s (PID %d)", app.tid.c_str(), app.process_id);
++      notify("无法为 %s 解除限制（PID %d）", app.tid.c_str(), app.process_id);
+ 
+     return;
+   }
+@@ -164,7 +164,7 @@ void unjail_app(pid_t override_pid, bool announce) {
+           (int)app.process_id);
+ 
+   if (announce)
+-    notify("[%s] Un-jailed (PID %d)", app.tid.c_str(), app.process_id);
++    notify("[%s] 已解除限制（PID %d）", app.tid.c_str(), app.process_id);
+ }
+ 
+ void rejail_app(pid_t override_pid, bool announce) {
+@@ -176,7 +176,7 @@ void rejail_app(pid_t override_pid, bool announce) {
+     hen_log(WARN, "[Jail] No foreground application process found");
+ 
+     if (announce)
+-      notify("No foreground application found to rejail");
++      notify("未找到可恢复限制的前台程序");
+ 
+     return;
+   }
+@@ -187,7 +187,7 @@ void rejail_app(pid_t override_pid, bool announce) {
+     hen_log(WARN, "[Jail] PID %d has no saved jail state", app.process_id);
+ 
+     if (announce)
+-      notify("[%s] No saved jail state (PID %d)", app.tid.c_str(),
++      notify("[%s] 没有已保存的限制状态（PID %d）", app.tid.c_str(),
+              app.process_id);
+ 
+     return;
+@@ -200,7 +200,7 @@ void rejail_app(pid_t override_pid, bool announce) {
+             app.process_id);
+ 
+     if (announce)
+-      notify("Could not restore credentials for PID %d", app.process_id);
++      notify("无法恢复 PID %d 的凭据", app.process_id);
+ 
+     return;
+   }
+@@ -209,7 +209,7 @@ void rejail_app(pid_t override_pid, bool announce) {
+           (int)app.process_id);
+ 
+   if (announce)
+-    notify("[%s] Re-jailed (PID %d)", app.tid.c_str(), app.process_id);
++    notify("[%s] 已恢复限制（PID %d）", app.tid.c_str(), app.process_id);
+ 
+   release_creds(old_creds);
+   saved_jail_creds.erase(saved);
+diff --git a/source/daemon/source/payloads.cpp b/source/daemon/source/payloads.cpp
+index bae5e37..479f600 100644
+--- a/source/daemon/source/payloads.cpp
++++ b/source/daemon/source/payloads.cpp
+@@ -385,7 +385,7 @@ static pid_t launch_image(const uint8_t *data, size_t size,
+   }
+ 
+   if (pid <= 0)
+-    message = "The loader did not start the payload";
++    message = "加载器没有启动该 payload";
+ 
+   return pid;
+ }
+@@ -398,7 +398,7 @@ static pid_t launch(const std::string &, const MappedFile &image,
+ static bool forward_payload(const std::string &name, const uint8_t *data,
+                             size_t size, std::string &message) {
+   if (!data || !size || name.find('/') != std::string::npos) {
+-    message = "Invalid payload";
++    message = "无效的 payload";
+     return false;
+   }
+ 
+@@ -465,7 +465,7 @@ static pid_t launch(const std::string &name, const MappedFile &image,
+   pid_t pid = spawn_payload(name.c_str(), image.data, image.size);
+ 
+   if (pid <= 0)
+-    message = "The payload could not be started";
++    message = "payload 无法启动";
+ 
+   return pid;
+ }
+@@ -473,26 +473,26 @@ static pid_t launch(const std::string &name, const MappedFile &image,
+ static bool forward_payload(const std::string &name, const uint8_t *data,
+                             size_t size, std::string &message) {
+   if (!data || !size || name.find('/') != std::string::npos) {
+-    message = "Invalid payload";
++    message = "无效的 payload";
+     return false;
+   }
+ 
+   std::vector<uint8_t> image(data, data + size);
+ 
+   if (!elf_valid(image.data(), image.size())) {
+-    message = "Only ELF payloads can be started on PS5";
++    message = "PS5 上只能启动 ELF 格式的 payload";
+     return false;
+   }
+ 
+   pid_t pid = spawn_payload(name.c_str(), image.data(), image.size());
+ 
+   if (pid <= 0) {
+-    message = "The payload could not be started";
++    message = "payload 无法启动";
+     return false;
+   }
+ 
+   hen_log(PASS, "[Payload] Started %s as PID %d", name.c_str(), pid);
+-  message = "Started " + name + " as PID " + std::to_string(pid);
++  message = "已启动 " + name + "，PID " + std::to_string(pid);
+ 
+   return true;
+ }
+@@ -504,7 +504,7 @@ static bool switch_payload(const std::string &name, int wanted,
+   std::lock_guard<std::mutex> lock(payload_process_mutex);
+ 
+   if (!valid_payload_name(name)) {
+-    message = "Invalid payload filename";
++    message = "payload 文件名无效";
+     return false;
+   }
+ 
+@@ -515,7 +515,7 @@ static bool switch_payload(const std::string &name, int wanted,
+     if (pid > 0 && kill(pid, SIGKILL) && errno != ESRCH) {
+       hen_log(ERROR, "[Payload] Could not stop %s (PID %d): errno=%d",
+               name.c_str(), (int)pid, errno);
+-      message = "Cannot stop payload";
++      message = "无法停止 payload";
+       return false;
+     }
+ 
+@@ -539,7 +539,7 @@ static bool switch_payload(const std::string &name, int wanted,
+   MappedFile image(payload_path(name), O_NOFOLLOW);
+ 
+   if (!image.data) {
+-    message = "Cannot open payload";
++    message = "无法打开 payload";
+     return false;
+   }
+ 
+@@ -555,7 +555,7 @@ static bool switch_payload(const std::string &name, int wanted,
+             "[Payload] Could not record PID %d for %s; stopping it again",
+             (int)pid, name.c_str());
+     kill(pid, SIGKILL);
+-    message = "Cannot save payload process identity";
++    message = "无法保存 payload 进程信息";
+     return false;
+   }
+ 
+@@ -575,7 +575,7 @@ bool set_payload_running(const std::string &name, int wanted,
+ bool launch_payload(const std::string &name, const std::string &requested,
+                     std::string &message) {
+   if (requested.empty() || requested.front() != '/') {
+-    message = "Invalid payload path";
++    message = "payload 路径无效";
+     return false;
+   }
+ 
+@@ -592,7 +592,7 @@ bool launch_payload(const std::string &name, const std::string &requested,
+   MappedFile image(path, 0);
+ 
+   if (!image.data) {
+-    message = "Cannot read payload path";
++    message = "无法读取 payload 路径";
+     return false;
+   }
+ 
+diff --git a/source/daemon/source/pkg_install.cpp b/source/daemon/source/pkg_install.cpp
+index 2f38eb9..7ed3164 100644
+--- a/source/daemon/source/pkg_install.cpp
++++ b/source/daemon/source/pkg_install.cpp
+@@ -357,7 +357,7 @@ bool run_install(int id, const std::string &target, const std::string &label) {
+ 
+       hen_log(INFO, "[PKG] %s: %s", label.c_str(), m);
+       set_state(id, QState::Error, m);
+-      notify("Incomplete package: %s", label.c_str());
++      notify("安装包不完整：%s", label.c_str());
+ 
+       return false;
+     }
+@@ -373,7 +373,7 @@ bool run_install(int id, const std::string &target, const std::string &label) {
+               is_conflict_error((uint32_t)irc)
+                   ? "Conflicts with installed title"
+                   : "Install failed to start");
+-    notify("Install failed: %s (0x%08X)", label.c_str(), (uint32_t)irc);
++    notify("安装失败：%s（0x%08X）", label.c_str(), (uint32_t)irc);
+     return false;
+   }
+ 
+@@ -454,7 +454,7 @@ bool run_install(int id, const std::string &target, const std::string &label) {
+                 last_status.empty() ? "no status" : last_status.c_str(),
+                 last_pct, ret);
+         set_state(id, QState::Error, "Lost track of install");
+-        notify("Install failed: %s (0x%08X)", label.c_str(), (uint32_t)ret);
++        notify("安装失败：%s（0x%08X）", label.c_str(), (uint32_t)ret);
+         break;
+       }
+ 
+@@ -470,7 +470,7 @@ bool run_install(int id, const std::string &target, const std::string &label) {
+                 label.c_str(), content_title_id(content_id).c_str());
+ 
+       set_state(id, QState::Error, err);
+-      notify("Install failed: %s (0x%08X)", label.c_str(), conflict_code);
++      notify("安装失败：%s（0x%08X）", label.c_str(), conflict_code);
+       break;
+     }
+ 
+@@ -511,7 +511,7 @@ bool run_install(int id, const std::string &target, const std::string &label) {
+       set_state(id, QState::Error,
+                 want.empty() ? "Install never started"
+                              : want + " is not installed");
+-      notify("Needs %s installed to apply %s", want.c_str(), label.c_str());
++      notify("需要先安装 %s 才能应用 %s", want.c_str(), label.c_str());
+       break;
+     }
+ 
+@@ -633,7 +633,7 @@ static bool init_backend(std::string &error) {
+            MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+ 
+   if (backend.memory.heap == MAP_FAILED) {
+-    error = "Cannot allocate BGFT heap";
++    error = "无法分配 BGFT 堆";
+     return false;
+   }
+ 
+@@ -699,21 +699,21 @@ static bool local_info(std::string &path, uint64_t &size, std::string &content,
+   char canonical[PATH_MAX];
+ 
+   if (!realpath(path.c_str(), canonical)) {
+-    error = "Package path: " + std::string(strerror(errno));
++    error = "安装包路径：" + std::string(strerror(errno));
+     return false;
+   }
+ 
+   path = canonical;
+ 
+   if (!valid_target(path)) {
+-    error = "Invalid package path";
++    error = "安装包路径无效";
+     return false;
+   }
+ 
+   int fd = open(path.c_str(), O_RDONLY);
+ 
+   if (fd < 0) {
+-    error = "Open package: " + std::string(strerror(errno));
++    error = "打开安装包：" + std::string(strerror(errno));
+     return false;
+   }
+ 
+@@ -737,7 +737,7 @@ static bool local_info(std::string &path, uint64_t &size, std::string &content,
+              "CNT",
+              4) ||
+       declared != (uint64_t)st.st_size) {
+-    error = "Invalid or incomplete PS4 PKG (header/file size mismatch)";
++    error = "PS4 PKG 无效或不完整（包头与文件大小不符）";
+     return false;
+   }
+ 
+@@ -745,7 +745,7 @@ static bool local_info(std::string &path, uint64_t &size, std::string &content,
+ 
+   for (unsigned char c : content)
+     if (!(isalnum(c) || c == '-' || c == '_')) {
+-      error = "Invalid package content ID";
++      error = "安装包 Content ID 无效";
+       return false;
+     }
+ 
+@@ -770,7 +770,7 @@ bool run_install(int id, const std::string &target, const std::string &label) {
+ 
+     hen_log(INFO, "[PKG] %s: %s", label.c_str(), message.c_str());
+     set_state(id, QState::Error, message);
+-    notify("Install failed: %s", label.c_str());
++    notify("安装失败：%s", label.c_str());
+ 
+     return false;
+   };
+diff --git a/source/daemon/source/pkg_server.cpp b/source/daemon/source/pkg_server.cpp
+index 2f1d0b0..584fa89 100644
+--- a/source/daemon/source/pkg_server.cpp
++++ b/source/daemon/source/pkg_server.cpp
+@@ -874,13 +874,13 @@ static void *upload_thread(void *argument) {
+   int out = open(part.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0777);
+ 
+   if (out < 0)
+-    error = "Cannot create the package file: " + std::string(strerror(errno));
++    error = "无法创建安装包文件：" + std::string(strerror(errno));
+ 
+   auto store = [&](const char *data, size_t count) {
+     if (write_all(out, data, count))
+       return true;
+ 
+-    error = "Cannot write the package: " + std::string(strerror(errno));
++    error = "无法写入安装包：" + std::string(strerror(errno));
+ 
+     return false;
+   };
+@@ -900,7 +900,7 @@ static void *upload_thread(void *argument) {
+ 
+   while (error.empty() && received < job->size) {
+     if (stopping) {
+-      error = "The package service is stopping";
++      error = "安装包服务正在停止";
+       break;
+     }
+ 
+@@ -911,15 +911,15 @@ static void *upload_thread(void *argument) {
+       continue;
+ 
+     if (rc < 0) {
+-      error = "Connection error: " + std::string(strerror(errno));
++      error = "连接错误：" + std::string(strerror(errno));
+       break;
+     }
+ 
+     if (!rc) {
+       if (time(nullptr) - last > 30)
+-        error = "Upload stalled";
++        error = "上传停滞";
+       else if (!item_exists(job->id))
+-        error = "Upload stopped";
++        error = "上传已停止";
+ 
+       continue;
+     }
+@@ -932,7 +932,7 @@ static void *upload_thread(void *argument) {
+       continue;
+ 
+     if (n <= 0) {
+-      error = "Upload interrupted";
++      error = "上传被中断";
+       break;
+     }
+ 
+@@ -944,7 +944,7 @@ static void *upload_thread(void *argument) {
+ 
+     if (received >= next_report) {
+       if (!item_exists(job->id)) {
+-        error = "Upload stopped";
++        error = "上传已停止";
+         break;
+       }
+ 
+@@ -956,10 +956,10 @@ static void *upload_thread(void *argument) {
+   set_sent(job->id, received);
+ 
+   if (out >= 0 && close(out) && error.empty())
+-    error = "Cannot finish the package file: " + std::string(strerror(errno));
++    error = "无法完成安装包文件：" + std::string(strerror(errno));
+ 
+   if (error.empty() && rename(part.c_str(), job->path.c_str()))
+-    error = "Cannot store the package: " + std::string(strerror(errno));
++    error = "无法保存安装包：" + std::string(strerror(errno));
+ 
+   if (error.empty()) {
+     set_state(job->id, QState::Waiting);
+diff --git a/source/daemon/source/platform.cpp b/source/daemon/source/platform.cpp
+index 6a05837..7850d32 100644
+--- a/source/daemon/source/platform.cpp
++++ b/source/daemon/source/platform.cpp
+@@ -89,7 +89,7 @@ void daemon_idle() {
+ bool restart_allowed(bool daemon, std::string &message) {
+ #ifdef __ORBIS__
+   if (!shellui_online || shellui_restarting || daemon_stopping) {
+-    message = "ShellUI worker is unavailable or restarting";
++    message = "ShellUI 工作线程不可用或正在重启";
+     return false;
+   }
+ 
+@@ -172,7 +172,7 @@ bool mount_drives(bool wanted, std::string &message) {
+   if (!wanted) {
+     int released = unmount_drives();
+ 
+-    notify("Released %d drive(s)", released);
++    notify("已释放 %d 个驱动器", released);
+     message = "Released " + std::to_string(released) + " drive(s)";
+ 
+     return true;
+@@ -181,16 +181,16 @@ bool mount_drives(bool wanted, std::string &message) {
+   std::string tid = app_tid();
+ 
+   if (tid == SHELLUI_TID) {
+-    notify("Will mount drives when an app opens");
++    notify("打开应用时将挂载驱动器");
+     message = "Drives will mount when an app opens";
+     return true;
+   }
+ 
+   if (mount_drives_for_app(tid).empty()) {
+-    notify("Found no drives to mount for %s", tid.c_str());
++    notify("没有找到 %s 可挂载的驱动器", tid.c_str());
+     message = "No drives to mount for " + tid;
+   } else {
+-    notify("Mounted drives for %s", tid.c_str());
++    notify("已为 %s 挂载驱动器", tid.c_str());
+     message = "Mounted drives for " + tid;
+   }
+ 
+@@ -235,7 +235,7 @@ bool apply_update(const char *path, std::string &message) {
+             "[Update] Could not keep the update as " UPDATE_FILE ": errno=%d",
+             errno);
+ 
+-  notify("Starting the update...");
++  notify("正在开始更新...");
+ 
+ #ifdef __PROSPERO__
+   if (!port_open(ELFLDR_PORT)) {
+@@ -362,7 +362,7 @@ static void *start_thread(void *) {
+     sleep(10);
+   }
+ 
+-  notify("Could not reach the time server");
++  notify("无法连接时间服务器");
+   return nullptr;
+ }
+ 
+diff --git a/source/daemon/source/plugin_early_load.cpp b/source/daemon/source/plugin_early_load.cpp
+index 221f085..9544923 100644
+--- a/source/daemon/source/plugin_early_load.cpp
++++ b/source/daemon/source/plugin_early_load.cpp
+@@ -890,8 +890,7 @@ static bool entry_allowed(const process_info &game,
+           "loaded at its entry; they load after start-up for this game until "
+           "a plugin file changes",
+           game.tid.c_str(), guard.quick);
+-  notify("%s kept restarting with its plugins loaded at start-up; they now "
+-         "load a moment later",
++  notify("%s 在开机即加载插件的情况下反复重启，现已改为稍后加载",
+          game.tid.c_str());
+ 
+   return false;
+diff --git a/source/shellui/features/source/info_panel.cpp b/source/shellui/features/source/info_panel.cpp
+index 69ab718..84d2438 100644
+--- a/source/shellui/features/source/info_panel.cpp
++++ b/source/shellui/features/source/info_panel.cpp
+@@ -62,30 +62,37 @@ struct InfoField {
+ };
+ 
+ constexpr InfoField info_fields[kInfoCount] = {
+-    {"System Software", kInfoSection},
+-    {"Release Check Mode", kInfoSection},
+-    {"HDD", kInfoSection},
+-    {"TRC Check Notifications", kInfoSection},
+-    {"NP Debug", kInfoSection},
+-    {"Operation Mode", kInfoSection},
+-    {"IP Address", kNetworkSection},
+-    {"MAC Address", kNetworkSection},
+-    {"DHCP Host Name", kNetworkSection},
+-    {"Serial No", kSystemSection},
+-    {"Model Name", kSystemSection},
+-    {"System Name", kSystemSection},
++    {"系统软件", kInfoSection},
++    {"版本校验模式", kInfoSection},
++    {"硬盘", kInfoSection},
++    {"TRC 校验通知", kInfoSection},
++    {"NP 调试", kInfoSection},
++    {"运行模式", kInfoSection},
++    {"IP 地址", kNetworkSection},
++    {"MAC 地址", kNetworkSection},
++    {"DHCP 主机名", kNetworkSection},
++    {"序列号", kSystemSection},
++    {"机型", kSystemSection},
++    {"系统名称", kSystemSection},
+     {NAME_SYM, kSystemSection},
+ };
+ 
++// 面板显示用中文，取系统原生文本仍必须用英文原名做前缀匹配
++constexpr const char *info_keys[kInfoCount] = {
++    "System Software", "Release Check Mode", "HDD", "TRC Check Notifications",
++    "NP Debug", "Operation Mode", "IP Address", "MAC Address",
++    "DHCP Host Name", "Serial No", "Model Name", "System Name", NAME_SYM,
++};
++
+ std::string device_value(size_t kind, const std::string &native);
+ 
+ std::string info_value(size_t kind, const std::string &native) {
+   switch (kind) {
+   case kTrcCheck:
+-    return "Disable";
++    return "关闭";
+ 
+   case kNpDebug:
+-    return "Off";
++    return "关";
+ 
+   case kHenVersion:
+     return std::string(version_name) + "b" + build_number;
+@@ -173,7 +180,7 @@ std::string device_value(size_t kind, const std::string &native) {
+     return status_system_name;
+ 
+   default:
+-    return native_value(native, info_fields[kind].label);
++    return native_value(native, info_keys[kind]);
+   }
+ }
+ 
+diff --git a/source/shellui/features/source/overlay.cpp b/source/shellui/features/source/overlay.cpp
+index e8b880f..0cd0cec 100644
+--- a/source/shellui/features/source/overlay.cpp
++++ b/source/shellui/features/source/overlay.cpp
+@@ -323,34 +323,34 @@ static_assert(kOrderableCount == SHELLUI_OVERLAY_ROWS, "overlay order rows");
+ constexpr OverlayItem overlay_items[kReadingCount] = {
+     {SHELLUI_OPTION_FPS, "FPS", "id_overlay_fps_caption",
+      "id_overlay_fps_value", "FPS", kPerformance},
+-    {SHELLUI_OPTION_CPU_AVERAGE, "Usage", "id_overlay_average_caption",
+-     "id_overlay_average_value", "CPU Usage", kPerformance},
+-    {SHELLUI_OPTION_CPU_FREQ, "Freq", "id_overlay_freq_caption",
+-     "id_overlay_freq_value", "CPU Frequency", kPerformance},
+-    {SHELLUI_OPTION_THREADS, "Threads", "id_overlay_threads_caption",
+-     "id_overlay_threads_value", "Thread Count", kPerformance},
++    {SHELLUI_OPTION_CPU_AVERAGE, "占用", "id_overlay_average_caption",
++     "id_overlay_average_value", "处理器占用", kPerformance},
++    {SHELLUI_OPTION_CPU_FREQ, "频率", "id_overlay_freq_caption",
++     "id_overlay_freq_value", "处理器频率", kPerformance},
++    {SHELLUI_OPTION_THREADS, "线程", "id_overlay_threads_caption",
++     "id_overlay_threads_value", "线程数", kPerformance},
+     {SHELLUI_OPTION_CPU, "CPU", "id_overlay_cpu_caption",
+-     "id_overlay_cpu_value", "CPU Temperature", kThermals},
++     "id_overlay_cpu_value", "处理器温度", kThermals},
+     {SHELLUI_OPTION_SOC, "SOC", "id_overlay_soc_caption",
+-     "id_overlay_soc_value", "SoC Temperature", kThermals},
+-    {SHELLUI_OPTION_FAN, "Fan", "id_overlay_fan_caption",
+-     "id_overlay_fan_value", "Fan Speed", kThermals},
++     "id_overlay_soc_value", "芯片温度", kThermals},
++    {SHELLUI_OPTION_FAN, "风扇", "id_overlay_fan_caption",
++     "id_overlay_fan_value", "风扇转速", kThermals},
+     {SHELLUI_OPTION_RAM, "RAM", "id_overlay_ram_caption",
+-     "id_overlay_ram_value", "RAM Usage", kMemory},
++     "id_overlay_ram_value", "内存占用", kMemory},
+     {SHELLUI_OPTION_VRAM, "VRAM", "id_overlay_vram_caption",
+-     "id_overlay_vram_value", "VRAM Usage", kMemory},
+-    {SHELLUI_OPTION_RUNTIME, "Time", "id_overlay_runtime_caption",
+-     "id_overlay_runtime_value", "Play Time", kSession},
++     "id_overlay_vram_value", "显存占用", kMemory},
++    {SHELLUI_OPTION_RUNTIME, "时长", "id_overlay_runtime_caption",
++     "id_overlay_runtime_value", "游玩时长", kSession},
+     {SHELLUI_OPTION_IP, "IP", "id_overlay_ip_caption", "id_overlay_ip_value",
+-     "IP Address", kSession},
+-    {SHELLUI_OPTION_FRAME_TIME, "Frame", "id_overlay_frame_caption",
+-     "id_overlay_frame_value", "Frame Time", kPerformance},
+-    {SHELLUI_OPTION_FPS_MIN, "Low", "id_overlay_fps_min_caption",
+-     "id_overlay_fps_min_value", "Lowest FPS", kPerformance},
+-    {SHELLUI_OPTION_FPS_AVERAGE, "Avg", "id_overlay_fps_avg_caption",
+-     "id_overlay_fps_avg_value", "Average FPS", kPerformance},
+-    {SHELLUI_OPTION_UPTIME, "Uptime", "id_overlay_uptime_caption",
+-     "id_overlay_uptime_value", "Console Uptime", kSession},
++     "IP 地址", kSession},
++    {SHELLUI_OPTION_FRAME_TIME, "帧时", "id_overlay_frame_caption",
++     "id_overlay_frame_value", "单帧耗时", kPerformance},
++    {SHELLUI_OPTION_FPS_MIN, "最低", "id_overlay_fps_min_caption",
++     "id_overlay_fps_min_value", "最低帧率", kPerformance},
++    {SHELLUI_OPTION_FPS_AVERAGE, "平均", "id_overlay_fps_avg_caption",
++     "id_overlay_fps_avg_value", "平均帧率", kPerformance},
++    {SHELLUI_OPTION_UPTIME, "运行", "id_overlay_uptime_caption",
++     "id_overlay_uptime_value", "主机运行时长", kSession},
+ };
+ 
+ constexpr const char *kPanelId = "id_overlay_panel";
 diff --git a/source/shellui/folders/source/folders.cpp b/source/shellui/folders/source/folders.cpp
 index f4ab458..9d2b557 100644
 --- a/source/shellui/folders/source/folders.cpp
@@ -340,6 +1127,84 @@ index 2c54e1b..4fb19ab 100644
       HOMEUI_NAV_ICON_DIR HOMEUI_NAV_ITEM_ICON_5},
  };
  
+diff --git a/source/shellui/mono/source/options.cpp b/source/shellui/mono/source/options.cpp
+index 239d076..59d5994 100644
+--- a/source/shellui/mono/source/options.cpp
++++ b/source/shellui/mono/source/options.cpp
+@@ -62,7 +62,7 @@ static bool game_title(const std::string &id) {
+ 
+ static void add_cheats_option(MonoObject *factory, MonoString *title) {
+   MonoRoot label(
+-      (MonoObject *)mono_string_new(Root_Domain, "★ " NAME_SYM " Cheats"));
++      (MonoObject *)mono_string_new(Root_Domain, "★ " NAME_SYM " 金手指"));
+   MonoRoot uri((MonoObject *)mono_string_new(
+       Root_Domain, "pssettings:play?mode=settings&function=nexhen_toolbox&"
+                    "section=cheats"));
+@@ -84,7 +84,7 @@ static void add_delete_update_option(MonoObject *factory, MonoString *title,
+     if (!isalnum((unsigned char)c))
+       return;
+ 
+-  MonoRoot label((MonoObject *)mono_string_new(Root_Domain, "★ Delete Update"));
++  MonoRoot label((MonoObject *)mono_string_new(Root_Domain, "★ 删除更新"));
+   MonoRoot uri((MonoObject *)mono_string_new(
+       Root_Domain, ("appinst:pat-uninstall?titleid=" + id).c_str()));
+ 
+@@ -287,14 +287,14 @@ void create_json_detour(MonoObject *inst, MonoObject *array, MonoString *id,
+     MonoString *action = reinterpret_cast<MonoString *>(no_action.get());
+     std::string suffix = "&titleid=" + folder_title;
+ 
+-    add_option_entry(inst, array, "MENU_ID_FOLDER_EDIT", "★ Edit Folder",
++    add_option_entry(inst, array, "MENU_ID_FOLDER_EDIT", "★ 编辑文件夹",
+                      std::string(NAME) + "?FolderEdit" + suffix, action,
+                      nullptr, true);
+ 
+-    add_option_entry(inst, array, "MENU_ID_FOLDER_RENAME", "★ Rename Folder",
++    add_option_entry(inst, array, "MENU_ID_FOLDER_RENAME", "★ 重命名文件夹",
+                      std::string(NAME) + "?FolderRename" + suffix, action,
+                      nullptr, true);
+-    add_option_entry(inst, array, "MENU_ID_FOLDER_DELETE", "★ Delete Folder",
++    add_option_entry(inst, array, "MENU_ID_FOLDER_DELETE", "★ 删除文件夹",
+                      std::string(NAME) + "?FolderDelete" + suffix, action,
+                      nullptr, true);
+ 
+@@ -311,11 +311,11 @@ void create_json_detour(MonoObject *inst, MonoObject *array, MonoString *id,
+     MonoRoot action_root(reinterpret_cast<MonoObject *>(actionId));
+ 
+     add_option_entry(inst, array, "MENU_ID_CHEATS",
+-                     "★ " + std::string(NAME_SYM) + " Cheats",
++                     "★ " + std::string(NAME_SYM) + " 金手指",
+                      std::string(NAME) + "?Cheats", actionId, subMenu, enable);
+ 
+     if (!title.empty() && app_tid() != title) {
+-      add_option_entry(inst, array, "MENU_ID_REMOVE_UPDATE", "★ Delete Update",
++      add_option_entry(inst, array, "MENU_ID_REMOVE_UPDATE", "★ 删除更新",
+                        "psappinst:pat-uninstall?titleid=" + title, actionId,
+                        subMenu, enable);
+     }
+@@ -333,7 +333,7 @@ void create_json_detour(MonoObject *inst, MonoObject *array, MonoString *id,
+     MonoRoot array_root(array), sub_root(subMenu);
+     MonoRoot action_root(reinterpret_cast<MonoObject *>(actionId));
+ 
+-    add_option_entry(inst, array, "MENU_ID_GAME_HUB", "Go to Game Hub",
++    add_option_entry(inst, array, "MENU_ID_GAME_HUB", "前往游戏中心",
+                      "psgamehub:main?titleId=" + title, actionId, subMenu,
+                      enable);
+   }
+diff --git a/source/shellui/source/main.cpp b/source/shellui/source/main.cpp
+index a5eb7b1..e7c8833 100644
+--- a/source/shellui/source/main.cpp
++++ b/source/shellui/source/main.cpp
+@@ -238,8 +238,8 @@ int main() {
+                   "overlay readings will not update");
+ 
+   if (!path_exists(WELCOME_MARKER)) {
+-    const int sent = notify("Welcome to " NAME_SYM NOTIFY_ACTION
+-                            "Open The Toolbox" NOTIFY_ACTION "%s",
++    const int sent = notify("欢迎使用 " NAME_SYM NOTIFY_ACTION
++                            "打开工具箱" NOTIFY_ACTION "%s",
+                             debug_settings_boot_uri());
+ 
+     if (sent)
 diff --git a/source/shellui/toolbox/headers/toolbox_internal.h b/source/shellui/toolbox/headers/toolbox_internal.h
 index ebd0df6..06fcdef 100644
 --- a/source/shellui/toolbox/headers/toolbox_internal.h
