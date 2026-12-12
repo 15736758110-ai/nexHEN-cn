@@ -10,9 +10,13 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-cn
+  cancel-in-progress: true
+
 env:
   UPSTREAM_SHA: 0b15de9188ee9afdf4e5df86e26ba801430bc84e
-  PATCH_URL: https://aka.doubaocdn.com/s/zEioPfz3ZR
+  PATCH_URL: https://aka.doubaocdn.com/s/eY7ubBUqDY
 
 jobs:
   build:
@@ -33,12 +37,15 @@ jobs:
 
       - name: Fetch Chinese patch
         run: |
-          if [ -s helper/cn-l10n.patch ]; then
+          if [ -n "$PATCH_URL" ]; then
+            curl -fsSL "$PATCH_URL" -o /tmp/cn-l10n.patch
+            echo "::notice::已从镜像下载补丁"
+          elif [ -s helper/cn-l10n.patch ]; then
             cp helper/cn-l10n.patch /tmp/cn-l10n.patch
             echo "::notice::使用仓库内置补丁"
           else
-            curl -fsSL "$PATCH_URL" -o /tmp/cn-l10n.patch
-            echo "::notice::已从镜像下载补丁"
+            echo "::error::没有补丁来源"
+            exit 1
           fi
           wc -c /tmp/cn-l10n.patch
 
@@ -47,7 +54,8 @@ jobs:
           cd src
           git apply --whitespace=nowarn /tmp/cn-l10n.patch
           echo "::notice::中文补丁已应用"
-          grep -c '已安装' source/shellui/toolbox/headers/toolbox_internal.h
+          grep -c '工具箱' source/shellui/toolbox/headers/toolbox_internal.h
+          grep -c '安装包队列' source/daemon/assets/index.html
 
       - name: Cache SDK downloads
         uses: actions/cache@v4
@@ -102,11 +110,12 @@ jobs:
             src/output/PS4/payload.bin
           if-no-files-found: warn
 
-      - name: Publish build log
+      - name: Publish build log and patch
         if: always()
         run: |
           cd helper
           mkdir -p ci-logs
+          cp /tmp/cn-l10n.patch cn-l10n.patch 2>/dev/null || true
           if [ -d ../src/output ]; then
             find ../src/output -type f -name '*.log' | while read -r f; do
               name=$(printf '%s' "$f" | sed 's|^\.\./src/output/||; s|/|__|g')
@@ -116,10 +125,10 @@ jobs:
           ls -la ci-logs || true
           git config user.name "nexHEN-cn-bot"
           git config user.email "15736758110@139.com"
-          git add -A ci-logs
+          git add -A cn-l10n.patch ci-logs
           if git diff --cached --quiet; then
-            echo "::notice::没有日志可提交"
+            echo "::notice::没有变化可提交"
           else
-            git commit -m "ci: 构建日志 run ${{ github.run_number }} (${{ steps.build.outcome }})"
+            git commit -m "ci: 构建日志与补丁 (run ${{ github.run_number }}, ${{ steps.build.outcome }})"
             git push
           fi
