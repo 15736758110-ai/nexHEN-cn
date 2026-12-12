@@ -17,25 +17,29 @@ env:
   UPSTREAM_SHA: 0b15de9188ee9afdf4e5df86e26ba801430bc84e
   PATCH_URL: https://aka.doubaocdn.com/s/PLUVCOUyaZ
   PATCH_MD5: 640e85783db78ea10648919f032de6ad
-  # SDK 缓存键固定，只有 upgrade SDK 时才手动改版本号（v1 -> v2）
+  # SDK 缓存键固定，只有升级 SDK 时才手动改成 ps4sdk-v2
   SDK_CACHE_KEY: ps4sdk-v1
 
 jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 300
-    env:
-      PS4_PAYLOAD_SDK: ${{ runner.tool_cache }}/ps4-sdk
-      LLVM_CONFIG: /usr/bin/llvm-config-23
-      LOGDIR: ${{ runner.temp }}/ci-logs
     steps:
-      - name: 准备日志目录
-        run: mkdir -p "$LOGDIR"
+      # runner 上下文不能在 job 级 env 里求值，必须在步骤里用 $RUNNER_TOOL_CACHE / $RUNNER_TEMP
+      - name: 初始化环境变量与日志目录
+        run: |
+          echo "PS4_PAYLOAD_SDK=$RUNNER_TOOL_CACHE/ps4-sdk" >> "$GITHUB_ENV"
+          echo "LLVM_CONFIG=/usr/bin/llvm-config-23" >> "$GITHUB_ENV"
+          echo "LOGDIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "SDK 目标目录: $RUNNER_TOOL_CACHE/ps4-sdk"
+          echo "日志目录: $RUNNER_TEMP/ci-logs"
 
       - name: 拉取本仓库（用于回传日志）
         uses: actions/checkout@v5
         with:
           path: helper
+          fetch-depth: 0
 
       - name: 拉取上游 nexHEN 源码
         uses: actions/checkout@v5
@@ -67,7 +71,7 @@ jobs:
         id: sdk
         uses: actions/cache/restore@v4
         with:
-          path: ${{ env.PS4_PAYLOAD_SDK }}
+          path: ${{ runner.tool_cache }}/ps4-sdk
           key: ${{ env.SDK_CACHE_KEY }}
           restore-keys: |
             ps4sdk-
@@ -123,25 +127,44 @@ jobs:
         if: steps.sdk.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
-          path: ${{ env.PS4_PAYLOAD_SDK }}
+          path: ${{ runner.tool_cache }}/ps4-sdk
           key: ${{ env.SDK_CACHE_KEY }}
 
       - name: 编译 nexHEN（PS4）
         id: build
         continue-on-error: true
         run: |
+          set -uo pipefail
+          echo "::group::阶段1 环境自检"
+          echo "SDK: ${PS4_PAYLOAD_SDK:-未设置}"
+          ls -d "$PS4_PAYLOAD_SDK/toolchain" 2>/dev/null || echo "缺 toolchain 目录"
+          ls -l "$PS4_PAYLOAD_SDK/toolchain/orbis.sh" 2>/dev/null || echo "缺 orbis.sh"
+          ls -l "$PS4_PAYLOAD_SDK/target/user/homebrew/include/microhttpd.h" 2>/dev/null || echo "缺 microhttpd.h"
+          /usr/bin/llvm-config-23 --version 2>/dev/null || echo "缺 llvm-config-23"
+          echo "::endgroup::"
+          echo "::group::阶段2 汉化校验"
+          echo "工具箱菜单条数: $(grep -c '工具箱' src/source/shellui/toolbox/headers/toolbox_internal.h || true)"
+          echo "上传页中文条数: $(grep -c '安装包队列' src/source/daemon/assets/index.html || true)"
+          echo "::endgroup::"
+          echo "::group::阶段3 编译"
           cd src
-          ./source/build_project.sh ps4 --no-color < /dev/null
+          ./source/build_project.sh ps4 --no-color < /dev/null 2>&1 | tee "$LOGDIR/08-build.log"
+          rc=${PIPESTATUS[0]}
+          echo "::endgroup::"
+          echo "构建脚本退出码: $rc"
+          exit $rc
 
       - name: 列出产物
         if: always()
         run: |
+          echo "::group::产物清单"
           ls -la src/output/ 2>&1 || true
           find src/output -maxdepth 2 -type f 2>/dev/null | head -40 || true
           if [ -f src/output/nexHEN-PS4.elf ]; then
             stat -c '%n %s 字节' src/output/nexHEN-PS4.elf
             md5sum src/output/nexHEN-PS4.elf
           fi
+          echo "::endgroup::"
 
       - name: 上传 ELF 产物
         if: steps.build.outcome == 'success'
@@ -153,8 +176,9 @@ jobs:
             src/output/payload.bin
           if-no-files-found: warn
 
-      - name: 回传日志与产物
+      - name: 回传日志与产物（推仓库）
         if: always()
+        continue-on-error: true
         run: |
           set -uo pipefail
           cd helper
@@ -185,6 +209,18 @@ jobs:
           if git diff --cached --quiet; then
             echo "::notice::没有变化可提交"
           else
-            git commit -m "ci: 构建日志与产物回传 (run ${{ github.run_number }}, build=${{ steps.build.outcome }})"
-            git push
+            git commit -m "ci: 构建日志与产物回传 (run ${{ github.run_number }}, build=${{ steps.build.outcome }})" || true
+            git pull --rebase --autostash || true
+            git push || true
           fi
+
+      - name: 上传日志产物（双保险）
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/ci-logs
+            helper/ci-logs
+          if-no-files-found: ignore
