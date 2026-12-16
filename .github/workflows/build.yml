@@ -18,8 +18,9 @@ env:
   UPSTREAM_REF: v1.10
   PATCH_URL: https://aka.doubaocdn.com/s/rmx7UfypAp
   PATCH_MD5: 1cc7db139ff98d4ea7199c23c4a9be69
-  # 上游 elfldr 于 2026-12-14 改名 elfldr-nxg 并把产物改成 *_nxg-ps4.bin，
-  # 而 v1.10 的 prerequisites.sh 仍找 elfldr-ps4.bin，因此固定到改名前的提交。
+  # 上游 elfldr 于 2026-12-14 改名 elfldr-nxg 并把产物改成 *_nxg-ps4.bin；
+  # 而 v1.10 的 prerequisites.sh 仍找 elfldr-ps4.bin，因此固定到改名前的提交，
+  # 并在下面重写 Makefile.ps4 同时产出新旧两套文件名。
   ELFLDR_PIN_SHA: ef84132a6e1be1e39af58e05e6883dc778ad3b75
   # SDK 缓存键固定，只有升级 SDK 时才手动改成 ps4sdk-v2
   SDK_CACHE_KEY: ps4sdk-v1
@@ -72,14 +73,81 @@ jobs:
           echo "上传页中文条数: $(grep -c '安装包队列' source/daemon/assets/index.html)"
           echo "补丁应用完成"
 
-      - name: 固定 elfldr 到兼容提交
+      - name: 固定 elfldr 并同时产出新旧两套产物名
         run: |
           set -euo pipefail
           git clone --filter=blob:none --no-checkout https://github.com/ps-payload-dev/elfldr-nxg.git "$GITHUB_WORKSPACE/elfldr-pin"
           cd "$GITHUB_WORKSPACE/elfldr-pin"
           git checkout "$ELFLDR_PIN_SHA"
           echo "elfldr 固定提交: $(git rev-parse --short HEAD)"
-          grep -n '^BIN' Makefile.ps4
+          head -17 Makefile.ps4 > /tmp/elfldr_mk_head.txt
+          cat /tmp/elfldr_mk_head.txt > Makefile.ps4
+          cat >> Makefile.ps4 <<'MAKEEOF'
+          PS4_HOST ?= ps4
+          PS4_PORT ?= 9020
+
+          ifdef PS4_PAYLOAD_SDK
+              include $(PS4_PAYLOAD_SDK)/toolchain/orbis.mk
+          else
+              $(error PS4_PAYLOAD_SDK is undefined)
+          endif
+
+          PLATFORM := ps4
+          ELF := build/ps4/elfldr_nxg-ps4.elf
+          BIN := build/ps4/elfldr_nxg-ps4.bin
+          LIB := build/ps4/lib-elfldr.a
+          LEGACY_ELF := build/ps4/elfldr-ps4.elf
+          LEGACY_BIN := build/ps4/elfldr-ps4.bin
+
+          CFLAGS := -fPIC -Wall -Werror -g -mstackrealign
+
+          include Makefile.build
+
+          all: $(BIN) $(ELF) $(LIB) $(LEGACY_BIN) $(LEGACY_ELF)
+
+          $(OBJ_DIR)/elfldr.o: source/ps4/elfldr.c
+          	@mkdir -p $(dir $@)
+          	$(CC) $(CFLAGS) -c $< -o $@
+
+          $(OBJ_DIR)/elfldr_shared.o: source/shared/elfldr.c
+          	@mkdir -p $(dir $@)
+          	$(CC) $(CFLAGS) -c $< -o $@
+
+          $(LIB): $(addprefix $(OBJ_DIR)/,elfldr.o elfldr_shared.o mem.o)
+          	@mkdir -p $(BUILD_DIR)
+          	$(AR) rcs $@ $^
+
+          $(OBJ_DIR)/socksrv.elf: $(addprefix $(OBJ_DIR)/,socksrv.o elfldr.o elfldr_shared.o mem.o uri.o selfldr.o notify.o) $(PTRACE)
+          	$(CC) $(CFLAGS) -lSceSsl -lSceHttp $^ -o $@
+
+          $(OBJ_DIR)/bootstrap-elf.o: source/ps4/bootstrap-elf.c $(OBJ_DIR)/socksrv.elf
+          	@mkdir -p $(dir $@)
+          	$(CC) $(CFLAGS) -c $< -o $@
+
+          $(ELF): $(addprefix $(OBJ_DIR)/,bootstrap-elf.o elfldr.o elfldr_shared.o mem.o notify.o) $(PTRACE)
+          	$(CC) $(CFLAGS) $^ -o $@
+
+          $(OBJ_DIR)/bootstrap-bin.o: source/ps4/bootstrap-bin.c $(ELF)
+          	@mkdir -p $(dir $@)
+          	$(CC) $(CFLAGS) -c $< -o $@
+
+          $(OBJ_DIR)/bootstrap-bin.elf: $(OBJ_DIR)/bootstrap-bin.o
+          	$(LD) -T source/ps4/bin_x86_64.x -o $@ $<
+
+          $(BIN): $(OBJ_DIR)/bootstrap-bin.elf
+          	$(OBJCOPY) -O binary --only-section=.text $< $@
+
+          $(LEGACY_ELF): $(ELF)
+          	cp -f $< $@
+
+          $(LEGACY_BIN): $(BIN)
+          	cp -f $< $@
+
+          test: $(ELF)
+          	$(PS4_DEPLOY) -h $(PS4_HOST) -p $(PS4_PORT) $^
+          MAKEEOF
+          echo "--- Makefile.ps4 关键行 ---"
+          grep -nE '^(ELF|BIN|LEGACY_|all:)' Makefile.ps4
           echo "ELFLDR_LOCAL_DIR=$GITHUB_WORKSPACE/elfldr-pin" >> "$GITHUB_ENV"
 
       - name: 还原 SDK 缓存（整目录，固定键）
