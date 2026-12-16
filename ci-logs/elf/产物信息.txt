@@ -1,6 +1,8 @@
 文件: nexHEN-PS4.elf
-字节: 1811320
-MD5: a4e6a4355f7e3c2c58f3d5be7db5776f
-SHA256: b976d9418d1cbcf72e1b2d6425c3852adae959c9ccee1e3ed2a79b0bb1e7ac3e
+字节: 1808104
+MD5: 0fc38b4250fa76a4a3f4bc05acd8c41e
+SHA256: 1db7b8f68d11c96bb8689163407634b91c2c41c721a58a2de500c18471609d54
 分片: 5
 上游版本: v1.10
+失败环节: 整理产物
+退出码: 0

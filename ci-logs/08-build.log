@@ -1,250 +1,251 @@
 ----------------------------------------------------------------------------------------------------
-04:48:03 AM [INFO]    PS4 build, 4 jobs per directory
-04:48:03 AM [INFO]    Downloading lib-ptrace...
-04:48:03 AM [SUCCESS] lib-ptrace 7782d3d
-04:48:03 AM [INFO]    Downloading ps4-kstuff...
-04:48:04 AM [SUCCESS] ps4-kstuff 318cdbb
-04:48:04 AM [INFO]    Downloading NineS...
-04:48:04 AM [SUCCESS] NineS 2555394
-04:48:04 AM [INFO]    Downloading nlohmann json 3.11.3...
-04:48:05 AM [SUCCESS] nlohmann json 3.11.3
-04:48:05 AM [INFO]    Downloading minhook 8af6b4acae5a...
-04:48:06 AM [SUCCESS] minhook 8af6b4acae5a
-04:48:06 AM [INFO]    Downloading tinyxml2 9148bdf719e9...
-04:48:06 AM [SUCCESS] tinyxml2 9148bdf719e9
-04:48:06 AM [INFO]    Downloading tiny-aes 23856752fbd1...
-04:48:06 AM [SUCCESS] tiny-aes 23856752fbd1
-04:48:06 AM [INFO]    Downloading xz-embedded ae63ae3a36ed...
-04:48:06 AM [SUCCESS] xz-embedded ae63ae3a36ed
-04:48:06 AM [INFO]    Downloading elfldr...
-04:48:06 AM [SUCCESS] elfldr d2fef6b
-04:48:06 AM [INFO]    Copying the local elfldr from /home/runner/work/nexHEN-cn/nexHEN-cn/elfldr-pin
+05:43:51 AM [INFO]    PS4 build, 4 jobs per directory
+05:43:51 AM [INFO]    Downloading lib-ptrace...
+05:43:51 AM [SUCCESS] lib-ptrace 7782d3d
+05:43:51 AM [INFO]    Downloading ps4-kstuff...
+05:43:51 AM [SUCCESS] ps4-kstuff 318cdbb
+05:43:51 AM [INFO]    Downloading NineS...
+05:43:52 AM [SUCCESS] NineS 2555394
+05:43:52 AM [INFO]    Downloading nlohmann json 3.11.3...
+05:43:52 AM [SUCCESS] nlohmann json 3.11.3
+05:43:52 AM [INFO]    Downloading minhook 8af6b4acae5a...
+05:43:52 AM [SUCCESS] minhook 8af6b4acae5a
+05:43:52 AM [INFO]    Downloading tinyxml2 9148bdf719e9...
+05:43:52 AM [SUCCESS] tinyxml2 9148bdf719e9
+05:43:52 AM [INFO]    Downloading tiny-aes 23856752fbd1...
+05:43:52 AM [SUCCESS] tiny-aes 23856752fbd1
+05:43:52 AM [INFO]    Downloading xz-embedded ae63ae3a36ed...
+05:43:52 AM [SUCCESS] xz-embedded ae63ae3a36ed
+05:43:52 AM [INFO]    Downloading elfldr...
+05:43:53 AM [SUCCESS] elfldr d2fef6b
+05:43:53 AM [INFO]    Copying the local elfldr from /home/runner/work/nexHEN-cn/nexHEN-cn/elfldr-pin
 ----------------------------------------------------------------------------------------------------
-04:48:06 AM [INFO]    Checking the PS4 prerequisites...
+05:43:53 AM [INFO]    Checking the PS4 prerequisites...
 
-04:48:07 AM [SUCCESS] Installed assets/PS4/elfldr-ps4.bin
-04:48:07 AM [SUCCESS] Installed assets/PS4/elfldr-ps4.elf
-04:48:07 AM [INFO]    Building binldr 3b921d8f8c63...
-04:48:09 AM [SUCCESS] Installed assets/PS4/binldr.elf
-04:48:09 AM [INFO]    Building ftpsrv bcc41d8b47bc...
-04:48:10 AM [SUCCESS] Installed assets/PS4/ftpsrv.elf
-04:48:10 AM [INFO]    Building klogsrv cd8d087dd7d6...
-04:48:10 AM [SUCCESS] Installed assets/PS4/klogsrv.elf
-04:48:10 AM [INFO]    Building websrv b53485f6506c...
-04:48:13 AM [SUCCESS] Installed assets/PS4/websrv.elf
-04:48:13 AM [INFO]    Building shsrv 9ea328e06070...
-04:48:17 AM [SUCCESS] Installed assets/PS4/shsrv.elf
-04:48:18 AM [INFO]    Building rpcsrv b5d0aa2337bd...
-04:48:18 AM [SUCCESS] Installed assets/PS4/rpcsrv.elf
-04:48:18 AM [INFO]    Building gdbsrv fc4df38d8d4b...
-04:48:19 AM [SUCCESS] Installed assets/PS4/gdbsrv.elf
+05:43:53 AM [SUCCESS] Installed assets/PS4/elfldr-ps4.bin
+05:43:53 AM [SUCCESS] Installed assets/PS4/elfldr-ps4.elf
+05:43:53 AM [INFO]    Building binldr 3b921d8f8c63...
+05:43:54 AM [SUCCESS] Installed assets/PS4/binldr.elf
+05:43:54 AM [INFO]    Building ftpsrv bcc41d8b47bc...
+05:43:55 AM [SUCCESS] Installed assets/PS4/ftpsrv.elf
+05:43:55 AM [INFO]    Building klogsrv cd8d087dd7d6...
+05:43:55 AM [SUCCESS] Installed assets/PS4/klogsrv.elf
+05:43:55 AM [INFO]    Building websrv b53485f6506c...
+05:43:57 AM [SUCCESS] Installed assets/PS4/websrv.elf
+05:43:57 AM [INFO]    Building shsrv 9ea328e06070...
+05:44:00 AM [SUCCESS] Installed assets/PS4/shsrv.elf
+05:44:00 AM [INFO]    Building rpcsrv b5d0aa2337bd...
+05:44:00 AM [SUCCESS] Installed assets/PS4/rpcsrv.elf
+05:44:01 AM [INFO]    Building gdbsrv fc4df38d8d4b...
+05:44:01 AM [SUCCESS] Installed assets/PS4/gdbsrv.elf
 ----------------------------------------------------------------------------------------------------
-04:48:19 AM [INFO]    PS4 BUILD 75 -> 76
-04:48:19 AM [INFO]    common        building
-04:48:19 AM [CC]      common        source/common/source/kernel_lock.c
-04:48:19 AM [CC]      common        assets/deps/minhook/src/hde/hde64.c
-04:48:19 AM [CC]      common        assets/deps/tiny-aes/aes.c
-04:48:19 AM [EMBED]   common        output/PS4/obj/common/assets/config.ini.o
-04:48:19 AM [EMBED]   common        output/PS4/obj/common/assets/payloads.ini.o
-04:48:19 AM [EMBED]   common        output/PS4/obj/common/assets/plugins.ini.o
-04:48:19 AM [CC]      common        assets/deps/elfldr/source/shared/elfldr.c
-04:48:19 AM [CC]      common        assets/deps/elfldr/source/shared/mem.c
-04:48:20 AM [CC]      common        assets/deps/elfldr/source/ps4/elfldr.c
-04:48:20 AM [CXX]     common        assets/deps/tinyxml2/tinyxml2.cpp
-04:48:20 AM [CXX]     common        assets/deps/NineS/source/log.cpp
-04:48:21 AM [CXX]     common        assets/deps/NineS/source/inject.cpp
-04:48:21 AM [CXX]     common        assets/deps/NineS/source/plugin.cpp
-04:48:21 AM [CXX]     common        source/common/-x
-04:48:21 AM [INFO]    common        make assets/deps/lib-ptrace
-04:48:21 AM [CC]      common        source/common/source/ptrace.c
-04:48:21 AM [AR]      common        output/PS4/obj/common/ptrace/libptrace.a
-04:48:22 AM [CXX]     common        assets/deps/NineS/source/remote.cpp
-04:48:22 AM [CXX]     common        assets/deps/NineS/source/ucred.cpp
-04:48:22 AM [CXX]     common        assets/deps/NineS/source/proc.cpp
-04:48:22 AM [CXX]     common        source/common/source/config_template.cpp
-04:48:22 AM [CXX]     common        source/common/source/hooks.cpp
-04:48:22 AM [CXX]     common        source/common/source/plugin_bindings.cpp
-04:48:22 AM [CXX]     common        source/common/source/ipc.cpp
-04:48:23 AM [CXX]     common        source/common/source/process.cpp
-04:48:23 AM [CXX]     common        source/common/source/payload_spawn.cpp
-04:48:23 AM [CXX]     common        source/common/source/config.cpp
-04:48:23 AM [CXX]     common        source/common/source/version.cpp
-04:48:23 AM [CXX]     common        source/common/source/log.cpp
-04:48:23 AM [CXX]     common        source/common/source/system.cpp
-04:48:23 AM [CXX]     common        source/PS4/common/source/shellui_control.cpp
-04:48:23 AM [CXX]     common        source/common/source/payload.cpp
-04:48:23 AM [CXX]     common        source/PS4/common/source/shellui_worker.cpp
-04:48:23 AM [AR]      common        output/PS4/lib/libcommon.a
-04:48:23 AM [SUCCESS] common        28 compiled, 2 linked in 4.6s
-04:48:23 AM [INFO]    kstuff        building
-04:48:24 AM [CC]      kstuff        assets/deps/ps4-kstuff/source/core/kernel_exec.c
-04:48:24 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/core/apply.cpp
-04:48:24 AM [CC]      kstuff        assets/deps/ps4-kstuff/source/core/firmware.c
-04:48:24 AM [CC]      kstuff        assets/deps/ps4-kstuff/kernel/main.c
-04:48:24 AM [CC]      kstuff        assets/deps/ps4-kstuff/kernel/fself.c
-04:48:24 AM [CC]      kstuff        assets/deps/ps4-kstuff/kernel/fpkg.c
-04:48:24 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/custom/custom.cpp
-04:48:24 AM [CC]      kstuff        assets/deps/ps4-kstuff/kernel/syscalls.c
-04:48:24 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/custom/crash_log.cpp
-04:48:24 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/hen/parity.cpp
-04:48:24 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/hen/remoteplay.cpp
-04:48:24 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/hen/exploit_fixes.cpp
-04:48:24 AM [LD]      kstuff        output/PS4/obj/kstuff/kernel/kernel.elf
-04:48:24 AM [CC]      kstuff        assets/deps/ps4-kstuff/payload/runner.c
-04:48:24 AM [GEN]     kstuff        output/PS4/obj/kstuff/kernel/kernel.bin
-04:48:24 AM [GEN]     kstuff        output/PS4/generated/kstuff_kernel.h
-04:48:24 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/core/runtime.cpp
-04:48:25 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/hen/shellcore.cpp
-04:48:25 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/core/kernel_payload.cpp
-04:48:25 AM [AR]      kstuff        output/PS4/lib/libkstuff.a
-04:48:25 AM [LD]      kstuff        output/PS4/bin/ps4-kstuff.elf
-04:48:25 AM [CC]      kstuff        assets/deps/ps4-kstuff/payload/bootstrap.c
-04:48:25 AM [LD]      kstuff        output/PS4/obj/kstuff/payload/bootstrap.elf
-04:48:25 AM [GEN]     kstuff        output/PS4/bin/ps4-kstuff.bin
-04:48:25 AM [SUCCESS] kstuff        17 compiled, 4 linked in 1.5s
-04:48:25 AM [INFO]    shellui       building
-04:48:25 AM [INFO]    daemon        building
-04:48:25 AM [EMBED]   daemon        output/PS4/obj/daemon/index.html.o
-04:48:25 AM [EMBED]   daemon        output/PS4/obj/daemon/ca-roots.pem.o
-04:48:26 AM [CXX]     daemon        source/daemon/-x
-04:48:26 AM [CXX]     shellui       source/shellui/-x
-04:48:26 AM [CXX]     shellui       source/shellui/hbc/source/buffer.cpp
-04:48:26 AM [CXX]     daemon        source/daemon/source/headset.cpp
-04:48:26 AM [CXX]     shellui       source/shellui/hbc/source/settings.cpp
-04:48:26 AM [CXX]     shellui       source/shellui/hbc/source/image.cpp
-04:48:27 AM [CXX]     shellui       source/shellui/hbc/source/bundle.cpp
-04:48:27 AM [CXX]     shellui       source/shellui/hbc/source/nav.cpp
-04:48:27 AM [CXX]     shellui       source/shellui/hbc/source/quick_entry.cpp
-04:48:27 AM [CXX]     daemon        source/daemon/source/main.cpp
-04:48:27 AM [CXX]     daemon        source/daemon/source/pkg_install.cpp
-04:48:27 AM [CXX]     daemon        source/daemon/source/jail.cpp
-04:48:28 AM [CXX]     shellui       source/shellui/mono/source/shortcuts.cpp
-04:48:28 AM [CXX]     shellui       source/shellui/mono/source/hooks.cpp
-04:48:28 AM [CXX]     shellui       source/shellui/mono/source/utilities.cpp
-04:48:28 AM [CXX]     shellui       source/shellui/mono/source/frame.cpp
-04:48:28 AM [CXX]     shellui       source/shellui/source/detours.cpp
-04:48:28 AM [CXX]     daemon        source/daemon/source/rest.cpp
-04:48:28 AM [CXX]     daemon        source/daemon/source/platform.cpp
-04:48:28 AM [CXX]     shellui       source/shellui/mono/source/helpers.cpp
-04:48:29 AM [CXX]     shellui       source/shellui/mono/source/system.cpp
-04:48:29 AM [CXX]     shellui       source/shellui/mono/source/options.cpp
-04:48:29 AM [CXX]     shellui       source/shellui/source/main.cpp
-04:48:29 AM [CXX]     shellui       source/shellui/source/daemon_ipc.cpp
-04:48:29 AM [CXX]     shellui       source/shellui/source/unload.cpp
-04:48:30 AM [CXX]     shellui       source/shellui/source/guard.cpp
-04:48:30 AM [CXX]     shellui       source/shellui/source/log.cpp
-04:48:30 AM [CXX]     shellui       source/shellui/home/source/source_patch.cpp
-04:48:30 AM [CXX]     daemon        source/daemon/source/plugin_early_load.cpp
-04:48:30 AM [CXX]     shellui       source/shellui/home/source/nav_patch.cpp
-04:48:30 AM [CXX]     shellui       source/shellui/source/settings.cpp
-04:48:30 AM [CXX]     shellui       source/shellui/home/source/shortcut.cpp
-04:48:31 AM [CXX]     shellui       source/shellui/source/catalogues.cpp
-04:48:31 AM [CXX]     daemon        source/daemon/source/crypto.cpp
-04:48:31 AM [CXX]     shellui       source/shellui/home/source/psn_tiles.cpp
-04:48:31 AM [CXX]     shellui       source/shellui/toolbox/source/debug_settings.cpp
-04:48:32 AM [CXX]     shellui       source/shellui/toolbox/source/sliders.cpp
-04:48:32 AM [CXX]     shellui       source/shellui/toolbox/source/about.cpp
-04:48:32 AM [CXX]     daemon        source/daemon/source/storage.cpp
-04:48:33 AM [CXX]     daemon        source/daemon/source/etahen_ipc.cpp
-04:48:33 AM [CXX]     shellui       source/shellui/toolbox/source/pages.cpp
-04:48:33 AM [CXX]     daemon        source/daemon/source/http.cpp
-04:48:33 AM [CXX]     daemon        source/daemon/source/fan.cpp
-04:48:34 AM [CXX]     shellui       source/shellui/toolbox/source/menu.cpp
-04:48:34 AM [CXX]     shellui       source/shellui/toolbox/source/settings.cpp
-04:48:34 AM [CXX]     daemon        source/daemon/source/self.cpp
-04:48:35 AM [CXX]     daemon        source/daemon/source/self_decrypt.cpp
-04:48:35 AM [CXX]     shellui       source/shellui/toolbox/source/packages.cpp
-04:48:35 AM [CXX]     shellui       source/shellui/toolbox/source/cheats.cpp
-04:48:35 AM [CXX]     shellui       source/shellui/toolbox/source/row_detours.cpp
-04:48:36 AM [CXX]     daemon        source/daemon/source/fps.cpp
-04:48:36 AM [CXX]     shellui       source/shellui/toolbox/source/hints.cpp
-04:48:36 AM [CXX]     daemon        source/daemon/source/plugins.cpp
-04:48:37 AM [CXX]     shellui       source/shellui/toolbox/source/quick_menu.cpp
-04:48:37 AM [CXX]     shellui       source/shellui/toolbox/source/items.cpp
-04:48:38 AM [CXX]     daemon        source/daemon/source/services.cpp
-04:48:38 AM [CXX]     shellui       source/shellui/toolbox/source/plugins.cpp
-04:48:38 AM [CXX]     shellui       source/shellui/toolbox/source/builder.cpp
-04:48:38 AM [CXX]     daemon        source/daemon/source/pkg_server.cpp
-04:48:38 AM [CXX]     shellui       source/shellui/toolbox/source/page_detours.cpp
-04:48:38 AM [CXX]     shellui       source/shellui/folders/source/icon.cpp
-04:48:39 AM [CXX]     shellui       source/shellui/toolbox/source/qr.cpp
-04:48:39 AM [CXX]     shellui       source/shellui/folders/source/picker.cpp
-04:48:40 AM [CXX]     shellui       source/shellui/toolbox/source/payloads.cpp
-04:48:40 AM [CXX]     daemon        source/daemon/source/ipc_server.cpp
-04:48:40 AM [CXX]     shellui       source/shellui/features/source/remote_play.cpp
-04:48:40 AM [CXX]     daemon        source/daemon/source/mounts.cpp
-04:48:40 AM [CXX]     shellui       source/shellui/folders/source/scripts.cpp
-04:48:40 AM [CXX]     daemon        source/daemon/source/payloads.cpp
-04:48:40 AM [CXX]     shellui       source/shellui/home/source/title_ids.cpp
-04:48:40 AM [CXX]     shellui       source/shellui/features/source/readings.cpp
-04:48:41 AM [CXX]     shellui       source/shellui/features/source/info_panel.cpp
-04:48:41 AM [CXX]     shellui       source/shellui/features/source/disc_player.cpp
-04:48:41 AM [CXX]     shellui       source/shellui/features/source/clock.cpp
-04:48:41 AM [CXX]     shellui       source/shellui/features/source/overlay.cpp
-04:48:42 AM [CXX]     daemon        source/daemon/source/cheats.cpp
-04:48:42 AM [LD]      daemon        output/PS4/bin/daemon.elf
-04:48:42 AM [STRIP]   daemon        output/PS4/bin/daemon.elf
-04:48:42 AM [EMBED]   daemon        assets/PS4/objects/daemon.elf.o
-04:48:42 AM [SUCCESS] daemon        23 compiled, 1 linked in 16.6s
-04:48:42 AM [CXX]     shellui       source/shellui/folders/source/folders.cpp
-04:48:42 AM [LD]      shellui       output/PS4/bin/shellui.elf
-04:48:42 AM [STRIP]   shellui       output/PS4/bin/shellui.elf
-04:48:42 AM [EMBED]   shellui       assets/PS4/objects/shellui.elf.o
-04:48:42 AM [SUCCESS] shellui       54 compiled, 1 linked in 17.2s
-04:48:42 AM [INFO]    bootstrapper  building
-04:48:42 AM [EMBED]   bootstrapper  assets/PS4/objects/elfldr-ps4.bin.o
-04:48:42 AM [EMBED]   bootstrapper  assets/PS4/objects/binldr.elf.o
-04:48:42 AM [EMBED]   bootstrapper  assets/PS4/objects/elfldr-ps4.elf.o
-04:48:42 AM [EMBED]   bootstrapper  assets/PS4/objects/ftpsrv.elf.o
-04:48:42 AM [EMBED]   bootstrapper  assets/PS4/objects/klogsrv.elf.o
-04:48:42 AM [EMBED]   bootstrapper  assets/PS4/objects/websrv.elf.o
-04:48:42 AM [EMBED]   bootstrapper  assets/PS4/objects/rpcsrv.elf.o
-04:48:42 AM [EMBED]   bootstrapper  assets/PS4/objects/shsrv.elf.o
-04:48:42 AM [EMBED]   bootstrapper  assets/PS4/objects/gdbsrv.elf.o
-04:48:42 AM [PACK]    bootstrapper  output/PS4/generated/icons.pack (41 icons, 105395 bytes)
-04:48:43 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_crc32.c
-04:48:43 AM [PACK]    bootstrapper  assets/PS4/elfldr-ps4.elf -> packed_loader.c
-04:48:43 AM [INFO]    bootstrapper  packed 437592 bytes into 78096
-04:48:43 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_dec_stream.c
-04:48:43 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_dec_bcj.c
-04:48:43 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_dec_lzma2.c
-04:48:43 AM [PACK]    bootstrapper  assets/PS4/elfldr-ps4.elf -> elfldr.elf.xz
-04:48:43 AM [INFO]    bootstrapper  packed 437592 bytes into 78096
-04:48:43 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_crc32.c
-04:48:43 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_dec_bcj.c
-04:48:43 AM [EMBED]   bootstrapper  output/PS4/obj/bootstrapper/stub-elf/elfldr.elf.xz.o
-04:48:43 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_dec_stream.c
-04:48:43 AM [EMBED]   bootstrapper  assets/PS4/objects/icons.pack.o
-04:48:43 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_dec_lzma2.c
-04:48:44 AM [CXX]     bootstrapper  source/bootstrapper/source/main.cpp
-04:48:44 AM [LD]      bootstrapper  output/PS4/bin/bootstrapper.elf
-04:48:44 AM [STRIP]   bootstrapper  output/PS4/bin/bootstrapper.elf
-04:48:46 AM [PACK]    bootstrapper  output/PS4/bin/bootstrapper.elf -> nexHEN.elf.xz
-04:48:46 AM [INFO]    bootstrapper  packed 11226640 bytes into 1633484
-04:48:46 AM [EMBED]   bootstrapper  output/PS4/obj/bootstrapper/stub-elf/nexHEN.elf.xz.o
-04:48:46 AM [CC]      bootstrapper  source/bootstrapper/source/bootstrap_elf_xz.c
-04:48:46 AM [LD]      bootstrapper  output/PS4/nexHEN.elf
-04:48:46 AM [STRIP]   bootstrapper  output/PS4/nexHEN.elf
-04:48:47 AM [PACK]    bootstrapper  output/PS4/bin/bootstrapper.elf -> packed_elf.c
-04:48:47 AM [INFO]    bootstrapper  packed 11226640 bytes into 1633484
-04:48:49 AM [CC]      bootstrapper  source/PS4/bootstrapper/source/bootstrap_bin_xz.c
-04:48:49 AM [LD]      bootstrapper  output/PS4/obj/bootstrapper/stub-bin/payload.elf
-04:48:49 AM [LD]      bootstrapper  output/PS4/obj/bootstrapper/stub-bin/payload-moved.elf
-04:48:49 AM [GEN]     bootstrapper  output/PS4/payload.bin
-04:48:49 AM [GEN]     bootstrapper  output/PS4/obj/bootstrapper/stub-bin/payload-moved.bin
-04:48:49 AM [CMP]     bootstrapper  output/PS4/payload.bin == payload-moved.bin
-04:48:49 AM [SUCCESS] bootstrapper  11 compiled, 4 linked in 6.3s
+05:44:01 AM [INFO]    PS4 BUILD 75 -> 76
+05:44:01 AM [INFO]    common        building
+05:44:01 AM [CC]      common        source/common/source/kernel_lock.c
+05:44:01 AM [CC]      common        assets/deps/minhook/src/hde/hde64.c
+05:44:01 AM [CC]      common        assets/deps/tiny-aes/aes.c
+05:44:01 AM [EMBED]   common        output/PS4/obj/common/assets/config.ini.o
+05:44:01 AM [EMBED]   common        output/PS4/obj/common/assets/payloads.ini.o
+05:44:01 AM [EMBED]   common        output/PS4/obj/common/assets/plugins.ini.o
+05:44:01 AM [CC]      common        assets/deps/elfldr/source/shared/elfldr.c
+05:44:02 AM [CC]      common        assets/deps/elfldr/source/shared/mem.c
+05:44:02 AM [CC]      common        assets/deps/elfldr/source/ps4/elfldr.c
+05:44:02 AM [CXX]     common        assets/deps/tinyxml2/tinyxml2.cpp
+05:44:02 AM [CXX]     common        assets/deps/NineS/source/log.cpp
+05:44:02 AM [CXX]     common        assets/deps/NineS/source/inject.cpp
+05:44:02 AM [CXX]     common        assets/deps/NineS/source/plugin.cpp
+05:44:02 AM [CXX]     common        source/common/-x
+05:44:02 AM [INFO]    common        make assets/deps/lib-ptrace
+05:44:02 AM [CC]      common        source/common/source/ptrace.c
+05:44:03 AM [AR]      common        output/PS4/obj/common/ptrace/libptrace.a
+05:44:03 AM [CXX]     common        assets/deps/NineS/source/proc.cpp
+05:44:03 AM [CXX]     common        assets/deps/NineS/source/ucred.cpp
+05:44:03 AM [CXX]     common        assets/deps/NineS/source/remote.cpp
+05:44:03 AM [CXX]     common        source/common/source/system.cpp
+05:44:03 AM [CXX]     common        source/common/source/log.cpp
+05:44:03 AM [CXX]     common        source/common/source/version.cpp
+05:44:03 AM [CXX]     common        source/common/source/process.cpp
+05:44:03 AM [CXX]     common        source/common/source/payload_spawn.cpp
+05:44:03 AM [CXX]     common        source/common/source/ipc.cpp
+05:44:03 AM [CXX]     common        source/common/source/hooks.cpp
+05:44:04 AM [CXX]     common        source/common/source/config_template.cpp
+05:44:04 AM [CXX]     common        source/common/source/payload.cpp
+05:44:04 AM [CXX]     common        source/common/source/config.cpp
+05:44:04 AM [CXX]     common        source/common/source/plugin_bindings.cpp
+05:44:04 AM [CXX]     common        source/PS4/common/source/shellui_control.cpp
+05:44:04 AM [CXX]     common        source/PS4/common/source/shellui_worker.cpp
+05:44:04 AM [AR]      common        output/PS4/lib/libcommon.a
+05:44:04 AM [SUCCESS] common        28 compiled, 2 linked in 2.7s
+05:44:04 AM [INFO]    kstuff        building
+05:44:04 AM [CC]      kstuff        assets/deps/ps4-kstuff/source/core/kernel_exec.c
+05:44:04 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/core/apply.cpp
+05:44:04 AM [CC]      kstuff        assets/deps/ps4-kstuff/source/core/firmware.c
+05:44:06 AM [CC]      kstuff        assets/deps/ps4-kstuff/kernel/fpkg.c
+05:44:06 AM [CC]      kstuff        assets/deps/ps4-kstuff/kernel/fself.c
+05:44:06 AM [CC]      kstuff        assets/deps/ps4-kstuff/kernel/main.c
+05:44:06 AM [CC]      kstuff        assets/deps/ps4-kstuff/kernel/syscalls.c
+05:44:06 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/custom/custom.cpp
+05:44:06 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/custom/crash_log.cpp
+05:44:06 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/hen/exploit_fixes.cpp
+05:44:06 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/hen/parity.cpp
+05:44:06 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/hen/remoteplay.cpp
+05:44:06 AM [CC]      kstuff        assets/deps/ps4-kstuff/payload/runner.c
+05:44:06 AM [LD]      kstuff        output/PS4/obj/kstuff/kernel/kernel.elf
+05:44:06 AM [GEN]     kstuff        output/PS4/obj/kstuff/kernel/kernel.bin
+05:44:06 AM [GEN]     kstuff        output/PS4/generated/kstuff_kernel.h
+05:44:06 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/core/runtime.cpp
+05:44:06 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/hen/shellcore.cpp
+05:44:06 AM [CXX]     kstuff        assets/deps/ps4-kstuff/source/core/kernel_payload.cpp
+05:44:06 AM [AR]      kstuff        output/PS4/lib/libkstuff.a
+05:44:06 AM [LD]      kstuff        output/PS4/bin/ps4-kstuff.elf
+05:44:06 AM [CC]      kstuff        assets/deps/ps4-kstuff/payload/bootstrap.c
+05:44:07 AM [LD]      kstuff        output/PS4/obj/kstuff/payload/bootstrap.elf
+05:44:07 AM [GEN]     kstuff        output/PS4/bin/ps4-kstuff.bin
+05:44:07 AM [SUCCESS] kstuff        17 compiled, 4 linked in 2.6s
+05:44:07 AM [INFO]    shellui       building
+05:44:07 AM [INFO]    daemon        building
+05:44:07 AM [EMBED]   daemon        output/PS4/obj/daemon/ca-roots.pem.o
+05:44:07 AM [EMBED]   daemon        output/PS4/obj/daemon/index.html.o
+05:44:07 AM [CXX]     daemon        source/daemon/-x
+05:44:07 AM [CXX]     shellui       source/shellui/-x
+05:44:07 AM [CXX]     shellui       source/shellui/source/detours.cpp
+05:44:08 AM [CXX]     shellui       source/shellui/source/main.cpp
+05:44:08 AM [CXX]     shellui       source/shellui/source/log.cpp
+05:44:08 AM [CXX]     shellui       source/shellui/source/unload.cpp
+05:44:08 AM [CXX]     daemon        source/daemon/source/rest.cpp
+05:44:08 AM [CXX]     daemon        source/daemon/source/platform.cpp
+05:44:08 AM [CXX]     shellui       source/shellui/source/guard.cpp
+05:44:08 AM [CXX]     shellui       source/shellui/source/daemon_ipc.cpp
+05:44:08 AM [CXX]     shellui       source/shellui/folders/source/picker.cpp
+05:44:08 AM [CXX]     shellui       source/shellui/source/catalogues.cpp
+05:44:08 AM [CXX]     shellui       source/shellui/source/settings.cpp
+05:44:08 AM [CXX]     shellui       source/shellui/folders/source/icon.cpp
+05:44:08 AM [CXX]     shellui       source/shellui/folders/source/scripts.cpp
+05:44:09 AM [CXX]     daemon        source/daemon/source/ipc_server.cpp
+05:44:09 AM [CXX]     daemon        source/daemon/source/main.cpp
+05:44:09 AM [CXX]     daemon        source/daemon/source/headset.cpp
+05:44:09 AM [CXX]     shellui       source/shellui/mono/source/utilities.cpp
+05:44:09 AM [CXX]     shellui       source/shellui/mono/source/frame.cpp
+05:44:09 AM [CXX]     shellui       source/shellui/mono/source/system.cpp
+05:44:09 AM [CXX]     daemon        source/daemon/source/fan.cpp
+05:44:09 AM [CXX]     daemon        source/daemon/source/self_decrypt.cpp
+05:44:09 AM [CXX]     daemon        source/daemon/source/plugin_early_load.cpp
+05:44:09 AM [CXX]     daemon        source/daemon/source/etahen_ipc.cpp
+05:44:09 AM [CXX]     daemon        source/daemon/source/self.cpp
+05:44:10 AM [CXX]     shellui       source/shellui/mono/source/hooks.cpp
+05:44:10 AM [CXX]     shellui       source/shellui/mono/source/options.cpp
+05:44:10 AM [CXX]     shellui       source/shellui/hbc/source/image.cpp
+05:44:10 AM [CXX]     shellui       source/shellui/mono/source/helpers.cpp
+05:44:10 AM [CXX]     shellui       source/shellui/hbc/source/settings.cpp
+05:44:10 AM [CXX]     shellui       source/shellui/hbc/source/nav.cpp
+05:44:10 AM [CXX]     shellui       source/shellui/mono/source/shortcuts.cpp
+05:44:10 AM [CXX]     shellui       source/shellui/hbc/source/quick_entry.cpp
+05:44:10 AM [CXX]     shellui       source/shellui/hbc/source/buffer.cpp
+05:44:10 AM [CXX]     shellui       source/shellui/hbc/source/bundle.cpp
+05:44:10 AM [CXX]     shellui       source/shellui/features/source/remote_play.cpp
+05:44:10 AM [CXX]     shellui       source/shellui/features/source/disc_player.cpp
+05:44:11 AM [CXX]     shellui       source/shellui/features/source/overlay.cpp
+05:44:11 AM [CXX]     daemon        source/daemon/source/jail.cpp
+05:44:11 AM [CXX]     shellui       source/shellui/features/source/readings.cpp
+05:44:11 AM [CXX]     shellui       source/shellui/features/source/clock.cpp
+05:44:11 AM [CXX]     shellui       source/shellui/features/source/info_panel.cpp
+05:44:11 AM [CXX]     daemon        source/daemon/source/storage.cpp
+05:44:11 AM [CXX]     shellui       source/shellui/toolbox/source/sliders.cpp
+05:44:12 AM [CXX]     shellui       source/shellui/toolbox/source/builder.cpp
+05:44:12 AM [CXX]     shellui       source/shellui/toolbox/source/settings.cpp
+05:44:12 AM [CXX]     shellui       source/shellui/toolbox/source/items.cpp
+05:44:12 AM [CXX]     daemon        source/daemon/source/http.cpp
+05:44:12 AM [CXX]     shellui       source/shellui/toolbox/source/cheats.cpp
+05:44:12 AM [CXX]     daemon        source/daemon/source/mounts.cpp
+05:44:13 AM [CXX]     shellui       source/shellui/toolbox/source/about.cpp
+05:44:13 AM [CXX]     shellui       source/shellui/toolbox/source/debug_settings.cpp
+05:44:13 AM [CXX]     shellui       source/shellui/toolbox/source/page_detours.cpp
+05:44:13 AM [CXX]     daemon        source/daemon/source/pkg_install.cpp
+05:44:13 AM [CXX]     shellui       source/shellui/toolbox/source/plugins.cpp
+05:44:13 AM [CXX]     daemon        source/daemon/source/crypto.cpp
+05:44:13 AM [CXX]     shellui       source/shellui/folders/source/folders.cpp
+05:44:14 AM [CXX]     shellui       source/shellui/toolbox/source/l10n.cpp
+05:44:14 AM [CXX]     shellui       source/shellui/toolbox/source/row_detours.cpp
+05:44:14 AM [CXX]     shellui       source/shellui/toolbox/source/hints.cpp
+05:44:14 AM [CXX]     daemon        source/daemon/source/services.cpp
+05:44:14 AM [CXX]     shellui       source/shellui/toolbox/source/payloads.cpp
+05:44:14 AM [CXX]     daemon        source/daemon/source/plugins.cpp
+05:44:14 AM [CXX]     shellui       source/shellui/toolbox/source/menu.cpp
+05:44:15 AM [CXX]     shellui       source/shellui/toolbox/source/quick_menu.cpp
+05:44:15 AM [CXX]     daemon        source/daemon/source/fps.cpp
+05:44:15 AM [CXX]     daemon        source/daemon/source/payloads.cpp
+05:44:15 AM [CXX]     shellui       source/shellui/toolbox/source/qr.cpp
+05:44:15 AM [CXX]     shellui       source/shellui/toolbox/source/packages.cpp
+05:44:15 AM [CXX]     shellui       source/shellui/home/source/nav_patch.cpp
+05:44:15 AM [CXX]     shellui       source/shellui/home/source/source_patch.cpp
+05:44:16 AM [CXX]     shellui       source/shellui/toolbox/source/pages.cpp
+05:44:16 AM [CXX]     shellui       source/shellui/home/source/shortcut.cpp
+05:44:16 AM [CXX]     shellui       source/shellui/home/source/psn_tiles.cpp
+05:44:16 AM [CXX]     daemon        source/daemon/source/pkg_server.cpp
+05:44:17 AM [CXX]     daemon        source/daemon/source/cheats.cpp
+05:44:17 AM [LD]      daemon        output/PS4/bin/daemon.elf
+05:44:17 AM [STRIP]   daemon        output/PS4/bin/daemon.elf
+05:44:17 AM [EMBED]   daemon        assets/PS4/objects/daemon.elf.o
+05:44:17 AM [SUCCESS] daemon        23 compiled, 1 linked in 10.3s
+05:44:17 AM [CXX]     shellui       source/shellui/home/source/title_ids.cpp
+05:44:17 AM [LD]      shellui       output/PS4/bin/shellui.elf
+05:44:17 AM [STRIP]   shellui       output/PS4/bin/shellui.elf
+05:44:17 AM [EMBED]   shellui       assets/PS4/objects/shellui.elf.o
+05:44:17 AM [SUCCESS] shellui       55 compiled, 1 linked in 10.5s
+05:44:17 AM [INFO]    bootstrapper  building
+05:44:17 AM [EMBED]   bootstrapper  assets/PS4/objects/elfldr-ps4.elf.o
+05:44:17 AM [EMBED]   bootstrapper  assets/PS4/objects/elfldr-ps4.bin.o
+05:44:17 AM [EMBED]   bootstrapper  assets/PS4/objects/binldr.elf.o
+05:44:17 AM [EMBED]   bootstrapper  assets/PS4/objects/klogsrv.elf.o
+05:44:17 AM [EMBED]   bootstrapper  assets/PS4/objects/ftpsrv.elf.o
+05:44:17 AM [EMBED]   bootstrapper  assets/PS4/objects/websrv.elf.o
+05:44:17 AM [EMBED]   bootstrapper  assets/PS4/objects/rpcsrv.elf.o
+05:44:17 AM [EMBED]   bootstrapper  assets/PS4/objects/shsrv.elf.o
+05:44:17 AM [EMBED]   bootstrapper  assets/PS4/objects/gdbsrv.elf.o
+05:44:17 AM [PACK]    bootstrapper  output/PS4/generated/icons.pack (41 icons, 105395 bytes)
+05:44:17 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_crc32.c
+05:44:17 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_dec_stream.c
+05:44:17 AM [PACK]    bootstrapper  assets/PS4/elfldr-ps4.elf -> packed_loader.c
+05:44:17 AM [INFO]    bootstrapper  packed 437592 bytes into 78100
+05:44:17 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_dec_bcj.c
+05:44:17 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_dec_lzma2.c
+05:44:17 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_crc32.c
+05:44:17 AM [PACK]    bootstrapper  assets/PS4/elfldr-ps4.elf -> elfldr.elf.xz
+05:44:17 AM [INFO]    bootstrapper  packed 437592 bytes into 78100
+05:44:18 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_dec_stream.c
+05:44:18 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_dec_bcj.c
+05:44:18 AM [EMBED]   bootstrapper  output/PS4/obj/bootstrapper/stub-elf/elfldr.elf.xz.o
+05:44:18 AM [EMBED]   bootstrapper  assets/PS4/objects/icons.pack.o
+05:44:18 AM [CC]      bootstrapper  assets/deps/xz-embedded/linux/lib/xz/xz_dec_lzma2.c
+05:44:18 AM [CXX]     bootstrapper  source/bootstrapper/source/main.cpp
+05:44:18 AM [LD]      bootstrapper  output/PS4/bin/bootstrapper.elf
+05:44:18 AM [STRIP]   bootstrapper  output/PS4/bin/bootstrapper.elf
+05:44:20 AM [PACK]    bootstrapper  output/PS4/bin/bootstrapper.elf -> nexHEN.elf.xz
+05:44:20 AM [INFO]    bootstrapper  packed 11226640 bytes into 1630264
+05:44:20 AM [EMBED]   bootstrapper  output/PS4/obj/bootstrapper/stub-elf/nexHEN.elf.xz.o
+05:44:20 AM [CC]      bootstrapper  source/bootstrapper/source/bootstrap_elf_xz.c
+05:44:20 AM [LD]      bootstrapper  output/PS4/nexHEN.elf
+05:44:20 AM [STRIP]   bootstrapper  output/PS4/nexHEN.elf
+05:44:20 AM [PACK]    bootstrapper  output/PS4/bin/bootstrapper.elf -> packed_elf.c
+05:44:21 AM [INFO]    bootstrapper  packed 11226640 bytes into 1630264
+05:44:22 AM [CC]      bootstrapper  source/PS4/bootstrapper/source/bootstrap_bin_xz.c
+05:44:22 AM [LD]      bootstrapper  output/PS4/obj/bootstrapper/stub-bin/payload.elf
+05:44:22 AM [LD]      bootstrapper  output/PS4/obj/bootstrapper/stub-bin/payload-moved.elf
+05:44:22 AM [GEN]     bootstrapper  output/PS4/payload.bin
+05:44:22 AM [GEN]     bootstrapper  output/PS4/obj/bootstrapper/stub-bin/payload-moved.bin
+05:44:22 AM [CMP]     bootstrapper  output/PS4/payload.bin == payload-moved.bin
+05:44:22 AM [SUCCESS] bootstrapper  11 compiled, 4 linked in 4.7s
 ----------------------------------------------------------------------------------------------------
-04:48:49 AM [SUCCESS] PS4 build (build 76) complete in 45.3s
-                      common        28 compiled, 2 linked                   4.6s
-                      kstuff        17 compiled, 4 linked                   1.5s
-                      shellui       54 compiled, 1 linked                  17.2s
-                      daemon        23 compiled, 1 linked                  16.6s
-                      bootstrapper  11 compiled, 4 linked                   6.3s
+05:44:22 AM [SUCCESS] PS4 build (build 76) complete in 30.9s
+                      common        28 compiled, 2 linked                   2.7s
+                      kstuff        17 compiled, 4 linked                   2.6s
+                      shellui       55 compiled, 1 linked                  10.5s
+                      daemon        23 compiled, 1 linked                  10.3s
+                      bootstrapper  11 compiled, 4 linked                   4.7s
                       artifact      output/PS4/nexHEN.elf (1.7 MB)
                       artifact      output/PS4/payload.bin (1.6 MB)
-                      sha256        nexHEN.elf b976d9418d1cbcf72e1b2d6425c3852adae959c9ccee1e3ed2a79b0bb1e7ac3e
-                      sha256        payload.bin 5ea68134b4d91dfe6bf3a959bb238296371fe363e890d2b7dac06c764e90a12b
+                      sha256        nexHEN.elf 1db7b8f68d11c96bb8689163407634b91c2c41c721a58a2de500c18471609d54
+                      sha256        payload.bin 4c653bf3f278fe4cca666770f2db67c95928db89f43ba1a1114b5349b144d6a9
                       exported      output/nexHEN-PS4.elf
                       exported      output/payload.bin
                       log           output/PS4/logs/build.log
