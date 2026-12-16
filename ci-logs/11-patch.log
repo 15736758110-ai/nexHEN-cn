@@ -1,14 +1,17 @@
-补丁字节数: 112160
-期望 MD5: 24568ce5a59ef8a0cf903b1cb72bf40c
-实际 MD5: 24568ce5a59ef8a0cf903b1cb72bf40c
+curl: (28) Connection timed out after 179663 milliseconds
+补丁字节数: 113367
+期望 MD5: b7099db69e64b00a5cfe1e41c1d433f1
+实际 MD5: b7099db69e64b00a5cfe1e41c1d433f1
 --- 头部 300 字节 ---
-diff -ruN a/source/common/assets/config.ini b/source/common/assets/config.ini
---- a/source/common/assets/config.ini
-+++ b/source/common/assets/config.ini
-@@ -1,10 +1,10 @@
--; Semi-colons as well as # can be used for commenting lines.
--; Values are true, false or whole numbers. The toolbox rewrites t
+diff -ruN a/source/bootstrapper/source/main.cpp b/source/bootstrapper/source/main.cpp
+--- a/source/bootstrapper/source/main.cpp
++++ b/source/bootstrapper/source/main.cpp
+@@ -336,9 +336,28 @@
+ 
+       if (!wait_for(10000, 100,
+                     [] { return find_proc_by_name(NAME " Daemon") <= 0; }
 --- 头部结束 ---
+Checking patch source/bootstrapper/source/main.cpp...
 Checking patch source/common/assets/config.ini...
 Checking patch source/common/assets/payloads.ini...
 Checking patch source/common/assets/plugins.ini...
