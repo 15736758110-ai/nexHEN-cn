@@ -1,52 +1,40 @@
 ----------------------------------------------------------------------------------------------------
-04:34:44 AM [INFO]    PS4 build, 4 jobs per directory
-04:34:44 AM [INFO]    Downloading lib-ptrace...
-04:34:44 AM [SUCCESS] lib-ptrace 7782d3d
-04:34:44 AM [INFO]    Downloading ps4-kstuff...
-04:34:44 AM [SUCCESS] ps4-kstuff 318cdbb
-04:34:44 AM [INFO]    Downloading NineS...
-04:34:45 AM [SUCCESS] NineS 2555394
-04:34:45 AM [INFO]    Downloading nlohmann json 3.11.3...
-04:34:45 AM [SUCCESS] nlohmann json 3.11.3
-04:34:45 AM [INFO]    Downloading minhook 8af6b4acae5a...
-04:34:45 AM [SUCCESS] minhook 8af6b4acae5a
-04:34:45 AM [INFO]    Downloading tinyxml2 9148bdf719e9...
-04:34:45 AM [SUCCESS] tinyxml2 9148bdf719e9
-04:34:45 AM [INFO]    Downloading tiny-aes 23856752fbd1...
-04:34:45 AM [SUCCESS] tiny-aes 23856752fbd1
-04:34:45 AM [INFO]    Downloading xz-embedded ae63ae3a36ed...
-04:34:46 AM [SUCCESS] xz-embedded ae63ae3a36ed
-04:34:46 AM [INFO]    Downloading elfldr...
-04:34:46 AM [SUCCESS] elfldr d2fef6b
-04:34:46 AM [INFO]    Copying the local elfldr from /home/runner/work/nexHEN-cn/nexHEN-cn/elfldr-pin
+04:41:20 AM [INFO]    PS4 build, 4 jobs per directory
+04:41:20 AM [INFO]    Downloading lib-ptrace...
+04:41:20 AM [SUCCESS] lib-ptrace 7782d3d
+04:41:20 AM [INFO]    Downloading ps4-kstuff...
+04:41:20 AM [SUCCESS] ps4-kstuff 318cdbb
+04:41:20 AM [INFO]    Downloading NineS...
+04:41:21 AM [SUCCESS] NineS 2555394
+04:41:21 AM [INFO]    Downloading nlohmann json 3.11.3...
+04:41:22 AM [SUCCESS] nlohmann json 3.11.3
+04:41:22 AM [INFO]    Downloading minhook 8af6b4acae5a...
+04:41:23 AM [SUCCESS] minhook 8af6b4acae5a
+04:41:23 AM [INFO]    Downloading tinyxml2 9148bdf719e9...
+04:41:23 AM [SUCCESS] tinyxml2 9148bdf719e9
+04:41:23 AM [INFO]    Downloading tiny-aes 23856752fbd1...
+04:41:24 AM [SUCCESS] tiny-aes 23856752fbd1
+04:41:24 AM [INFO]    Downloading xz-embedded ae63ae3a36ed...
+04:41:24 AM [SUCCESS] xz-embedded ae63ae3a36ed
+04:41:24 AM [INFO]    Downloading elfldr...
+04:41:24 AM [SUCCESS] elfldr d2fef6b
+04:41:24 AM [INFO]    Copying the local elfldr from /home/runner/work/nexHEN-cn/nexHEN-cn/elfldr-pin
 ----------------------------------------------------------------------------------------------------
-04:34:46 AM [INFO]    Checking the PS4 prerequisites...
+04:41:25 AM [INFO]    Checking the PS4 prerequisites...
 
-04:34:47 AM [SUCCESS] Installed assets/PS4/elfldr-ps4.bin
-04:34:47 AM [SUCCESS] Installed assets/PS4/elfldr-ps4.elf
-04:34:47 AM [INFO]    Building binldr 3b921d8f8c63...
-04:34:47 AM [ERROR]   make failed while building binldr
-    make: Entering directory '/tmp/tmp.BOIxvaaa1T/source'
-    mkdir -p build/objects
-    make -C /home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/elfldr PLATFORM=ps4 PS4_PAYLOAD_SDK=/home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk PTRACE_DIR=/home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/lib-ptrace all
-    mkdir -p build
-    /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang++ -O2 -Wall -Wextra -fPIC -Iheaders -I/home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/lib-ptrace/headers -I/home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/elfldr/headers -std=c++17 -pthread -c source/main.cpp -o build/objects/main.o
-    /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang -O2 -Wall -Wextra -fPIC -Iheaders -I/home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/lib-ptrace/headers -I/home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/elfldr/headers -c /home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/elfldr/source/shared/notify.c -o build/objects/notify.o
-    /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang -O2 -Wall -Wextra -fPIC -Iheaders -I/home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/lib-ptrace/headers -I/home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/elfldr/headers -std=gnu11 -pthread source/binrunner.c -pthread -lSceSysmodule -lkernel_web -lSceLibcInternal -lc -o build/objects/binrunner.elf
-    make[1]: Entering directory '/home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/elfldr'
-    make[1]: Nothing to be done for 'all'.
-    make[1]: Leaving directory '/home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/elfldr'
-    /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk/bin/orbis-clang -fPIC -DBINLDR_ELFLDR_BIN='"/home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/elfldr/build/ps4/elfldr_nxg-ps4.bin"' -c source/elfldr_blob.S -o build/objects/elfldr_blob.o
-    source/elfldr_blob.S:26:9: error: Could not find incbin file '/home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/elfldr/build/ps4/elfldr_nxg-ps4.bin'
-    .incbin "/home/runner/work/nexHEN-cn/nexHEN-cn/src/assets/deps/elfldr/build/ps4/elfldr_nxg-ps4.bin"
-            ^
-    make: *** [Makefile.build:40: build/objects/elfldr_blob.o] Error 1
-    make: *** Waiting for unfinished jobs....
-    make: Leaving directory '/tmp/tmp.BOIxvaaa1T/source'
-04:34:47 AM [ERROR]   Could not build binldr
-04:34:47 AM [ERROR]   prerequisites.sh failed
+04:41:25 AM [SUCCESS] Installed assets/PS4/elfldr-ps4.bin
+04:41:25 AM [SUCCESS] Installed assets/PS4/elfldr-ps4.elf
+04:41:25 AM [INFO]    Building binldr 3b921d8f8c63...
+04:41:27 AM [SUCCESS] Installed assets/PS4/binldr.elf
+04:41:27 AM [INFO]    Building ftpsrv bcc41d8b47bc...
+04:41:27 AM [ERROR]   make failed while building ftpsrv
+    make: Entering directory '/tmp/tmp.FMrXAm7VTw/source'
+    make: *** No rule to make target 'build/ps4/ftpsrv-ps4.elf'.  Stop.
+    make: Leaving directory '/tmp/tmp.FMrXAm7VTw/source'
+04:41:27 AM [ERROR]   Could not build ftpsrv
+04:41:27 AM [ERROR]   prerequisites.sh failed
 ----------------------------------------------------------------------------------------------------
-04:34:47 AM [ERROR]   PS4 build FAILED after 3.2s
+04:41:27 AM [ERROR]   PS4 build FAILED after 7.8s
                       common        not run
                       kstuff        not run
                       shellui       not run
