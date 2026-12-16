@@ -6,6 +6,6 @@ llvm-23 set to manually installed.
 llvm-23-dev is already the newest version (1:23.1.8~++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108).
 llvm-23-dev set to manually installed.
 lld-23 is already the newest version (1:23.1.8~++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108).
-0 upgraded, 0 newly installed, 0 to remove and 184 not upgraded.
-lrwxrwxrwx 1 root root 22 Dec 15 07:42 /usr/bin/lld-23 -> ../lib/llvm-23/bin/lld
+clang-23 is already the newest version (1:23.1.8~++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108).
+0 upgraded, 0 newly installed, 0 to remove and 187 not upgraded.
 lrwxrwxrwx 1 root root 30 Dec 15 07:42 /usr/bin/llvm-config-23 -> ../lib/llvm-23/bin/llvm-config

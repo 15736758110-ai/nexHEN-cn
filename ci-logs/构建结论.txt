@@ -1,0 +1,4 @@
+退出码: 1
+最后环节: 下载并应用汉化补丁
+SDK: /home/runner/work/nexHEN-cn/nexHEN-cn/.ps4-sdk
+llvm: 23.1.8
