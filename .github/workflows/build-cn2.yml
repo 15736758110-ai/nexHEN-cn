@@ -1,0 +1,68 @@
+name: build-cn2
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-cn2.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-cn2
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: 检出本仓库（用于日志与产物回传）
+        uses: actions/checkout@v5
+        with:
+          path: helper
+          fetch-depth: 0
+
+      - name: 还原 PS4 SDK 缓存
+        id: sdk
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ github.workspace }}/.ps4-sdk
+          key: ps4sdk-v1
+          restore-keys: |
+            ps4sdk-
+
+      - name: 下载并校验构建脚本
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 120 https://aka.doubaocdn.com/s/LLqZjUdgQt -o /tmp/cn-build.sh
+          got=$(sha256sum /tmp/cn-build.sh | cut -d' ' -f1)
+          echo "脚本 SHA256: $got"
+          [ "$got" = "fb040167179cf6bed887a76d51d0b7a8c577b3b898461928cede5352459f224b" ]
+          bash -n /tmp/cn-build.sh
+          chmod +x /tmp/cn-build.sh
+
+      - name: 构建（打补丁 + 固定依赖 + 编译）
+        env:
+          ELFLDR_PIN_SHA: ef84132a6e1be1e39af58e05e6883dc778ad3b75
+        run: bash /tmp/cn-build.sh
+
+      - name: 保存 PS4 SDK 缓存
+        if: steps.sdk.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ github.workspace }}/.ps4-sdk
+          key: ps4sdk-v1
+
+      - name: 上传产物（Actions artifact）
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexHEN-PS4-cn-l10n
+          path: |
+            out/nexHEN-PS4.elf
+            out/payload.bin
+          if-no-files-found: warn
