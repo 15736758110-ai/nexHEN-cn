@@ -18,6 +18,9 @@ env:
   UPSTREAM_REF: v1.10
   PATCH_URL: https://aka.doubaocdn.com/s/rmx7UfypAp
   PATCH_MD5: 1cc7db139ff98d4ea7199c23c4a9be69
+  # 上游 elfldr 于 2026-12-14 改名 elfldr-nxg 并把产物改成 *_nxg-ps4.bin，
+  # 而 v1.10 的 prerequisites.sh 仍找 elfldr-ps4.bin，因此固定到改名前的提交。
+  ELFLDR_PIN_SHA: ef84132a6e1be1e39af58e05e6883dc778ad3b75
   # SDK 缓存键固定，只有升级 SDK 时才手动改成 ps4sdk-v2
   SDK_CACHE_KEY: ps4sdk-v1
 
@@ -67,8 +70,17 @@ jobs:
           git apply --whitespace=nowarn "$patch_file"
           echo "工具箱中文条目: $(grep -c '安装包安装器' source/shellui/toolbox/headers/toolbox_internal.h)"
           echo "上传页中文条数: $(grep -c '安装包队列' source/daemon/assets/index.html)"
-          echo "HUD 处理器占用: $(grep -c '处理器占用' source/shellui/features/source/overlay.cpp || true)"
-          echo "面板序列号: $(grep -c '序列号' source/shellui/features/source/info_panel.cpp || true)"
+          echo "补丁应用完成"
+
+      - name: 固定 elfldr 到兼容提交
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout https://github.com/ps-payload-dev/elfldr-nxg.git "$GITHUB_WORKSPACE/elfldr-pin"
+          cd "$GITHUB_WORKSPACE/elfldr-pin"
+          git checkout "$ELFLDR_PIN_SHA"
+          echo "elfldr 固定提交: $(git rev-parse --short HEAD)"
+          grep -n '^BIN' Makefile.ps4
+          echo "ELFLDR_LOCAL_DIR=$GITHUB_WORKSPACE/elfldr-pin" >> "$GITHUB_ENV"
 
       - name: 还原 SDK 缓存（整目录，固定键）
         id: sdk
@@ -143,6 +155,7 @@ jobs:
           set -uo pipefail
           echo "::group::阶段1 环境自检"
           echo "SDK: ${PS4_PAYLOAD_SDK:-未设置}"
+          echo "elfldr 固定目录: ${ELFLDR_LOCAL_DIR:-未设置}"
           ls -d "$PS4_PAYLOAD_SDK/toolchain" 2>/dev/null || echo "缺 toolchain 目录"
           ls -l "$PS4_PAYLOAD_SDK/toolchain/orbis.sh" 2>/dev/null || echo "缺 orbis.sh"
           ls -l "$PS4_PAYLOAD_SDK/target/user/homebrew/include/microhttpd.h" 2>/dev/null || echo "缺 microhttpd.h"
