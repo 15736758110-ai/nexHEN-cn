@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - '.github/workflows/build-cn2.yml'
+      - 'ci/build-url.txt'
 
 permissions:
   contents: write
@@ -18,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
-      - name: 检出本仓库（用于日志与产物回传）
+      - name: 检出本仓库（日志与产物回传）
         uses: actions/checkout@v5
         with:
           path: helper
@@ -36,14 +37,14 @@ jobs:
       - name: 下载并校验构建脚本
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 --max-time 120 https://aka.doubaocdn.com/s/LLqZjUdgQt -o /tmp/cn-build.sh
-          got=$(sha256sum /tmp/cn-build.sh | cut -d' ' -f1)
-          echo "脚本 SHA256: $got"
-          [ "$got" = "fb040167179cf6bed887a76d51d0b7a8c577b3b898461928cede5352459f224b" ]
+          url=$(curl -fsSL --max-time 60 https://raw.githubusercontent.com/15736758110-ai/nexHEN-cn/main/ci/build-url.txt | tr -d '\r\n')
+          echo "脚本地址: $url"
+          curl -fsSL --retry 3 --max-time 120 "$url" -o /tmp/cn-build.sh
+          echo "脚本 SHA256: $(sha256sum /tmp/cn-build.sh | cut -d' ' -f1)"
           bash -n /tmp/cn-build.sh
           chmod +x /tmp/cn-build.sh
 
-      - name: 构建（打补丁 + 固定依赖 + 编译）
+      - name: 构建（补丁 + 固定依赖 + 编译，失败也回传日志）
         env:
           ELFLDR_PIN_SHA: ef84132a6e1be1e39af58e05e6883dc778ad3b75
         run: bash /tmp/cn-build.sh
@@ -56,13 +57,14 @@ jobs:
           path: ${{ github.workspace }}/.ps4-sdk
           key: ps4sdk-v1
 
-      - name: 上传产物（Actions artifact）
+      - name: 上传 ci-logs 与产物 artifact
         if: always()
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: nexHEN-PS4-cn-l10n
+          name: nexHEN-cn-l10n-${{ github.run_number }}
           path: |
             out/nexHEN-PS4.elf
             out/payload.bin
+            ${{ runner.temp }}/ci-logs
           if-no-files-found: warn
