@@ -14,9 +14,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  UPSTREAM_SHA: 0b15de9188ee9afdf4e5df86e26ba801430bc84e
-  PATCH_URL: https://aka.doubaocdn.com/s/AwnUMArwGI
-  PATCH_MD5: 5e873851d65287127ecac34b5fad289a
+  # 上游 nexHEN 版本：v1.10（2026-12-13 发布的最新正式版）
+  UPSTREAM_REF: v1.10
+  PATCH_URL: https://aka.doubaocdn.com/s/rmx7UfypAp
+  PATCH_MD5: 1cc7db139ff98d4ea7199c23c4a9be69
   # SDK 缓存键固定，只有升级 SDK 时才手动改成 ps4sdk-v2
   SDK_CACHE_KEY: ps4sdk-v1
 
@@ -25,7 +26,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
-      # runner 上下文不能在 job 级 env 里求值；SDK 装在工作区内可写目录，避免 tool_cache 下缓存保存失败
       - name: 初始化环境变量与日志目录
         run: |
           echo "PS4_PAYLOAD_SDK=$GITHUB_WORKSPACE/.ps4-sdk" >> "$GITHUB_ENV"
@@ -35,7 +35,7 @@ jobs:
           echo "SDK 目标目录: $GITHUB_WORKSPACE/.ps4-sdk"
           echo "日志目录: $RUNNER_TEMP/ci-logs"
 
-      - name: 拉取本仓库（用于回传日志）
+      - name: 拉取本仓库（日志回传）
         uses: actions/checkout@v5
         with:
           path: helper
@@ -45,7 +45,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: ItsJokerZz/nexHEN
-          ref: ${{ env.UPSTREAM_SHA }}
+          ref: ${{ env.UPSTREAM_REF }}
           path: src
 
       - name: 拉取 PS4 payload SDK 源码
@@ -57,19 +57,18 @@ jobs:
       - name: 下载并应用汉化补丁
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 --max-time 120 "$PATCH_URL" -o /tmp/cn-l10n.patch
-          echo "补丁字节数: $(wc -c < /tmp/cn-l10n.patch)"
-          got=$(md5sum /tmp/cn-l10n.patch | cut -d' ' -f1)
+          patch_file=/tmp/cn-l10n-v1.10.patch
+          curl -fsSL --retry 3 --max-time 180 "$PATCH_URL" -o "$patch_file"
+          echo "补丁字节数: $(wc -c < "$patch_file")"
+          got=$(md5sum "$patch_file" | cut -d' ' -f1)
           echo "补丁 MD5: $got"
           [ "$got" = "$PATCH_MD5" ] || { echo "::error::补丁 MD5 不匹配"; exit 1; }
           cd src
-          git apply --whitespace=nowarn /tmp/cn-l10n.patch
-          echo "工具箱菜单条数: $(grep -c '工具箱' source/shellui/toolbox/headers/toolbox_internal.h)"
+          git apply --whitespace=nowarn "$patch_file"
+          echo "工具箱中文条目: $(grep -c '安装包安装器' source/shellui/toolbox/headers/toolbox_internal.h)"
           echo "上传页中文条数: $(grep -c '安装包队列' source/daemon/assets/index.html)"
-          echo "删除更新条目: $(grep -c '删除更新' source/shellui/mono/source/options.cpp)"
-          echo "HUD 处理器占用: $(grep -c '处理器占用' source/shellui/features/source/overlay.cpp)"
-          echo "面板序列号: $(grep -c '序列号' source/shellui/features/source/info_panel.cpp)"
-          echo "面板匹配键保留: $(grep -c 'info_keys' source/shellui/features/source/info_panel.cpp)"
+          echo "HUD 处理器占用: $(grep -c '处理器占用' source/shellui/features/source/overlay.cpp || true)"
+          echo "面板序列号: $(grep -c '序列号' source/shellui/features/source/info_panel.cpp || true)"
 
       - name: 还原 SDK 缓存（整目录，固定键）
         id: sdk
@@ -128,7 +127,6 @@ jobs:
           $MAKE install DESTDIR="$PS4_PAYLOAD_SDK/target" 2>&1 | tee "$LOGDIR/07-mhttpd-install.log"
           ls -l "$PS4_HBROOT/include/microhttpd.h" | tee -a "$LOGDIR/07-mhttpd-install.log"
 
-      # 缓存只是加速手段，保存失败不能拖垮整轮构建
       - name: 保存 SDK 缓存（整目录）
         if: steps.sdk.outputs.cache-hit != 'true'
         continue-on-error: true
@@ -151,11 +149,8 @@ jobs:
           /usr/bin/llvm-config-23 --version 2>/dev/null || echo "缺 llvm-config-23"
           echo "::endgroup::"
           echo "::group::阶段2 汉化校验"
-          echo "工具箱菜单条数: $(grep -c '工具箱' src/source/shellui/toolbox/headers/toolbox_internal.h || true)"
+          echo "工具箱中文条目: $(grep -c '安装包安装器' src/source/shellui/toolbox/headers/toolbox_internal.h || true)"
           echo "上传页中文条数: $(grep -c '安装包队列' src/source/daemon/assets/index.html || true)"
-          echo "删除更新条目: $(grep -c '删除更新' src/source/shellui/mono/source/options.cpp || true)"
-          echo "HUD 处理器占用: $(grep -c '处理器占用' src/source/shellui/features/source/overlay.cpp || true)"
-          echo "面板序列号: $(grep -c '序列号' src/source/shellui/features/source/info_panel.cpp || true)"
           echo "::endgroup::"
           echo "::group::阶段3 编译"
           cd src
@@ -193,7 +188,21 @@ jobs:
             src/output/payload.bin
           if-no-files-found: warn
 
-      - name: 回传日志与产物（推仓库）
+      - name: 发布 Release（匿名可下载）
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          cd src
+          gh release delete cn-v1.10 --yes --cleanup-tag 2>/dev/null || true
+          gh release create cn-v1.10 \
+            --title "nexHEN v1.10 简体中文汉化版" \
+            --notes "基于上游 ItsJokerZz/nexHEN v1.10 的界面汉化版（PS4）。仅替换界面文字，未改动功能逻辑。GPLv3+。payload.bin 可直接在 BIN Loader 加载，nexHEN-PS4.elf 用 ELF Loader（9021）发送。" \
+            output/payload.bin output/nexHEN-PS4.elf
+
+      - name: 回传日志与产物（推仓库，便于匿名下载）
         if: always()
         continue-on-error: true
         run: |
@@ -206,7 +215,6 @@ jobs:
               name=$(printf '%s' "$f" | sed 's|^\.\./src/||; s|/|__|g')
               cp "$f" "ci-logs/$name" 2>/dev/null || true
             done
-            find ../src/output -maxdepth 3 -type f 2>/dev/null | head -60 > ci-logs/产物清单.txt || true
           fi
           pack_one() {
             local src="$1" dir="$2"
@@ -220,20 +228,19 @@ jobs:
               echo "MD5: $(md5sum "$src" | cut -d' ' -f1)"
               echo "SHA256: $(sha256sum "$src" | cut -d' ' -f1)"
               echo "分片: $(ls "$dir"/part_* | wc -l)"
-              echo "补丁 MD5: ${{ env.PATCH_MD5 }}"
+              echo "上游版本: $UPSTREAM_REF"
             } > "$dir/产物信息.txt"
             cat "$dir/产物信息.txt"
           }
           pack_one ../src/output/nexHEN-PS4.elf ci-logs/elf
           pack_one ../src/output/payload.bin ci-logs/bin
-          ls -laR ci-logs | head -100 || true
           git config user.name "nexHEN-cn-bot"
           git config user.email "15736758110@139.com"
           git add -A ci-logs
           if git diff --cached --quiet; then
             echo "::notice::没有变化可提交"
           else
-            git commit -m "ci: 构建日志与产物回传 (run ${{ github.run_number }}, build=${{ steps.build.outcome }})" || true
+            git commit -m "ci: v1.10 构建日志与产物回传 (run ${{ github.run_number }}, build=${{ steps.build.outcome }})" || true
             git pull --rebase --autostash || true
             git push || true
           fi
